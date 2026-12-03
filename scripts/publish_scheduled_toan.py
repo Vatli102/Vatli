@@ -37,7 +37,15 @@ def replace_block(html, start_marker, end_marker, new_inner):
     return pattern.sub(f"{start_marker}\n{new_inner}\n{end_marker}", html, count=1)
 
 
-def publish_de2_links(grade, slug, docx_name, today_str):
+def publish_item_links(item, today_str):
+    grade = item["grade"]
+    slug = item["slug"]
+    docx_name = item.get("docx_name", "")
+    de_num = item.get("de_num", 2)
+    mkey = item.get("marker_key", f"DE{de_num}")
+    title = item["title"]
+    summary = item.get("summary", "Bám sát Ma trận &amp; Bản đặc tả cuối HK1 Sở GD&amp;ĐT • Bộ câu hỏi mới 100%")
+
     url_path = f"/toan/{grade}/{slug}/"
     docx_path = f"{url_path}{docx_name}"
 
@@ -46,7 +54,7 @@ def publish_de2_links(grade, slug, docx_name, today_str):
     if os.path.exists(lop_index):
         with open(lop_index, "r", encoding="utf-8") as f:
             html = f.read()
-        published_card = f'''                <!-- Đề Kiểm Tra Cuối Kì 1 - Đề Số 2 (ĐÃ PHÁT HÀNH) -->
+        published_card = f'''                <!-- Đề Kiểm Tra Cuối Kì 1 - Đề Số {de_num} (ĐÃ PHÁT HÀNH) -->
                 <div class="bg-white rounded-2xl border-2 border-emerald-500 p-6 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between space-y-5 group relative overflow-hidden">
                     <div class="absolute -top-3 right-6 bg-gradient-to-r from-emerald-600 to-teal-600 text-white text-[11px] font-extrabold px-3 py-1 rounded-full shadow-md mt-5">
                         MỚI PHÁT HÀNH
@@ -54,7 +62,7 @@ def publish_de2_links(grade, slug, docx_name, today_str):
                     <div class="space-y-4 relative z-10">
                         <div class="flex items-center justify-between">
                             <span class="text-xs font-extrabold px-3 py-1 rounded-lg bg-emerald-100 text-emerald-800 flex items-center gap-1.5">
-                                <i class="fa-solid fa-fire text-amber-500"></i> ĐỀ SỐ 02 • CUỐI KÌ 1
+                                <i class="fa-solid fa-fire text-amber-500"></i> ĐỀ SỐ 0{de_num} • CUỐI KÌ 1
                             </span>
                             <span class="text-xs font-bold text-slate-500 flex items-center gap-1.5">
                                 <i class="fa-regular fa-clock text-amber-500"></i> 90 phút
@@ -62,10 +70,10 @@ def publish_de2_links(grade, slug, docx_name, today_str):
                         </div>
                         <div>
                             <h3 class="font-extrabold text-slate-900 text-lg group-hover:text-emerald-600 transition-colors leading-snug">
-                                Đề Kiểm Tra Cuối Kì 1 (Đề Số 2) — Toán 12 (KNTT)
+                                {title}
                             </h3>
                             <p class="text-xs text-slate-500 mt-2 leading-relaxed">
-                                Bám sát Ma trận &amp; Bản đặc tả cuối HK1 Sở GD&amp;ĐT (bộ câu hỏi mới 100%): Đơn điệu, tiệm cận, nồng độ thuốc, <i>Oxyz</i> thực tế và mẫu ghép nhóm.
+                                {summary}
                             </p>
                         </div>
                         <div class="bg-slate-50 rounded-xl p-3 space-y-1.5 text-xs text-slate-600 border border-slate-100">
@@ -92,7 +100,7 @@ def publish_de2_links(grade, slug, docx_name, today_str):
                         </a>
                     </div>
                 </div>'''
-        html = replace_block(html, "<!-- SCHEDULED_TOAN12_DE2_START -->", "<!-- SCHEDULED_TOAN12_DE2_END -->", published_card)
+        html = replace_block(html, f"<!-- SCHEDULED_TOAN12_{mkey}_START -->", f"<!-- SCHEDULED_TOAN12_{mkey}_END -->", published_card)
         with open(lop_index, "w", encoding="utf-8") as f:
             f.write(html)
 
@@ -101,25 +109,25 @@ def publish_de2_links(grade, slug, docx_name, today_str):
         with open(TOAN_INDEX, "r", encoding="utf-8") as f:
             t_html = f.read()
         nav_link = f'''                                    <a href="{url_path}" class="block pl-4 pr-2 py-1 rounded text-[11px] font-semibold text-emerald-700 hover:text-emerald-900 hover:bg-emerald-50 transition-colors flex items-center gap-1.5">
-                                        <i class="fa-solid fa-angle-right text-[10px]"></i> Đề kiểm tra cuối kì 1 (Đề 2)
+                                        <i class="fa-solid fa-angle-right text-[10px]"></i> Đề kiểm tra cuối kì 1 (Đề {de_num})
                                     </a>'''
-        t_html = replace_block(t_html, "<!-- SCHEDULED_TOAN_DE2_NAV_START -->", "<!-- SCHEDULED_TOAN_DE2_NAV_END -->", nav_link)
+        t_html = replace_block(t_html, f"<!-- SCHEDULED_TOAN_{mkey}_NAV_START -->", f"<!-- SCHEDULED_TOAN_{mkey}_NAV_END -->", nav_link)
 
-        card_link = f'''                <!-- Đề kiểm tra > Lớp 12 > Đề kiểm tra cuối kì 1 (Đề số 2) -->
+        card_link = f'''                <!-- Đề kiểm tra > Lớp 12 > Đề kiểm tra cuối kì 1 (Đề số {de_num}) -->
                 <div class="bg-white rounded-3xl border-2 border-emerald-500 p-6 shadow-sm hover:shadow-xl transition-all flex flex-col justify-between space-y-4">
                     <div class="space-y-3">
                         <div class="flex items-center justify-between flex-wrap gap-2">
                             <span class="text-xs font-extrabold px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-200 flex items-center gap-1.5">
-                                <i class="fa-solid fa-graduation-cap text-emerald-600"></i> LỚP 12 • ĐỀ CUỐI KÌ 1 (ĐỀ 2)
+                                <i class="fa-solid fa-graduation-cap text-emerald-600"></i> LỚP 12 • ĐỀ CUỐI KÌ 1 (ĐỀ {de_num})
                             </span>
                             <span class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-700 border border-emerald-200">MỚI PHÁT HÀNH</span>
                         </div>
                         <h3 class="font-extrabold text-slate-900 text-lg">
                             <a href="{url_path}" class="hover:text-emerald-600 transition-colors">
-                                Đề kiểm tra cuối kì 1 (Đề Số 2) — Toán 12 (KNTT)
+                                {title}
                             </a>
                         </h3>
-                        <p class="text-slate-500 text-xs font-medium">Bám sát Ma trận &amp; Bản đặc tả Sở GD&amp;ĐT (Năm học 2026 - 2027) • Bộ câu hỏi mới 100%</p>
+                        <p class="text-slate-500 text-xs font-medium">{summary}</p>
                         <div class="flex flex-wrap items-center gap-2 text-[11px] text-slate-600 font-semibold pt-1">
                             <span class="px-2.5 py-1 bg-slate-100 rounded-lg"><i class="fa-solid fa-clock text-blue-600"></i> 90 Phút</span>
                             <span class="px-2.5 py-1 bg-slate-100 rounded-lg"><i class="fa-solid fa-list-check text-indigo-600"></i> 3 Phần • 34 lệnh hỏi</span>
@@ -128,20 +136,20 @@ def publish_de2_links(grade, slug, docx_name, today_str):
                     </div>
                     <div class="pt-3 border-t border-slate-100 flex flex-col sm:flex-row items-center gap-2.5">
                         <a href="{url_path}" class="w-full sm:flex-1 py-2.5 px-4 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white font-extrabold text-xs shadow-md transition-all text-center flex items-center justify-center gap-1.5">
-                            <i class="fa-solid fa-play"></i> <span>Làm Đề Số 2 Online</span>
+                            <i class="fa-solid fa-play"></i> <span>Làm Đề Số {de_num} Online</span>
                         </a>
                         <a href="{docx_path}" download class="w-full sm:w-auto py-2.5 px-3 rounded-xl border border-blue-200 bg-blue-50 hover:bg-blue-100 text-blue-700 font-bold text-xs transition-colors flex items-center justify-center gap-1.5">
                             <i class="fa-solid fa-file-word"></i> <span>Tải Word (.docx)</span>
                         </a>
                     </div>
                 </div>'''
-        t_html = replace_block(t_html, "<!-- SCHEDULED_TOAN_DE2_CARD_START -->", "<!-- SCHEDULED_TOAN_DE2_CARD_END -->", card_link)
+        t_html = replace_block(t_html, f"<!-- SCHEDULED_TOAN_{mkey}_CARD_START -->", f"<!-- SCHEDULED_TOAN_{mkey}_CARD_END -->", card_link)
 
         list_link = f'''                            <li class="flex items-start gap-2 pt-1 font-bold text-emerald-700">
         <i class="fa-solid fa-file-circle-check text-emerald-600 mt-1 text-[11px] shrink-0"></i>
-        <a href="{url_path}" class="hover:underline hover:text-emerald-800">📝 Đề kiểm tra cuối kì 1 (Đề số 2) — Toán 12 (KNTT)</a>
+        <a href="{url_path}" class="hover:underline hover:text-emerald-800">📝 Đề kiểm tra cuối kì 1 (Đề số {de_num}) — Toán 12 (KNTT)</a>
     </li>'''
-        t_html = replace_block(t_html, "<!-- SCHEDULED_TOAN_DE2_LIST_START -->", "<!-- SCHEDULED_TOAN_DE2_LIST_END -->", list_link)
+        t_html = replace_block(t_html, f"<!-- SCHEDULED_TOAN_{mkey}_LIST_START -->", f"<!-- SCHEDULED_TOAN_{mkey}_LIST_END -->", list_link)
         with open(TOAN_INDEX, "w", encoding="utf-8") as f:
             f.write(t_html)
 
@@ -150,9 +158,9 @@ def publish_de2_links(grade, slug, docx_name, today_str):
         with open(ROOT_INDEX, "r", encoding="utf-8") as f:
             r_html = f.read()
         nav_link_root = f'''                                    <a href="{url_path}" class="block pl-4 pr-2 py-1 rounded text-[11px] font-semibold text-emerald-700 hover:text-emerald-900 hover:bg-emerald-50 transition-colors flex items-center gap-1.5">
-                                        <i class="fa-solid fa-angle-right text-[10px]"></i> Đề kiểm tra cuối kì 1 (Đề 2)
+                                        <i class="fa-solid fa-angle-right text-[10px]"></i> Đề kiểm tra cuối kì 1 (Đề {de_num})
                                     </a>'''
-        r_html = replace_block(r_html, "<!-- SCHEDULED_TOAN_DE2_NAV_START -->", "<!-- SCHEDULED_TOAN_DE2_NAV_END -->", nav_link_root)
+        r_html = replace_block(r_html, f"<!-- SCHEDULED_TOAN_{mkey}_NAV_START -->", f"<!-- SCHEDULED_TOAN_{mkey}_NAV_END -->", nav_link_root)
         with open(ROOT_INDEX, "w", encoding="utf-8") as f:
             f.write(r_html)
 
@@ -202,7 +210,6 @@ def main():
         item_id = item.get("id")
         grade = item.get("grade")
         slug = item.get("slug")
-        docx_name = item.get("docx_name", "")
         title = item.get("title")
 
         if s_date <= today_str and status == "scheduled":
@@ -218,7 +225,7 @@ def main():
                         shutil.copy2(sf, df)
                 print(f"   Da sao chep tu scheduled_drafts/{item_id} sang toan/{grade}/{slug}/")
 
-            publish_de2_links(grade, slug, docx_name, today_str)
+            publish_item_links(item, today_str)
             item["status"] = "published"
             changes_made = True
             published_count += 1
