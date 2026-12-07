@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đề Kiểm Tra Chuyên Đề Điện Phân (Lí Thuyết) — Hóa Học 12</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']],
+                processEscapes: true
+            },
+            svg: { fontCache: 'global' },
+            startup: {
+                pageReady: () => {
+                    return MathJax.startup.defaultPageReady();
+                }
+            }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <style>
+        :root {
+            --primary: #0284c7;
+            --primary-hover: #0369a1;
+            --secondary: #0d9488;
+            --bg-body: #f8fafc;
+            --card-bg: #ffffff;
+            --text-dark: #0f172a;
+            --border: #e2e8f0;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-body);
+            color: var(--text-dark);
+            line-height: 1.65;
+            padding-bottom: 60px;
+        }
+        header {
+            background: linear-gradient(135deg, #0f172a 0%, #0369a1 55%, #0f766e 100%);
+            color: white;
+            box-shadow: 0 4px 20px rgba(15, 23, 42, 0.18);
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+        }
+        .q-card {
+            background: var(--card-bg);
+            border: 1.5px solid var(--border);
+            border-radius: 14px;
+            padding: 20px;
+            margin-bottom: 18px;
+            transition: all 0.2s ease;
+        }
+        .q-card:hover { border-color: #7dd3fc; box-shadow: 0 6px 18px rgba(2, 132, 199, 0.07); }
+        .q-title { font-size: 1rem; font-weight: 600; color: #1e293b; margin-bottom: 14px; line-height: 1.6; text-align: justify; }
+        .q-badge {
+            display: inline-block; background: #e0f2fe; color: #0369a1; font-weight: 800;
+            font-size: 0.78rem; padding: 3px 10px; border-radius: 9999px; margin-right: 8px;
+        }
+        .option-item {
+            display: flex; align-items: flex-start; gap: 10px; padding: 10px 14px;
+            border: 1px solid var(--border); border-radius: 10px; margin-bottom: 8px;
+            cursor: pointer; transition: all 0.15s ease; text-align: justify;
+        }
+        .option-item:hover { background-color: #f8fafc; border-color: #94a3b8; }
+        .option-item.selected { background-color: #f0f9ff; border-color: #0284c7; color: #0369a1; font-weight: 600; }
+        .option-item.correct-opt { background-color: #dcfce7 !important; border-color: #22c55e !important; color: #15803d !important; font-weight: 700; }
+        .option-item.wrong-opt { background-color: #fee2e2 !important; border-color: #ef4444 !important; color: #b91c1c !important; }
+        .option-label { font-weight: 700; min-width: 22px; }
+        .sub-row {
+            background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 12px;
+            margin-bottom: 10px; display: flex; flex-direction: column; gap: 8px;
+        }
+        @media (min-width: 640px) {
+            .sub-row { flex-direction: row; align-items: center; justify-content: space-between; }
+        }
+        .btn-ds {
+            padding: 6px 16px; font-size: 0.8rem; font-weight: 700; border-radius: 8px;
+            border: 1.5px solid #cbd5e1; background: white; color: #475569; cursor: pointer; transition: all 0.15s;
+        }
+        .btn-ds:hover { background: #f1f5f9; border-color: #94a3b8; }
+        .btn-ds.active-d { background: #16a34a; color: white; border-color: #15803d; }
+        .btn-ds.active-s { background: #dc2626; color: white; border-color: #b91c1c; }
+        .btn-ds.correct-choice { box-shadow: 0 0 0 2.5px #16a34a; font-weight: 800; }
+        .btn-ds.wrong-choice { box-shadow: 0 0 0 2.5px #dc2626; opacity: 0.7; }
+        .short-input {
+            padding: 9px 14px; border: 1.5px solid #cbd5e1; border-radius: 10px;
+            font-weight: 700; font-size: 0.95rem; width: 200px; outline: none;
+        }
+        .short-input:focus { border-color: #0284c7; }
+        .short-input.input-correct { border-color: #22c55e !important; background: #f0fdf4 !important; color: #166534 !important; }
+        .short-input.input-incorrect { border-color: #ef4444 !important; background: #fef2f2 !important; color: #991c1c !important; }
+        .explanation-box {
+            display: none; margin-top: 14px; padding: 14px; border-radius: 10px;
+            background: #f0fdf4; border: 1px solid #bbf7d0; color: #166534; font-size: 0.9rem; line-height: 1.6; text-align: justify;
+        }
+    </style>
+</head>
+<body>
+    <header class="sticky top-0 z-50 py-3 px-4 sm:px-6">
+        <div class="max-w-4xl mx-auto flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <a href="/hoa/" class="text-white hover:text-sky-200 transition-colors">
+                    <i class="fa-solid fa-bolt text-2xl text-amber-300"></i>
+                </a>
+                <div>
+                    <h1 class="text-sm sm:text-base font-extrabold tracking-tight truncate max-w-[230px] sm:max-w-lg">
+                        Đề Kiểm Tra Chuyên Đề Điện Phân (Lí Thuyết) — Hóa Học 12
+                    </h1>
+                    <div class="flex items-center gap-2 text-[11px] text-sky-100">
+                        <span><i class="fa-solid fa-graduation-cap"></i> HÓA HỌC 12 - CHỈ LÍ THUYẾT</span>
+                        <span>•</span>
+                        <span id="userStatus" class="font-medium text-amber-200">Chưa bắt đầu</span>
+                    </div>
+                </div>
+            </div>
+            <div class="flex items-center gap-2 bg-white/20 backdrop-blur-md px-3 py-1.5 rounded-xl border border-white/20 font-bold text-sm sm:text-base">
+                <i class="fa-regular fa-clock text-amber-300"></i>
+                <span id="timerText">50:00</span>
+            </div>
+        </div>
+    </header>
+
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 mt-6">
+        <div id="startScreen" class="glass-card p-6 sm:p-8 text-center space-y-6">
+            <div class="inline-block p-4 bg-sky-50 text-sky-600 rounded-full text-3xl mb-1">
+                <i class="fa-solid fa-atom"></i>
+            </div>
+            <div>
+                <span class="px-3 py-1 bg-sky-100 text-sky-800 text-xs font-bold rounded-full uppercase tracking-wider">
+                    HÓA HỌC 12 - CHỈ LÍ THUYẾT
+                </span>
+                <h2 class="text-xl sm:text-2xl font-black text-slate-800 mt-3">Đề Kiểm Tra Chuyên Đề Điện Phân (Lí Thuyết) — Hóa Học 12</h2>
+                <p class="text-xs sm:text-sm text-slate-500 mt-2 max-w-xl mx-auto">
+                    Thời gian: 50 phút • 28 câu hỏi (40 lệnh đánh giá) chuẩn cấu trúc Kỳ thi Tốt nghiệp THPT 2025–2026.
+                </p>
+            </div>
+
+            <div class="bg-sky-50/70 border border-sky-100 rounded-xl p-4 max-w-md mx-auto text-left text-xs sm:text-sm text-slate-600 space-y-2">
+                <div class="font-bold text-sky-900 mb-1 flex items-center gap-2">
+                    <i class="fa-solid fa-circle-info text-sky-600"></i> Cấu trúc đề kiểm tra:
+                </div>
+                <div>• <strong>Phần I:</strong> 18 câu trắc nghiệm nhiều lựa chọn (4,5 điểm).</div>
+                <div>• <strong>Phần II:</strong> 4 câu trắc nghiệm Đúng / Sai (4,0 điểm).</div>
+                <div>• <strong>Phần III:</strong> 6 câu trả lời ngắn lí thuyết (1,5 điểm).</div>
+                <div class="pt-2 text-slate-500 italic text-[11px] border-t border-sky-200/60">
+                    Lưu ý: Đề kiểm tra tập trung 100% kiến thức lí thuyết điện phân (không có bài tập tính toán phức tạp).
+                </div>
+            </div>
+
+            <div class="max-w-md mx-auto space-y-4 pt-2">
+                <div>
+                    <label class="block text-left text-xs font-bold text-slate-700 uppercase mb-1">
+                        Họ và tên thí sinh <span class="text-red-500">*</span>
+                    </label>
+                    <input type="text" id="studentName" placeholder="Ví dụ: Nguyễn Văn An" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-sky-500 font-semibold text-slate-800">
+                </div>
+                <div>
+                    <label class="block text-left text-xs font-bold text-slate-700 uppercase mb-1">
+                        Lớp học <span class="text-red-500">*</span>
+                    </label>
+                    <input type="text" id="studentClass" placeholder="Ví dụ: 12A1" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-sky-500 font-semibold text-slate-800">
+                </div>
+                <button type="button" onclick="startExam()" class="w-full py-3.5 bg-gradient-to-r from-sky-600 to-teal-600 hover:from-sky-700 hover:to-teal-700 text-white font-extrabold rounded-xl shadow-lg transition-all text-base flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-play"></i> BẮT ĐẦU LÀM BÀI
+                </button>
+            </div>
+        </div>
+
+        <main id="examContainer" style="display: none;">
+            <div class="glass-card p-4 mb-6 flex flex-col sm:flex-row items-center justify-between gap-3">
+                <div class="flex items-center gap-2 text-xs font-bold text-slate-700">
+                    <i class="fa-solid fa-user-check text-sky-600"></i>
+                    <span>Thí sinh: <strong id="displayName" class="text-sky-700"></strong></span>
+                    <span>•</span>
+                    <span>Lớp: <strong id="displayClass" class="text-sky-700"></strong></span>
+                </div>
+                <div class="w-full sm:w-64 flex items-center gap-2">
+                    <div class="w-full bg-slate-200 h-2.5 rounded-full overflow-hidden">
+                        <div id="progressFill" class="bg-gradient-to-r from-sky-500 to-teal-500 h-full w-0 transition-all duration-300"></div>
+                    </div>
+                    <span id="progressPct" class="text-xs font-bold text-slate-600 min-w-[36px] text-right">0%</span>
+                </div>
+            </div>
+
+            <section class="mb-10">
+                <div class="bg-sky-50 border-l-4 border-sky-600 p-4 rounded-r-xl mb-6">
+                    <h2 class="text-base sm:text-lg font-black text-sky-900 uppercase">PHẦN I. Câu trắc nghiệm nhiều phương án lựa chọn (18 câu - 4,5 điểm)</h2>
+                    <p class="text-xs text-sky-700 mt-1">Thí sinh trả lời từ câu 1 đến câu 18. Mỗi câu hỏi chỉ chọn một phương án. Mỗi câu đúng được 0,25 điểm.</p>
+                </div>
+                <div id="part1Container"></div>
+            </section>
+
+            <section class="mb-10">
+                <div class="bg-indigo-50 border-l-4 border-indigo-600 p-4 rounded-r-xl mb-6">
+                    <h2 class="text-base sm:text-lg font-black text-indigo-900 uppercase">PHẦN II. Câu trắc nghiệm Đúng / Sai (4 câu - 16 ý - 4,0 điểm)</h2>
+                    <p class="text-xs text-indigo-700 mt-1">Thí sinh trả lời từ câu 1 đến câu 4. Trong mỗi ý a), b), c), d) ở mỗi câu, chọn Đúng hoặc Sai (1 ý đúng: 0,1đ; 2 ý: 0,25đ; 3 ý: 0,5đ; 4 ý: 1,0đ).</p>
+                </div>
+                <div id="part2Container"></div>
+            </section>
+
+            <section class="mb-10">
+                <div class="bg-teal-50 border-l-4 border-teal-600 p-4 rounded-r-xl mb-6">
+                    <h2 class="text-base sm:text-lg font-black text-teal-900 uppercase">PHẦN III. Câu trắc nghiệm trả lời ngắn (6 câu - 1,5 điểm)</h2>
+                    <p class="text-xs text-teal-700 mt-1">Thí sinh trả lời từ câu 1 đến câu 6. Điền đáp số dạng số vào ô trả lời. Mỗi câu đúng được 0,25 điểm.</p>
+                </div>
+                <div id="part3Container"></div>
+            </section>
+
+            <div class="text-center py-6" id="submitWrap">
+                <button type="button" onclick="submitExam()" class="px-8 py-4 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white font-black text-base sm:text-lg rounded-2xl shadow-xl transition-all">
+                    <i class="fa-solid fa-paper-plane mr-2"></i> NỘP BÀI & XEM GIẢI CHI TIẾT
+                </button>
+            </div>
+
+            <div id="resultPanel" style="display: none;" class="glass-card p-6 sm:p-8 mt-6 border-2 border-emerald-500 space-y-6">
+                <div class="text-center space-y-2">
+                    <div class="inline-block p-3 bg-emerald-100 text-emerald-600 rounded-full text-2xl">
+                        <i class="fa-solid fa-award"></i>
+                    </div>
+                    <h3 class="text-2xl font-black text-slate-800">KẾT QUẢ BÀI LÀM</h3>
+                    <div class="text-4xl font-extrabold text-sky-600" id="finalScore">0.00</div>
+                    <div class="text-xs text-slate-500">Thang điểm 10,0</div>
+                </div>
+                <div id="resultDetails" class="bg-slate-50 p-4 rounded-xl text-xs sm:text-sm text-slate-700 space-y-2 border border-slate-200"></div>
+                <div id="sheetSyncStatus" class="p-3.5 rounded-xl text-xs font-semibold text-center" style="display: none;"></div>
+                <div class="text-center pt-2">
+                    <button type="button" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" class="px-6 py-2.5 bg-slate-800 hover:bg-slate-900 text-white font-bold text-xs rounded-xl shadow">
+                        <i class="fa-solid fa-arrow-up mr-1"></i> Xem lại bài làm & giải thích chi tiết phía trên
+                    </button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        const part1Data = [{"id": 1, "question": "Bản chất của quá trình điện phân là sự chuyển hóa năng lượng nào sau đây thông qua phản ứng oxi hóa – khử xảy ra trên bề mặt các điện cực?", "options": {"A": "Chuyển hóa hóa năng thành điện năng nhờ phản ứng tự diễn biến.", "B": "Chuyển hóa điện năng thành hóa năng nhờ dòng điện một chiều.", "C": "Chuyển hóa nhiệt năng thành hóa năng nhờ đun nóng chất điện li.", "D": "Chuyển hóa cơ năng thành điện năng nhờ chuyển động của các ion."}, "answer": "B", "explanation": "Điện phân là quá trình oxi hóa – khử xảy ra trên bề mặt các điện cực dưới tác dụng của dòng điện một chiều đi qua chất điện li nóng chảy hoặc dung dịch chất điện li, tức là chuyển hóa điện năng thành hóa năng."}, {"id": 2, "question": "So sánh giữa pin điện hóa và bình điện phân, phát biểu nào sau đây đúng?", "options": {"A": "Trong cả pin điện hóa và bình điện phân, cực âm đều được gọi là anot.", "B": "Trong bình điện phân, cực dương là catot và tại đây xảy ra quá trình khử.", "C": "Trong bình điện phân, cực dương là anot (xảy ra quá trình oxi hóa) và cực âm là catot (xảy ra quá trình khử).", "D": "Cả pin điện hóa và bình điện phân đều dựa trên phản ứng oxi hóa – khử tự diễn biến."}, "answer": "C", "explanation": "Ở cả pin điện hóa và bình điện phân, anot luôn là nơi xảy ra quá trình oxi hóa và catot luôn là nơi xảy ra quá trình khử. Tuy nhiên, trong bình điện phân, anot nối với cực dương của nguồn điện ngoài còn catot nối với cực âm."}, {"id": 3, "question": "Khi dòng điện một chiều chạy qua bình điện phân chứa dung dịch chất điện li, sự chuyển dời có hướng của các hạt mang điện diễn ra như thế nào?", "options": {"A": "Các cation di chuyển về catot (cực âm) để nhận electron; các anion di chuyển về anot (cực dương) để nhường electron.", "B": "Các cation di chuyển về anot (cực dương) để nhận electron; các anion di chuyển về catot (cực âm) để nhường electron.", "C": "Cả cation và anion đều di chuyển về cực âm (catot), còn electron chạy qua dung dịch về cực dương.", "D": "Các electron từ nguồn điện đi trực tiếp xuyên qua dung dịch từ cực âm sang cực dương."}, "answer": "A", "explanation": "Dưới tác dụng của điện trường nguồn điện một chiều, các ion dương (cation) bị hút về cực âm (catot) và tại đây nhận electron (bị khử); các ion âm (anion) bị hút về cực dương (anot) và tại đây nhường electron (bị oxi hóa). Electron chỉ dẫn qua dây dẫn mạch ngoài."}, {"id": 4, "question": "Trong công nghiệp luyện kim, cặp kim loại nào sau đây được điều chế bằng phương pháp điện phân nóng chảy muối chloride của chúng?", "options": {"A": "Cu và Ag.", "B": "Al và Fe.", "C": "Zn và Pb.", "D": "Na và Mg."}, "answer": "D", "explanation": "Các kim loại hoạt động hóa học mạnh như Na, K, Ca, Mg được điều chế trong công nghiệp bằng phương pháp điện phân nóng chảy muối halide (chủ yếu là muối chloride như $NaCl$, $MgCl_2$). Riêng nhôm (Al) được điều chế bằng điện phân nóng chảy $Al_2O_3$ (vì $AlCl_3$ dễ thăng hoa và không dẫn điện tốt ở trạng thái nóng chảy)."}, {"id": 5, "question": "Nguyên nhân nào sau đây khiến người ta không thể điều chế kim loại nhôm (Al) bằng phương pháp điện phân dung dịch muối $AlCl_3$?", "options": {"A": "Muối $AlCl_3$ hoàn toàn không tan và không phân li thành ion trong nước.", "B": "Khí chlorine sinh ra ở anot sẽ hòa tan ngay kim loại nhôm vừa tạo thành.", "C": "Trong dung dịch nước, phân tử $H_2O$ dễ bị khử hơn ion $Al^{3+}$ nên ở catot chỉ thu được khí $H_2$.", "D": "Ion $Al^{3+}$ di chuyển về cực dương (anot) nên không thể nhận electron."}, "answer": "C", "explanation": "Thế điện cực chuẩn $E^o(Al^{3+}/Al) = -1,66\\text{ V}$ âm hơn rất nhiều so với thế khử của nước trong môi trường trung tính ($-0,413\\text{ V}$). Vì vậy, khi điện phân dung dịch $AlCl_3$, ở catot nước bị khử trước để giải phóng khí $H_2$ và tạo $OH^-$, chứ không tạo ra kim loại Al."}, {"id": 6, "question": "Trong quá trình sản xuất nhôm bằng phương pháp điện phân nóng chảy $Al_2O_3$ hòa tan trong cryolite ($Na_3AlF_6$), quá trình hóa học xảy ra ở cực dương (anot) là", "options": {"A": "$Al^{3+} + 3e \\rightarrow Al$.", "B": "$2O^{2-} \\rightarrow O_2 + 4e$.", "C": "$Al \\rightarrow Al^{3+} + 3e$.", "D": "$2H_2O \\rightarrow O_2 + 4H^+ + 4e$."}, "answer": "B", "explanation": "Trong điện phân nóng chảy $Al_2O_3$ (không có nước), tại cực dương (anot) xảy ra quá trình oxi hóa anion $O^{2-}$: $2O^{2-} \\rightarrow O_2 \\uparrow + 4e$. Tại cực âm (catot) xảy ra quá trình khử cation $Al^{3+}$: $Al^{3+} + 3e \\rightarrow Al$."}, {"id": 7, "question": "Cho dung dịch chứa đồng thời các ion kim loại sau: $Ag^+$, $Cu^{2+}$, $Fe^{2+}$, $Zn^{2+}$ (cùng nồng độ). Tiến hành điện phân dung dịch trên với các điện cực trơ. Thứ tự các kim loại xuất hiện lần lượt tại catot là", "options": {"A": "$Ag, Cu, Fe, Zn$.", "B": "$Zn, Fe, Cu, Ag$.", "C": "$Cu, Ag, Zn, Fe$.", "D": "$Ag, Fe, Cu, Zn$."}, "answer": "A", "explanation": "Tại catot, cation có thế điện cực chuẩn $E^o$ càng lớn (tính oxi hóa càng mạnh) thì bị khử trước. Thứ tự thế điện cực chuẩn giảm dần: $E^o(Ag^+/Ag) = +0,80\\text{ V} > E^o(Cu^{2+}/Cu) = +0,34\\text{ V} > E^o(Fe^{2+}/Fe) = -0,44\\text{ V} > E^o(Zn^{2+}/Zn) = -0,76\\text{ V}$. Do đó thứ tự kim loại bám lên catot là $Ag, Cu, Fe, Zn$."}, {"id": 8, "question": "Điện phân dung dịch chứa đồng thời các ion $Fe^{3+}$, $Cu^{2+}$ và $H^+$ với các điện cực trơ. Quá trình xảy ra đầu tiên tại cực âm (catot) là", "options": {"A": "$Cu^{2+} + 2e \\rightarrow Cu$.", "B": "$2H^+ + 2e \\rightarrow H_2$.", "C": "$Fe^{3+} + 3e \\rightarrow Fe$.", "D": "$Fe^{3+} + 1e \\rightarrow Fe^{2+}$."}, "answer": "D", "explanation": "Trong các cặp oxi hóa – khử có mặt: $E^o(Fe^{3+}/Fe^{2+}) = +0,77\\text{ V} > E^o(Cu^{2+}/Cu) = +0,34\\text{ V} > E^o(2H^+/H_2) = 0,00\\text{ V} > E^o(Fe^{2+}/Fe) = -0,44\\text{ V}$. Ion $Fe^{3+}$ có tính oxi hóa mạnh nhất nên bị khử đầu tiên thành $Fe^{2+}$."}, {"id": 9, "question": "Khi điện phân dung dịch chứa hỗn hợp các anion $Cl^-$, $Br^-$, $I^-$ và $SO_4^{2-}$ với các điện cực trơ, ion nào sau đây bị oxi hóa đầu tiên ở cực dương (anot)?", "options": {"A": "$SO_4^{2-}$.", "B": "$Cl^-$.", "C": "$I^-$.", "D": "$Br^-$."}, "answer": "C", "explanation": "Tại anot trơ, anion có tính khử mạnh hơn sẽ ưu tiên nhường electron trước. Thứ tự tính khử của các anion halide giảm dần là $I^- > Br^- > Cl^- > H_2O > SO_4^{2-}$. Do đó $I^-$ bị oxi hóa đầu tiên tạo $I_2$."}, {"id": 10, "question": "Tiến hành điện phân dung dịch copper(II) chloride ($CuCl_2$) bằng hai điện cực than chì trơ. Hiện tượng quan sát được ở hai điện cực ngay sau khi đóng mạch điện một chiều là", "options": {"A": "catot có khí không màu thoát ra, anot có kim loại màu đỏ gạch bám vào.", "B": "catot có lớp kim loại màu đỏ gạch bám vào, anot có bọt khí màu vàng lục thoát ra.", "C": "cả catot và anot đều có bọt khí không màu thoát ra liên tục.", "D": "catot không có hiện tượng gì, anot tan dần làm dung dịch đậm màu xanh hơn."}, "answer": "B", "explanation": "Ở catot xảy ra sự khử $Cu^{2+} + 2e \\rightarrow Cu$ tạo lớp đồng màu đỏ gạch bám vào thanh than chì. Ở anot xảy ra sự oxi hóa $2Cl^- \\rightarrow Cl_2 \\uparrow + 2e$ giải phóng khí chlorine màu vàng lục, mùi hắc."}, {"id": 11, "question": "Khi điện phân dung dịch silver nitrate ($AgNO_3$) với các điện cực trơ (chưa hết $Ag^+$), sản phẩm thu được ở hai điện cực và sự thay đổi pH của dung dịch là", "options": {"A": "catot thu được kim loại Ag, anot thoát khí $O_2$, pH của dung dịch giảm dần.", "B": "catot thu được kim loại Ag, anot thoát khí $NO_2$, pH của dung dịch tăng dần.", "C": "catot thoát khí $H_2$, anot thoát khí $O_2$, pH của dung dịch không đổi.", "D": "catot thu được kim loại Ag, anot thoát khí $O_2$, pH của dung dịch không đổi."}, "answer": "A", "explanation": "Phương trình điện phân: $4AgNO_3 + 2H_2O \\xrightarrow{\\text{đpdd}} 4Ag + 4HNO_3 + O_2 \\uparrow$. Kim loại Ag bám ở catot, khí $O_2$ thoát ra ở anot và dung dịch sinh ra acid $HNO_3$ nên nồng độ $H^+$ tăng, làm giá trị pH giảm dần."}, {"id": 12, "question": "Dãy các dung dịch nào sau đây khi điện phân hoàn toàn với các điện cực trơ thì thực chất chỉ xảy ra quá trình điện phân nước (ở catot sinh khí $H_2$, ở anot sinh khí $O_2$)?", "options": {"A": "$CuSO_4$, $NaCl$, $KNO_3$.", "B": "$AgNO_3$, $Na_2SO_4$, $KCl$.", "C": "$CuCl_2$, $HCl$, $NaOH$.", "D": "$Na_2SO_4$, $KNO_3$, $H_2SO_4$."}, "answer": "D", "explanation": "Các dung dịch $Na_2SO_4$, $KNO_3$, $H_2SO_4$ đều chứa cation của kim loại hoạt động mạnh ($Na^+, K^+$) hoặc $H^+$ và anion gốc acid chứa oxygen ($SO_4^{2-}, NO_3^-$) không bị oxi hóa trong nước. Vì vậy cả catot và anot đều giải phóng khí $H_2$ và $O_2$ từ sự điện phân nước."}, {"id": 13, "question": "Trong công nghiệp sản xuất xút – chlorine bằng phương pháp điện phân dung dịch $NaCl$ bão hòa, vai trò quan trọng nhất của màng ngăn trao đổi cation đặt giữa hai buồng điện cực là", "options": {"A": "ngăn cản hoàn toàn sự di chuyển của ion $Na^+$ từ buồng anot sang buồng catot.", "B": "cho phép các khí $Cl_2$ và $H_2$ dễ dàng khuếch tán sang nhau để phản ứng.", "C": "cho phép ion $Na^+$ đi qua sang buồng catot, đồng thời ngăn $Cl_2$ tiếp xúc với dung dịch $NaOH$ tạo nước Javel.", "D": "làm chất xúc tác giúp ion $Na^+$ bị khử thành kim loại natri ở nhiệt độ phòng."}, "answer": "C", "explanation": "Màng ngăn trao đổi cation chỉ cho phép cation $Na^+$ đi qua sang khoang catot (kết hợp với $OH^-$ tạo $NaOH$ tinh khiết), đồng thời ngăn không cho $OH^-$ và $Cl_2$ gặp nhau (tránh tạo $NaClO$), đảm bảo thu được riêng biệt khí $Cl_2$ và dung dịch $NaOH$."}, {"id": 14, "question": "Nhúng hai điện cực than chì vào cốc đựng dung dịch $K_2SO_4$ loãng có nhỏ vài giọt dung dịch phenolphthalein rồi nối với nguồn điện một chiều. Sau một thời gian ngắn, hiện tượng quan sát được ở vùng dung dịch sát cực âm (catot) là", "options": {"A": "xuất hiện bọt khí không màu và dung dịch chuyển sang màu hồng.", "B": "xuất hiện bọt khí không màu và dung dịch vẫn không có màu.", "C": "xuất hiện lớp kim loại potassium bám vào và dung dịch hóa xanh.", "D": "không có khí thoát ra và dung dịch chuyển sang màu đỏ."}, "answer": "A", "explanation": "Ở cực âm (catot), phân tử nước bị khử theo quá trình: $2H_2O + 2e \\rightarrow H_2 \\uparrow + 2OH^-$. Khí $H_2$ thoát ra dưới dạng bọt khí không màu, đồng thời ion $OH^-$ sinh ra làm môi trường quanh catot có tính kiềm khiến phenolphthalein chuyển sang màu hồng."}, {"id": 15, "question": "Tiến hành điện phân riêng biệt từng dung dịch sau với điện cực trơ trong một thời gian (chất tan chưa hết): $CuSO_4$, $KCl$ (có màng ngăn), $AgNO_3$, $NaNO_3$. Dung dịch nào có giá trị pH tăng lên so với ban đầu?", "options": {"A": "Dung dịch $CuSO_4$.", "B": "Dung dịch $KCl$ (có màng ngăn).", "C": "Dung dịch $AgNO_3$.", "D": "Dung dịch $NaNO_3$."}, "answer": "B", "explanation": "Khi điện phân dung dịch $KCl$ có màng ngăn: $2KCl + 2H_2O \\xrightarrow{\\text{đpdd, màng ngăn}} 2KOH + Cl_2 \\uparrow + H_2 \\uparrow$. Dung dịch sinh ra kiềm $KOH$ nên pH tăng lên ($pH > 7$). Ngược lại, điện phân $CuSO_4$ và $AgNO_3$ tạo acid làm pH giảm; điện phân $NaNO_3$ chỉ điện phân nước nên pH không đổi ($pH = 7$)."}, {"id": 16, "question": "Tiến hành điện phân dung dịch $CuSO_4$ với cả hai điện cực (anot và catot) đều làm bằng kim loại đồng (Cu). Nhận xét nào sau đây đúng trong quá trình điện phân?", "options": {"A": "Khối lượng thanh đồng ở anot tăng dần, khối lượng thanh đồng ở catot giảm dần.", "B": "Có khí $O_2$ thoát ra liên tục ở cực dương và khí $H_2$ thoát ra ở cực âm.", "C": "Màu xanh lam của dung dịch $CuSO_4$ nhạt dần cho đến khi mất màu hoàn toàn.", "D": "Thanh đồng ở anot tan dần, đồng bám lên thanh đồng ở catot và nồng độ $CuSO_4$ không đổi."}, "answer": "D", "explanation": "Đây là hiện tượng dương cực tan (anot tan). Ở anot: $Cu \\rightarrow Cu^{2+} + 2e$ (anot tan dần). Ở catot: $Cu^{2+} + 2e \\rightarrow Cu$ (đồng bám vào catot). Lượng Cu tan ở anot bằng lượng Cu kết tủa ở catot nên nồng độ $CuSO_4$ và màu xanh của dung dịch không thay đổi."}, {"id": 17, "question": "Để mạ một lớp kim loại nickel (Ni) lên bề mặt một chi tiết máy bằng sắt nhằm chống ăn mòn và tăng độ sáng bóng, cần lắp đặt bình điện phân như thế nào?", "options": {"A": "Chi tiết sắt gắn vào cực âm (catot), thanh Ni gắn vào cực dương (anot), dung dịch điện phân là muối $NiSO_4$.", "B": "Chi tiết sắt gắn vào cực dương (anot), thanh Ni gắn vào cực âm (catot), dung dịch điện phân là muối $NiSO_4$.", "C": "Chi tiết sắt gắn vào cực âm (catot), thanh than chì gắn vào cực dương (anot), dung dịch điện phân là $FeSO_4$.", "D": "Cả chi tiết sắt và thanh Ni đều gắn vào cực âm (catot), dung dịch điện phân là muối $NaCl$."}, "answer": "A", "explanation": "Nguyên tắc mạ điện: Vật cần mạ (chi tiết sắt) luôn được nối với cực âm (catot) để cation $Ni^{2+}$ di chuyển về và nhận electron phủ đều lên bề mặt ($Ni^{2+} + 2e \\rightarrow Ni$). Kim loại mạ (thanh Ni) được nối với cực dương (anot) để tan dần bù đắp ion vào dung dịch muối $NiSO_4$."}, {"id": 18, "question": "Trong quá trình tinh luyện đồng thô (chứa các tạp chất Fe, Zn, Ag, Au) bằng phương pháp điện phân dung dịch $CuSO_4$, các kim loại quý như Ag và Au sẽ chuyển hóa như thế nào?", "options": {"A": "Bị oxi hóa tan vào dung dịch rồi kết tủa bám lên bề mặt catot cùng với đồng.", "B": "Tạo thành các hợp chất dễ bay hơi thoát ra khỏi bể điện phân ở cực dương.", "C": "Không bị oxi hóa ở anot, tách ra và lắng xuống đáy bể điện phân tạo thành bùn anot.", "D": "Phản ứng trực tiếp với ion $SO_4^{2-}$ trong dung dịch tạo kết tủa trắng lơ lửng."}, "answer": "C", "explanation": "Do Ag và Au có thế điện cực chuẩn dương hơn Cu rất nhiều ($E^o(Ag^+/Ag) = +0,80\\text{ V}$; $E^o(Au^{3+}/Au) = +1,50\\text{ V} > E^o(Cu^{2+}/Cu) = +0,34\\text{ V}$), nên ở điện áp tinh luyện Cu, các kim loại quý này không bị oxi hóa ở anot mà rơi xuống đáy bể tạo thành \"bùn anot\", từ đó được thu hồi riêng."}];
+        const part2Data = [{"id": 1, "context": "Thí nghiệm điện phân dung dịch sodium chloride ($NaCl$) trong phòng thí nghiệm:", "statement": "Một nhóm học sinh thực hiện thí nghiệm điện phân dung dịch $NaCl$ bão hòa bằng nguồn điện một chiều với hai điện cực than chì trơ. Trong thí nghiệm thứ nhất, học sinh nhỏ vài giọt dung dịch phenolphthalein vào dung dịch đặt trong ống thủy tinh chữ U (có vách ngăn xốp ở giữa). Trong thí nghiệm thứ hai, học sinh tiến hành điện phân dung dịch $NaCl$ trong cốc thủy tinh không có màng ngăn và khuấy nhẹ.", "subitems": {"a": "Ở cả hai thí nghiệm, tại điện cực âm (catot) xảy ra quá trình khử phân tử nước giải phóng khí $H_2$ và sinh ra ion $OH^-$.", "b": "Trong thí nghiệm thứ nhất, dung dịch ở nhánh chứa điện cực âm (catot) xuất hiện màu hồng rõ rệt.", "c": "Tại điện cực dương (anot), các cation $Na^+$ di chuyển về nhường electron để tạo thành khí chlorine màu vàng lục.", "d": "Trong thí nghiệm thứ hai (không có màng ngăn), sản phẩm chính thu được trong dung dịch sau điện phân là nước Javel chứa hỗn hợp $NaCl$ và $NaClO$."}, "answers": {"a": "Đ", "b": "Đ", "c": "S", "d": "Đ"}, "explanation": "<strong>Giải thích chi tiết từng ý:</strong><br>a) <strong>ĐÚNG:</strong> Cation $Na^+$ không bị khử trong dung dịch nước; tại catot nước nhận electron: $2H_2O + 2e \\rightarrow H_2 \\uparrow + 2OH^-$.<br>b) <strong>ĐÚNG:</strong> Ion $OH^-$ sinh ra ở nhánh catot tạo môi trường kiềm làm chất chỉ thị phenolphthalein chuyển sang màu hồng.<br>c) <strong>SAI:</strong> Anion $Cl^-$ mang điện tích âm mới di chuyển về cực dương (anot) và bị oxi hóa: $2Cl^- \\rightarrow Cl_2 \\uparrow + 2e$. Cation $Na^+$ di chuyển về cực âm (catot) và không bị oxi hóa.<br>d) <strong>ĐÚNG:</strong> Khi không có màng ngăn, khí $Cl_2$ sinh ra ở anot tác dụng với $NaOH$ sinh ra ở catot tạo nước Javel: $Cl_2 + 2NaOH \\rightarrow NaCl + NaClO + H_2O$."}, {"id": 2, "context": "Khảo sát quá trình điện phân dung dịch muối đồng(II) sulfate ($CuSO_4$) và dung dịch hỗn hợp với điện cực trơ:", "statement": "Tiến hành điện phân dung dịch $CuSO_4$ có màu xanh lam bằng hai thanh than chì trơ nối với nguồn điện một chiều, có nhỏ thêm vài giọt dung dịch quỳ tím vào gần hai điện cực để theo dõi sự biến đổi môi trường.", "subitems": {"a": "Trong quá trình điện phân, màu xanh lam của dung dịch nhạt dần do nồng độ ion $Cu^{2+}$ bị khử thành kim loại đồng bám vào catot.", "b": "Vùng dung dịch xung quanh cực dương (anot) làm quỳ tím chuyển sang màu đỏ do nước bị oxi hóa sinh ra ion $H^+$.", "c": "Khi toàn bộ ion $Cu^{2+}$ trong dung dịch vừa bị khử hết, quá trình điện phân sẽ tự động dừng lại hoàn toàn và không còn khí thoát ra ở hai điện cực.", "d": "Nếu thay dung dịch trên bằng dung dịch chứa đồng thời $CuSO_4$ và $AgNO_3$ thì ở cực âm, ion $Cu^{2+}$ sẽ bị khử trước ion $Ag^+$."}, "answers": {"a": "Đ", "b": "Đ", "c": "S", "d": "S"}, "explanation": "<strong>Giải thích chi tiết từng ý:</strong><br>a) <strong>ĐÚNG:</strong> Ion $Cu^{2+}$ tạo màu xanh lam bị khử dần ở catot ($Cu^{2+} + 2e \\rightarrow Cu$) nên màu xanh nhạt dần.<br>b) <strong>ĐÚNG:</strong> Tại anot trơ, ion $SO_4^{2-}$ không bị oxi hóa, nước bị oxi hóa: $2H_2O \\rightarrow O_2 \\uparrow + 4H^+ + 4e$. Ion $H^+$ sinh ra làm quỳ tím hóa đỏ.<br>c) <strong>SAI:</strong> Khi hết ion $Cu^{2+}$, dòng điện tiếp tục thực hiện quá trình điện phân nước: ở catot nước bị khử giải phóng khí $H_2$, ở anot nước tiếp tục bị oxi hóa giải phóng khí $O_2$.<br>d) <strong>SAI:</strong> Do $E^o(Ag^+/Ag) = +0,80\\text{ V} > E^o(Cu^{2+}/Cu) = +0,34\\text{ V}$ nên ion $Ag^+$ có tính oxi hóa mạnh hơn và sẽ bị khử trước ion $Cu^{2+}$ tại catot."}, {"id": 3, "context": "Ứng dụng điện phân nóng chảy trong công nghiệp sản xuất các kim loại nhẹ (Al, Mg):", "statement": "Nhôm (Al) và magnesium (Mg) là hai kim loại nhẹ có vai trò thiết yếu trong công nghiệp chế tạo máy bay, ô tô và vật liệu xây dựng. Do có tính khử mạnh, cả hai kim loại này đều được sản xuất bằng phương pháp điện phân nóng chảy.", "subitems": {"a": "Trong công nghiệp, nhôm được sản xuất từ quặng bauxite (thành phần chính là $Al_2O_3$) bằng phương pháp điện phân nóng chảy với chất phụ gia cryolite ($Na_3AlF_6$).", "b": "Mục đích chính của việc pha thêm cryolite là làm tăng nhiệt độ nóng chảy của $Al_2O_3$ lên trên $2000^\\circ\\text{C}$ để đẩy nhanh tốc độ phản ứng.", "c": "Trong thùng điện phân nhôm, các khối than chì làm cực dương (anot) bị tiêu hao dần và phải thay mới định kì do bị khí $O_2$ sinh ra đốt cháy thành $CO$ và $CO_2$.", "d": "Để sản xuất kim loại magnesium (Mg) trong công nghiệp, người ta điện phân nóng chảy trực tiếp $MgO$ tinh khiết tương tự như quy trình sản xuất nhôm từ $Al_2O_3$."}, "answers": {"a": "Đ", "b": "S", "c": "Đ", "d": "S"}, "explanation": "<strong>Giải thích chi tiết từng ý:</strong><br>a) <strong>ĐÚNG:</strong> Quy trình Hall–Héroult sản xuất nhôm bằng cách điện phân nóng chảy $Al_2O_3$ (tinh chế từ quặng bauxite) hòa tan trong cryolite ($Na_3AlF_6$).<br>b) <strong>SAI:</strong> Cryolite giúp HẠ nhiệt độ nóng chảy của hỗn hợp từ khoảng $2050^\\circ\\text{C}$ xuống khoảng $950^\\circ\\text{C}$, giúp tiết kiệm năng lượng, tăng độ dẫn điện và tạo lớp bảo vệ nhôm lỏng.<br>c) <strong>ĐÚNG:</strong> Ở nhiệt độ khoảng $950^\\circ\\text{C}$, khí $O_2$ mới sinh ra tại anot phản ứng ngay với carbon làm điện cực than chì tạo khí $CO$ và $CO_2$, khiến anot bị ăn mòn liên tục.<br>d) <strong>SAI:</strong> Magnesium được điều chế bằng phương pháp điện phân nóng chảy muối $MgCl_2$, không dùng $MgO$ vì $MgO$ có nhiệt độ nóng chảy quá cao (khoảng $2852^\\circ\\text{C}$), gây tiêu tốn rất nhiều năng lượng."}, {"id": 4, "context": "Ứng dụng điện phân dung dịch trong mạ điện và tinh luyện kim loại đồng:", "statement": "Trong kỹ thuật hiện đại, phương pháp điện phân với cực dương tan (anot làm bằng kim loại tham gia vào quá trình oxi hóa) được ứng dụng rộng rãi để mạ kim loại bảo vệ bề mặt và tinh luyện đồng đạt độ tinh khiết trên 99,99% phục vụ ngành điện lực.", "subitems": {"a": "Để mạ một lớp bạc (Ag) lên chiếc huy chương bằng đồng, chiếc huy chương phải được gắn vào cực âm (catot) còn thanh bạc tinh khiết được gắn vào cực dương (anot).", "b": "Trong quá trình tinh luyện đồng thô (chứa các tạp chất Fe, Zn, Ag, Au) bằng điện phân dung dịch $CuSO_4$, cực dương (anot) là các lá đồng tinh khiết còn cực âm (catot) là các tấm đồng thô.", "c": "Ở quy trình tinh luyện đồng nói trên, các tạp chất hoạt động mạnh hơn đồng như Fe, Zn bị oxi hóa tan vào dung dịch thành $Fe^{2+}, Zn^{2+}$ và không bị khử ở catot khi khống chế điện áp phù hợp.", "d": "Khi tiến hành mạ điện hoặc tinh luyện đồng đúng quy chuẩn với anot kim loại tương ứng, nồng độ cation kim loại đó trong dung dịch điện phân gần như không thay đổi."}, "answers": {"a": "Đ", "b": "S", "c": "Đ", "d": "Đ"}, "explanation": "<strong>Giải thích chi tiết từng ý:</strong><br>a) <strong>ĐÚNG:</strong> Theo nguyên tắc mạ điện, vật cần mạ luôn nối với catot (cực âm) để ion $Ag^+$ nhận electron bám đều lên bề mặt; kim loại mạ (thanh bạc) nối với anot (cực dương) để tan ra bù ion.<br>b) <strong>SAI:</strong> Trong tinh luyện đồng, tấm đồng thô cần tinh chế phải nối với cực dương (anot) để hòa tan vào dung dịch, còn lá đồng mỏng tinh khiết nối với cực âm (catot) để đồng tinh khiết kết tủa bám lên.<br>c) <strong>ĐÚNG:</strong> Fe, Zn có tính khử mạnh hơn Cu nên tan vào dung dịch tạo $Fe^{2+}, Zn^{2+}$; nhưng do thế điện cực chuẩn âm hơn nhiều so với $Cu^{2+}/Cu$ nên ở hiệu điện thế kiểm soát chặt, chúng không bị khử tại catot.<br>d) <strong>ĐÚNG:</strong> Lượng kim loại bị oxi hóa hòa tan từ anot bù đắp tương đương với lượng ion kim loại bị khử kết tủa lên catot, nên nồng độ ion kim loại trong dung dịch được duy trì ổn định."}];
+        const part3Data = [{"id": 1, "question": "Cho các dung dịch muối riêng biệt sau: $CuSO_4$, $KCl$, $AgNO_3$, $AlCl_3$, $FeCl_2$, $MgSO_4$, $Zn(NO_3)_2$. Khi tiến hành điện phân từng dung dịch trên với các điện cực trơ đến khi có khí thoát ra ở cả hai điện cực, có bao nhiêu dung dịch thu được kim loại bám trên bề mặt catot?", "answer": "4", "accepted_answers": ["4"], "explanation": "Trong dung dịch nước với điện cực trơ:<br>– Các cation kim loại hoạt động mạnh ($K^+, Al^{3+}, Mg^{2+}$) không bị khử trong nước (nước bị khử sinh khí $H_2$ ở catot). Do đó $KCl, AlCl_3, MgSO_4$ không sinh kim loại.<br>– Các cation kim loại từ Zn trở về sau ($Zn^{2+}, Fe^{2+}, Cu^{2+}, Ag^+$) bị khử tạo thành kim loại bám ở catot. Vậy có <strong>4</strong> dung dịch thỏa mãn là: $CuSO_4, AgNO_3, FeCl_2, Zn(NO_3)_2$."}, {"id": 2, "question": "Cho các dung dịch riêng biệt sau: $CuSO_4$, $NaCl$ (có màng ngăn), $AgNO_3$, $KBr$ (có màng ngăn), $Na_2SO_4$, $KNO_3$. Tiến hành điện phân từng dung dịch với các điện cực trơ trong một thời gian (các ion chất tan ban đầu chưa bị điện phân hết). Có bao nhiêu dung dịch có giá trị pH tăng lên so với ban đầu?", "answer": "2", "accepted_answers": ["2"], "explanation": "Xét sự biến đổi pH của từng dung dịch khi điện phân với điện cực trơ:<br>– $CuSO_4$: sinh ra $H_2SO_4$ $\\Rightarrow$ pH giảm.<br>– $NaCl$ (có màng ngăn): sinh ra $NaOH$ $\\Rightarrow$ pH tăng.<br>– $AgNO_3$: sinh ra $HNO_3$ $\\Rightarrow$ pH giảm.<br>– $KBr$ (có màng ngăn): sinh ra $KOH$ $\\Rightarrow$ pH tăng.<br>– $Na_2SO_4$ và $KNO_3$: bản chất chỉ điện phân nước, dung dịch vẫn trung tính ($pH = 7$) nên pH không đổi.<br>Vậy có <strong>2</strong> dung dịch có pH tăng lên ($NaCl$ có màng ngăn và $KBr$ có màng ngăn)."}, {"id": 3, "question": "Cho các phát biểu sau về quá trình điện phân:<br>(1) Điện phân là quá trình oxi hóa – khử xảy ra trên bề mặt các điện cực dưới tác dụng của dòng điện xoay chiều.<br>(2) Trong bình điện phân, catot nối với cực âm của nguồn điện và tại đây xảy ra quá trình khử.<br>(3) Khi điện phân dung dịch $Na_2SO_4$ với điện cực trơ, thực chất chỉ xảy ra quá trình điện phân nước.<br>(4) Khi điện phân dung dịch hỗn hợp $Cu(NO_3)_2$ và $AgNO_3$, ion $Cu^{2+}$ bị khử trước ion $Ag^+$ ở catot.<br>(5) Khi điện phân dung dịch $CuSO_4$ với cực dương bằng đồng, nồng độ ion $Cu^{2+}$ trong dung dịch hầu như không thay đổi.<br>(6) Trong quá trình điện phân dung dịch muối chứa gốc $SO_4^{2-}$ hoặc $NO_3^-$ với điện cực trơ, các ion này không bị oxi hóa ở anot mà nước bị oxi hóa giải phóng khí $O_2$.<br>Trong các phát biểu trên, có bao nhiêu phát biểu ĐÚNG?", "answer": "4", "accepted_answers": ["4"], "explanation": "(1) <strong>SAI</strong> vì điện phân dùng dòng điện một chiều.<br>(2) <strong>ĐÚNG</strong>.<br>(3) <strong>ĐÚNG</strong> vì $Na^+$ và $SO_4^{2-}$ không bị điện phân trong dung dịch nước.<br>(4) <strong>SAI</strong> vì $Ag^+$ có tính oxi hóa mạnh hơn $Cu^{2+}$ nên bị khử trước.<br>(5) <strong>ĐÚNG</strong> vì đây là hiện tượng dương cực tan.<br>(6) <strong>ĐÚNG</strong>.<br>Vậy có <strong>4</strong> phát biểu đúng gồm: (2), (3), (5), (6)."}, {"id": 4, "question": "Cho các dung dịch chất điện li sau khi tiến hành điện phân bằng hai điện cực than chì trơ:<br>(1) $K_2SO_4$, (2) $CuCl_2$, (3) $NaNO_3$, (4) $H_2SO_4$ loãng, (5) $AgNO_3$, (6) $NaOH$.<br>Những dung dịch nào có bản chất quá trình điện phân chính là sự điện phân nước (ở catot thu được $H_2$ và ở anot thu được $O_2$)? Hãy viết liền các số thứ tự theo chiều tăng dần (ví dụ: 123).", "answer": "1346", "accepted_answers": ["1346", "1, 3, 4, 6", "1,3,4,6", "1 3 4 6"], "explanation": "– (1) $K_2SO_4$, (3) $NaNO_3$: cả cation và anion đều không bị điện phân trong dung dịch nước $\\Rightarrow$ nước bị điện phân ở cả hai cực.<br>– (4) $H_2SO_4$ loãng: $H^+$ bị khử thành $H_2$ ở catot, $H_2O$ bị oxi hóa thành $O_2$ và tái tạo $H^+$ ở anot $\\Rightarrow$ tổng hợp lại là điện phân nước.<br>– (6) $NaOH$: $H_2O$ bị khử thành $H_2$ và $OH^-$ ở catot, $OH^-$ bị oxi hóa thành $O_2$ và $H_2O$ ở anot $\\Rightarrow$ tổng hợp lại là điện phân nước.<br>– (2) $CuCl_2$ tạo Cu và $Cl_2$; (5) $AgNO_3$ tạo Ag và $O_2$.<br>Các dung dịch thỏa mãn theo thứ tự tăng dần là: <strong>1346</strong>."}, {"id": 5, "question": "Cho các nhận định sau về ứng dụng thực tiễn của điện phân trong công nghiệp:<br>(1) Trong công nghiệp, kim loại Na và Mg được điều chế bằng phương pháp điện phân nóng chảy muối chloride.<br>(2) Trong sản xuất nhôm từ $Al_2O_3$ nóng chảy, cryolite giúp hạ nhiệt độ nóng chảy của hỗn hợp xuống khoảng $950^\\circ\\text{C}$.<br>(3) Điện phân dung dịch $NaCl$ bão hòa không có màng ngăn là phương pháp công nghiệp chủ yếu để sản xuất khí $Cl_2$ tinh khiết và dung dịch xút $NaOH$.<br>(4) Để mạ một lớp vàng lên vỏ đồng hồ bằng thép, vỏ đồng hồ được nối với cực dương (anot), thanh vàng nối với cực âm (catot).<br>(5) Trong tinh luyện đồng bằng điện phân, các tạp chất Ag và Au không bị oxi hóa ở anot mà lắng xuống đáy bể tạo thành bùn anot.<br>Có bao nhiêu nhận định ĐÚNG?", "answer": "3", "accepted_answers": ["3"], "explanation": "(1) <strong>ĐÚNG</strong>.<br>(2) <strong>ĐÚNG</strong>.<br>(3) <strong>SAI</strong> vì không có màng ngăn sẽ tạo nước Javel ($NaCl + NaClO$), muốn sản xuất $Cl_2$ và $NaOH$ phải dùng bình điện phân có màng ngăn.<br>(4) <strong>SAI</strong> vì vật cần mạ (vỏ đồng hồ) phải nối với cực âm (catot), thanh vàng nối với cực dương (anot).<br>(5) <strong>ĐÚNG</strong>.<br>Vậy có <strong>3</strong> nhận định đúng gồm: (1), (2), (5)."}, {"id": 6, "question": "Cho phương trình hóa học của quá trình điện phân dung dịch copper(II) sulfate ($CuSO_4$) với các điện cực trơ (các hệ số là số nguyên tối giản):<br>$a\\,CuSO_4 + b\\,H_2O \\xrightarrow{\\text{đpdd}} c\\,Cu + d\\,H_2SO_4 + e\\,O_2\\uparrow$<br>Tổng các hệ số nguyên tối giản $(a + b + c + d + e)$ trong phương trình hóa học trên bằng bao nhiêu?", "answer": "9", "accepted_answers": ["9"], "explanation": "Phương trình hóa học cân bằng tối giản của quá trình điện phân dung dịch $CuSO_4$ với điện cực trơ:<br>$$2CuSO_4 + 2H_2O \\xrightarrow{\\text{đpdd}} 2Cu + 2H_2SO_4 + O_2\\uparrow$$<br>Các hệ số lần lượt là: $a = 2, b = 2, c = 2, d = 2, e = 1$.<br>Tổng hệ số: $2 + 2 + 2 + 2 + 1 = 9$."}];
+        const GOOGLE_SHEET_URL = "https://script.google.com/macros/s/AKfycbwRRiM81mghvA7cInvJgb4rPLzWOAE3s44wer0BJcURQ4hWwoykS19pkNQ9LyzH6Q8lTQ/exec";
+        const EXAM_TITLE = "Đề Kiểm Tra Chuyên Đề Điện Phân (Lí Thuyết) — Hóa Học 12";
+        const TOTAL_DURATION_SEC = 50 * 60;
+
+        let examSubmitted = false;
+        let hasSentResults = false;
+        let lastSyncData = null;
+        let timerInterval = null;
+        let remainingSeconds = TOTAL_DURATION_SEC;
+
+        window.sName = "";
+        window.sClass = "";
+
+        const USER_STATE = { p1: {}, p2: {}, p3: {} };
+
+        function ensureMathJax(retries = 30) {
+            if (window.MathJax && window.MathJax.typesetPromise) {
+                window.MathJax.typesetPromise().catch(err => console.warn('MathJax err:', err));
+            } else if (retries > 0) {
+                setTimeout(() => ensureMathJax(retries - 1), 100);
+            }
+        }
+
+        function startExam() {
+            const nameInp = document.getElementById("studentName");
+            const classInp = document.getElementById("studentClass");
+            const name = nameInp ? nameInp.value.trim() : "";
+            const sClass = classInp ? classInp.value.trim() : "";
+
+            if (!name) {
+                alert("Vui lòng nhập Họ và tên của bạn!");
+                if (nameInp) nameInp.focus();
+                return;
+            }
+            if (!sClass) {
+                alert("Vui lòng nhập Lớp học của bạn!");
+                if (classInp) classInp.focus();
+                return;
+            }
+
+            window.sName = name;
+            window.sClass = sClass;
+            document.getElementById("displayName").innerText = name;
+            document.getElementById("displayClass").innerText = sClass;
+            document.getElementById("userStatus").innerText = "Đang làm bài";
+
+            document.getElementById("startScreen").style.display = "none";
+            document.getElementById("examContainer").style.display = "block";
+
+            renderQuestions();
+            startTimer();
+            ensureMathJax();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function startTimer() {
+            const timerEl = document.getElementById("timerText");
+            timerInterval = setInterval(() => {
+                remainingSeconds--;
+                if (remainingSeconds <= 0) {
+                    clearInterval(timerInterval);
+                    timerEl.innerText = "00:00";
+                    alert("Đã hết thời gian làm bài! Hệ thống tự động nộp bài của bạn.");
+                    submitExam(true);
+                    return;
+                }
+                const m = Math.floor(remainingSeconds / 60);
+                const s = remainingSeconds % 60;
+                timerEl.innerText = `${m < 10 ? '0' : ''}${m}:${s < 10 ? '0' : ''}${s}`;
+            }, 1000);
+        }
+
+        function renderQuestions() {
+            const c1 = document.getElementById("part1Container");
+            c1.innerHTML = "";
+            part1Data.forEach(q => {
+                let optHtml = "";
+                ['A', 'B', 'C', 'D'].forEach(opt => {
+                    optHtml += `
+                        <div class="option-item" id="opt_p1_${q.id}_${opt}" onclick="selectOptionP1(${q.id}, '${opt}')">
+                            <span class="option-label">${opt}.</span>
+                            <span class="option-text">${q.options[opt]}</span>
+                        </div>
+                    `;
+                });
+                c1.innerHTML += `
+                    <div class="q-card" id="card_p1_${q.id}">
+                        <div class="q-title"><span class="q-badge">Câu ${q.id}</span>${q.question}</div>
+                        <div>${optHtml}</div>
+                        <div class="explanation-box" id="exp_p1_${q.id}">
+                            <div class="font-bold text-emerald-800 mb-1"><i class="fa-solid fa-circle-check"></i> Đáp án đúng: ${q.answer}</div>
+                            <div>${q.explanation}</div>
+                        </div>
+                    </div>
+                `;
+            });
+
+            const c2 = document.getElementById("part2Container");
+            c2.innerHTML = "";
+            part2Data.forEach(q => {
+                let subHtml = "";
+                ['a', 'b', 'c', 'd'].forEach(label => {
+                    subHtml += `
+                        <div class="sub-row">
+                            <div class="text-xs sm:text-sm font-medium text-slate-800 leading-relaxed text-justify">
+                                <span class="font-bold text-indigo-700">${label})</span> ${q.subitems[label]}
+                            </div>
+                            <div class="flex items-center gap-2 self-end sm:self-center shrink-0">
+                                <button type="button" class="btn-ds" id="btn_p2_${q.id}_${label}_D" onclick="selectSubP2(${q.id}, '${label}', 'Đ')">Đúng</button>
+                                <button type="button" class="btn-ds" id="btn_p2_${q.id}_${label}_S" onclick="selectSubP2(${q.id}, '${label}', 'S')">Sai</button>
+                            </div>
+                        </div>
+                    `;
+                });
+                c2.innerHTML += `
+                    <div class="q-card" id="card_p2_${q.id}">
+                        <div class="q-title"><span class="q-badge">Câu ${q.id}</span><strong>${q.context}</strong> ${q.statement}</div>
+                        <div>${subHtml}</div>
+                        <div class="explanation-box" id="exp_p2_${q.id}">
+                            <div class="font-bold text-indigo-900 mb-1"><i class="fa-solid fa-circle-check"></i> Đáp án: a) ${q.answers.a} | b) ${q.answers.b} | c) ${q.answers.c} | d) ${q.answers.d}</div>
+                            <div>${q.explanation}</div>
+                        </div>
+                    </div>
+                `;
+            });
+
+            const c3 = document.getElementById("part3Container");
+            c3.innerHTML = "";
+            part3Data.forEach(q => {
+                c3.innerHTML += `
+                    <div class="q-card" id="card_p3_${q.id}">
+                        <div class="q-title"><span class="q-badge">Câu ${q.id}</span>${q.question}</div>
+                        <div class="flex items-center gap-3 mt-3">
+                            <label class="text-xs sm:text-sm font-bold text-slate-600">Đáp số:</label>
+                            <input type="text" id="ans_p3_${q.id}" oninput="updateProgress()" placeholder="Nhập đáp số..." class="short-input">
+                        </div>
+                        <div class="explanation-box" id="exp_p3_${q.id}">
+                            <div class="font-bold text-teal-900 mb-1"><i class="fa-solid fa-circle-check"></i> Đáp số chuẩn: ${q.answer}</div>
+                            <div>${q.explanation}</div>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        function selectOptionP1(qid, opt) {
+            if (examSubmitted) return;
+            USER_STATE.p1[qid] = opt;
+            ['A', 'B', 'C', 'D'].forEach(o => {
+                const el = document.getElementById(`opt_p1_${qid}_${o}`);
+                if (el) el.classList.remove("selected");
+            });
+            const cur = document.getElementById(`opt_p1_${qid}_${opt}`);
+            if (cur) cur.classList.add("selected");
+            updateProgress();
+        }
+
+        function selectSubP2(qid, label, val) {
+            if (examSubmitted) return;
+            if (!USER_STATE.p2[qid]) USER_STATE.p2[qid] = {};
+            USER_STATE.p2[qid][label] = val;
+            const btnD = document.getElementById(`btn_p2_${qid}_${label}_D`);
+            const btnS = document.getElementById(`btn_p2_${qid}_${label}_S`);
+            if (val === 'Đ') {
+                if (btnD) btnD.classList.add("active-d");
+                if (btnS) btnS.classList.remove("active-s");
+            } else {
+                if (btnS) btnS.classList.add("active-s");
+                if (btnD) btnD.classList.remove("active-d");
+            }
+            updateProgress();
+        }
+
+        function updateProgress() {
+            let answered = 0;
+            answered += Object.keys(USER_STATE.p1).length;
+            Object.keys(USER_STATE.p2).forEach(qid => {
+                answered += Object.keys(USER_STATE.p2[qid]).length;
+            });
+            part3Data.forEach(q => {
+                const inp = document.getElementById(`ans_p3_${q.id}`);
+                if (inp && inp.value.trim() !== "") answered++;
+            });
+            const totalItems = 18 + 16 + 6;
+            const pct = Math.min(100, Math.round((answered / totalItems) * 100));
+            document.getElementById("progressFill").style.width = pct + "%";
+            document.getElementById("progressPct").innerText = pct + "%";
+        }
+
+        function submitExam(autoSubmit = false) {
+            if (examSubmitted) return;
+            if (!autoSubmit && !confirm("Bạn có chắc chắn muốn nộp bài để xem kết quả và lời giải chi tiết?")) {
+                return;
+            }
+            examSubmitted = true;
+            if (timerInterval) clearInterval(timerInterval);
+            document.getElementById("userStatus").innerText = "Đã hoàn thành";
+
+            part3Data.forEach(q => {
+                const inp = document.getElementById(`ans_p3_${q.id}`);
+                USER_STATE.p3[q.id] = inp ? inp.value.trim() : "";
+                if (inp) inp.disabled = true;
+            });
+
+            // Phần I: 18 câu × 0,25 = 4,5đ
+            let scoreP1 = 0, correctP1 = 0;
+            part1Data.forEach(q => {
+                const uAns = USER_STATE.p1[q.id];
+                const card = document.getElementById(`card_p1_${q.id}`);
+                if (uAns === q.answer) {
+                    scoreP1 += 0.25;
+                    correctP1++;
+                    if (card) card.style.borderColor = "#22c55e";
+                } else {
+                    if (card) card.style.borderColor = "#ef4444";
+                }
+                ['A', 'B', 'C', 'D'].forEach(k => {
+                    const optEl = document.getElementById(`opt_p1_${q.id}_${k}`);
+                    if (!optEl) return;
+                    if (k === q.answer) optEl.classList.add("correct-opt");
+                    else if (k === uAns) optEl.classList.add("wrong-opt");
+                });
+            });
+
+            // Phần II: 4 câu (0.1 / 0.25 / 0.5 / 1.0) = 4,0đ
+            let scoreP2 = 0, correctSubP2 = 0;
+            const p2Scale = [0, 0.1, 0.25, 0.5, 1.0];
+            part2Data.forEach(q => {
+                const uMap = USER_STATE.p2[q.id] || {};
+                let cCount = 0;
+                ['a', 'b', 'c', 'd'].forEach(label => {
+                    const rightAns = q.answers[label];
+                    const uAns = uMap[label];
+                    const btnD = document.getElementById(`btn_p2_${q.id}_${label}_D`);
+                    const btnS = document.getElementById(`btn_p2_${q.id}_${label}_S`);
+                    if (btnD) btnD.disabled = true;
+                    if (btnS) btnS.disabled = true;
+
+                    if (uAns === rightAns) {
+                        cCount++;
+                        correctSubP2++;
+                    }
+                    if (rightAns === 'Đ' && btnD) btnD.classList.add("correct-choice");
+                    if (rightAns === 'S' && btnS) btnS.classList.add("correct-choice");
+                    if (uAns && uAns !== rightAns) {
+                        if (uAns === 'Đ' && btnD) btnD.classList.add("wrong-choice");
+                        if (uAns === 'S' && btnS) btnS.classList.add("wrong-choice");
+                    }
+                });
+                scoreP2 += p2Scale[cCount];
+                const card = document.getElementById(`card_p2_${q.id}`);
+                if (card) card.style.borderColor = cCount === 4 ? "#22c55e" : (cCount >= 2 ? "#f59e0b" : "#ef4444");
+            });
+
+            // Phần III: 6 câu × 0,25 = 1,5đ
+            let scoreP3 = 0, correctP3 = 0;
+            part3Data.forEach(q => {
+                const uAns = (USER_STATE.p3[q.id] || "").trim().toLowerCase();
+                const accepted = q.accepted_answers.map(a => a.toLowerCase());
+                const inp = document.getElementById(`ans_p3_${q.id}`);
+                const card = document.getElementById(`card_p3_${q.id}`);
+                if (accepted.includes(uAns)) {
+                    scoreP3 += 0.25;
+                    correctP3++;
+                    if (inp) inp.classList.add("input-correct");
+                    if (card) card.style.borderColor = "#22c55e";
+                } else {
+                    if (inp) inp.classList.add("input-incorrect");
+                    if (card) card.style.borderColor = "#ef4444";
+                }
+            });
+
+            const totalScore = Math.min(10, Math.round((scoreP1 + scoreP2 + scoreP3) * 100) / 100).toFixed(2);
+            const totalCorrectItems = correctP1 + correctSubP2 + correctP3;
+            const totalItems = 40;
+
+            document.getElementById("submitWrap").style.display = "none";
+            document.getElementById("resultPanel").style.display = "block";
+            document.getElementById("finalScore").innerText = totalScore;
+
+            const spentSecs = TOTAL_DURATION_SEC - remainingSeconds;
+            const spentM = Math.floor(spentSecs / 60);
+            const spentS = spentSecs % 60;
+            const tSpent = `${spentM} phút ${spentS} giây`;
+
+            document.getElementById("resultDetails").innerHTML = `
+                Thí sinh: <strong>${window.sName}</strong> | Lớp: <strong>${window.sClass}</strong> | Thời gian làm bài: <strong>${tSpent}</strong><br>
+                Điểm Phần I: <strong>${scoreP1.toFixed(2)} / 4,50</strong> (${correctP1}/18 câu đúng)<br>
+                Điểm Phần II: <strong>${scoreP2.toFixed(2)} / 4,00</strong> (${correctSubP2}/16 ý đúng)<br>
+                Điểm Phần III: <strong>${scoreP3.toFixed(2)} / 1,50</strong> (${correctP3}/6 câu đúng)<br>
+                Tổng điểm toàn bài: <span class="text-base font-extrabold text-sky-700">${totalScore} / 10,0</span>
+            `;
+
+            document.querySelectorAll(".explanation-box").forEach(box => { box.style.display = "block"; });
+            ensureMathJax();
+
+            if (parseFloat(totalScore) >= 8.0 && typeof confetti === 'function') {
+                confetti({ particleCount: 100, spread: 70, origin: { y: 0.6 } });
+            }
+
+            document.getElementById("resultPanel").scrollIntoView({ behavior: "smooth" });
+
+            const sName = (typeof window.sName !== 'undefined' && window.sName)
+                || (document.getElementById('displayName') && document.getElementById('displayName').innerText.trim())
+                || (document.getElementById('studentName') && document.getElementById('studentName').value.trim())
+                || 'Học sinh';
+            const sClass = (typeof window.sClass !== 'undefined' && window.sClass)
+                || (document.getElementById('displayClass') && document.getElementById('displayClass').innerText.trim())
+                || (document.getElementById('studentClass') && document.getElementById('studentClass').value.trim())
+                || '12';
+
+            const payload = {
+                timestamp: new Date().toLocaleString("vi-VN", { timeZone: "Asia/Ho_Chi_Minh" }),
+                name: sName,
+                studentName: sName,
+                hoTen: sName,
+                fullName: sName,
+                className: sClass,
+                studentClass: sClass,
+                class: sClass,
+                lop: sClass,
+                lesson: EXAM_TITLE,
+                examTitle: EXAM_TITLE,
+                tenBai: EXAM_TITLE,
+                deThi: EXAM_TITLE,
+                score: String(totalScore),
+                totalScore: String(totalScore),
+                diem: String(totalScore),
+                diemSo: String(totalScore),
+                grade: String(totalScore),
+                correct: `${totalCorrectItems}/${totalItems}`,
+                correctCount: String(totalCorrectItems),
+                soCauDung: String(totalCorrectItems),
+                tongSoCau: String(totalItems),
+                soCauSai: String(totalItems - totalCorrectItems),
+                incorrectCount: String(totalItems - totalCorrectItems),
+                timeSpent: tSpent,
+                thoiGian: tSpent,
+                subject: "Hóa Học",
+                monHoc: "Hóa học",
+                chuyenMuc: "vatli102.com/hoa/",
+                sourceDomain: window.location.hostname || "local"
+            };
+
+            lastSyncData = payload;
+            syncToGoogleSheet(payload);
+        }
+
+        function forceSyncManual() {
+            if (lastSyncData) {
+                hasSentResults = false;
+                executeSheetFetch(lastSyncData);
+            }
+        }
+
+        function syncToGoogleSheet(payload) {
+            const host = (window.location.hostname || '').toLowerCase();
+            const proto = window.location.protocol;
+            const isAllowed = (host === 'vatli102.com' || host === 'www.vatli102.com' || proto === 'file:' || host === 'localhost' || host === '127.0.0.1' || host === '');
+            if (!isAllowed) return;
+            executeSheetFetch(payload);
+        }
+
+        function executeSheetFetch(payload) {
+            if (hasSentResults) return;
+            hasSentResults = true;
+
+            const statusEl = document.getElementById("sheetSyncStatus");
+            if (statusEl) {
+                statusEl.style.display = 'block';
+                statusEl.style.background = '#fefce8';
+                statusEl.style.border = '1.5px solid #fef08a';
+                statusEl.style.color = '#854d0e';
+                statusEl.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Đang đồng bộ kết quả lên sổ điểm Google Sheet...';
+            }
+
+            fetch(GOOGLE_SHEET_URL, {
+                method: "POST",
+                mode: "no-cors",
+                headers: { "Content-Type": "text/plain;charset=utf-8" },
+                body: JSON.stringify(payload)
+            })
+            .then(() => {
+                if (statusEl) {
+                    statusEl.style.background = '#f0fdf4';
+                    statusEl.style.border = '1.5px solid #bbf7d0';
+                    statusEl.style.color = '#15803d';
+                    statusEl.innerHTML = '<i class="fa-solid fa-circle-check"></i> Đã đồng bộ kết quả thành công vào Google Sheet môn Hóa! ' +
+                        '<button type="button" onclick="forceSyncManual()" style="margin-left: 8px; padding: 4px 10px; font-size: 0.78rem; background: #16a34a; color: white; border: none; border-radius: 6px; cursor: pointer; font-weight: 700;">Bấm để đồng bộ ngay vào Google Sheet</button>';
+                }
+            })
+            .catch(err => {
+                console.warn("Lỗi đồng bộ:", err);
+                if (statusEl) {
+                    statusEl.style.background = '#fef2f2';
+                    statusEl.style.border = '1.5px solid #fecaca';
+                    statusEl.style.color = '#991b1b';
+                    statusEl.innerHTML = '<i class="fa-solid fa-triangle-exclamation"></i> Chưa thể tự động đồng bộ. ' +
+                        '<button type="button" onclick="forceSyncManual()" style="margin-left: 8px; padding: 4px 10px; font-size: 0.78rem; background: #1d4ed8; color: white; border: none; border-radius: 6px; cursor: pointer; font-weight: 700;">Bấm để đồng bộ ngay vào Google Sheet</button>';
+                }
+            });
+        }
+    </script>
+</body>
+</html>
