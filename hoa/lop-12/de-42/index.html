@@ -488,18 +488,28 @@
             syncToGoogleSheet(payload);
         }
 
-        function forceSyncManual() {
-            if (lastSyncData) {
-                hasSentResults = false;
+        function retrySyncOnError() {
+            if (lastSyncData && !hasSentResults) {
                 executeSheetFetch(lastSyncData);
             }
         }
 
         function syncToGoogleSheet(payload) {
             const host = (window.location.hostname || '').toLowerCase();
-            const proto = window.location.protocol;
-            const isAllowed = (host === 'vatli102.com' || host === 'www.vatli102.com' || proto === 'file:' || host === 'localhost' || host === '127.0.0.1' || host === '');
-            if (!isAllowed) return;
+            const isVatli102 = (host === 'vatli102.com' || host === 'www.vatli102.com');
+            const statusEl = document.getElementById("sheetSyncStatus");
+
+            if (!isVatli102) {
+                if (statusEl) {
+                    statusEl.style.display = 'block';
+                    statusEl.style.background = '#f0f9ff';
+                    statusEl.style.border = '1.5px solid #bae6fd';
+                    statusEl.style.color = '#0369a1';
+                    statusEl.innerHTML = '<i class="fa-solid fa-circle-info"></i> <strong>Chế độ xem trước cục bộ:</strong> Kết quả chỉ tự động đồng bộ 1 lần duy nhất khi học sinh làm bài trực tiếp trên <strong>vatli102.com</strong>.';
+                }
+                return;
+            }
+
             executeSheetFetch(payload);
         }
 
@@ -513,7 +523,7 @@
                 statusEl.style.background = '#fefce8';
                 statusEl.style.border = '1.5px solid #fef08a';
                 statusEl.style.color = '#854d0e';
-                statusEl.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Đang đồng bộ kết quả lên sổ điểm Google Sheet...';
+                statusEl.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Đang tự động đồng bộ kết quả lên Google Sheet (1 lần duy nhất)...';
             }
 
             fetch(GOOGLE_SHEET_URL, {
@@ -527,18 +537,18 @@
                     statusEl.style.background = '#f0fdf4';
                     statusEl.style.border = '1.5px solid #bbf7d0';
                     statusEl.style.color = '#15803d';
-                    statusEl.innerHTML = '<i class="fa-solid fa-circle-check"></i> Đã đồng bộ kết quả thành công vào Google Sheet môn Hóa! ' +
-                        '<button type="button" onclick="forceSyncManual()" style="margin-left: 8px; padding: 4px 10px; font-size: 0.78rem; background: #16a34a; color: white; border: none; border-radius: 6px; cursor: pointer; font-weight: 700;">Bấm để đồng bộ ngay vào Google Sheet</button>';
+                    statusEl.innerHTML = '<i class="fa-solid fa-circle-check"></i> Đã tự động đồng bộ kết quả thành công vào Google Sheet môn Hóa trên <strong>vatli102.com</strong> (chỉ ghi nhận 1 lần duy nhất).';
                 }
             })
             .catch(err => {
                 console.warn("Lỗi đồng bộ:", err);
+                hasSentResults = false;
                 if (statusEl) {
                     statusEl.style.background = '#fef2f2';
                     statusEl.style.border = '1.5px solid #fecaca';
                     statusEl.style.color = '#991b1b';
-                    statusEl.innerHTML = '<i class="fa-solid fa-triangle-exclamation"></i> Chưa thể tự động đồng bộ. ' +
-                        '<button type="button" onclick="forceSyncManual()" style="margin-left: 8px; padding: 4px 10px; font-size: 0.78rem; background: #1d4ed8; color: white; border: none; border-radius: 6px; cursor: pointer; font-weight: 700;">Bấm để đồng bộ ngay vào Google Sheet</button>';
+                    statusEl.innerHTML = '<i class="fa-solid fa-triangle-exclamation"></i> Lỗi kết nối khi đồng bộ. ' +
+                        '<button type="button" onclick="retrySyncOnError()" style="margin-left: 8px; padding: 4px 10px; font-size: 0.78rem; background: #1d4ed8; color: white; border: none; border-radius: 6px; cursor: pointer; font-weight: 700;">Thử đồng bộ lại</button>';
                 }
             });
         }
