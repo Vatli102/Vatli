@@ -652,7 +652,10 @@ var STORAGE_KEY = "toan12_oxyz_20cau_submissions";
 
 function getActiveWebhookUrl() {
     var custom = localStorage.getItem("custom_sheets_url");
-    return (custom && custom.trim().length > 10) ? custom.trim() : GOOGLE_SHEETS_URL;
+    if (custom && custom.trim().indexOf("https://script.google.com/") === 0) {
+        return custom.trim();
+    }
+    return GOOGLE_SHEETS_URL;
 }
 
 function saveCustomWebhook() {
@@ -660,11 +663,15 @@ function saveCustomWebhook() {
     if (!inp) return;
     var val = inp.value.trim();
     if (val) {
+        if (val.indexOf("https://script.google.com/") !== 0) {
+            alert("URL phải là liên kết Google Apps Script Web App (https://script.google.com/macros/s/.../exec). Hệ thống đã tự định tuyến sẵn về Google Sheet 13b99GLqtaW5HKVbBNykWvOG7Uq6Vk1L00ZSUHH1WxSk của Cô rồi ạ!");
+            return;
+        }
         localStorage.setItem("custom_sheets_url", val);
         alert("Đã lưu liên kết Google Sheet riêng thành công!");
     } else {
         localStorage.removeItem("custom_sheets_url");
-        alert("Đã đặt lại về Google Sheets mặc định của Vatli102.");
+        alert("Đã đặt lại về Google Sheets mặc định của hệ thống.");
     }
 }
 
@@ -679,6 +686,8 @@ function syncToGoogleSheets(sub) {
     var payload = JSON.stringify({
         name: sub.name,
         className: sub.className,
+        subject: "Toán Học",
+        sheetId: "13b99GLqtaW5HKVbBNykWvOG7Uq6Vk1L00ZSUHH1WxSk",
         lesson: sub.lesson,
         correct: sub.correct,
         score: sub.score,
