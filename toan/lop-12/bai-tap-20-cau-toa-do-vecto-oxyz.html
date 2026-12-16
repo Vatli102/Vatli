@@ -135,6 +135,92 @@
             border-top: 1px solid var(--border);
             padding-top: 14px;
         }
+        .student-box {
+            background: #F8FAFC;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 16px 20px;
+            margin-bottom: 20px;
+        }
+        .student-box-title {
+            font-weight: 700;
+            font-size: 14.5px;
+            color: var(--primary);
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .student-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 12px;
+        }
+        @media (max-width: 650px) { .student-grid { grid-template-columns: 1fr; } }
+        .form-field label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-main);
+            margin-bottom: 4px;
+        }
+        .form-control {
+            width: 100%;
+            padding: 9px 12px;
+            border: 1px solid #CBD5E1;
+            border-radius: 6px;
+            font-size: 14.5px;
+            outline: none;
+            background: #FFF;
+        }
+        .form-control:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+        }
+        .sync-status {
+            margin-top: 10px;
+            padding: 8px 14px;
+            border-radius: 8px;
+            background: #EFF6FF;
+            color: #1E40AF;
+            font-size: 13.5px;
+            font-weight: 600;
+            display: inline-block;
+        }
+        .sync-status.success {
+            background: #ECFDF5;
+            color: #065F46;
+        }
+        .webhook-config {
+            margin-top: 16px;
+            font-size: 13px;
+            color: var(--text-muted);
+            background: #F8FAFC;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 10px 14px;
+        }
+        .webhook-config summary {
+            cursor: pointer;
+            font-weight: 600;
+            color: var(--primary);
+        }
+        .webhook-row {
+            display: flex;
+            gap: 8px;
+            margin-top: 8px;
+        }
+        .btn-sm {
+            background: var(--accent);
+            color: #FFF;
+            border: none;
+            padding: 8px 14px;
+            border-radius: 6px;
+            font-weight: 700;
+            font-size: 13px;
+            cursor: pointer;
+            white-space: nowrap;
+        }
     </style>
 </head>
 <body>
@@ -166,7 +252,7 @@
         <div class="quiz-meta">
             <span>Toán 12 • Hệ tọa độ Oxyz</span>
             <span>Số lượng: 20 câu (8 NB - 7 TH - 5 VD)</span>
-            <span>Chấm điểm &amp; Lời giải chi tiết</span>
+            <span>Đồng bộ Google Sheets &amp; Lời giải chi tiết</span>
         </div>
     </div>
 
@@ -174,18 +260,45 @@
         <b>Ghi nhớ công thức:</b> Trong không gian $Oxyz$, với $A(x_A; y_A; z_A)$, $B(x_B; y_B; z_B)$ ta có $\overrightarrow{AB} = (x_B - x_A; y_B - y_A; z_B - z_A)$ và $\vec{u} = x\vec{i} + y\vec{j} + z\vec{k} \Leftrightarrow \vec{u} = (x; y; z)$.
     </div>
 
+    <div class="student-box" id="studentBox">
+        <div class="student-box-title">
+            <i class="fa-solid fa-user-graduate" style="color: var(--accent);"></i>
+            Thông tin học sinh (Tự động lưu kết quả về Google Sheets)
+        </div>
+        <div class="student-grid">
+            <div class="form-field">
+                <label for="studentName">Họ và tên học sinh <span style="color:#EF4444;">*</span></label>
+                <input type="text" id="studentName" class="form-control" placeholder="Ví dụ: Nguyễn Văn An">
+            </div>
+            <div class="form-field">
+                <label for="studentClass">Lớp <span style="color:#EF4444;">*</span></label>
+                <input type="text" id="studentClass" class="form-control" placeholder="Ví dụ: 12A1">
+            </div>
+        </div>
+    </div>
+
     <div class="result-box" id="resultBox">
         <div style="font-size: 16px; font-weight: 600;">KẾT QUẢ BÀI LÀM</div>
         <div class="score-val" id="scoreText">0 / 10 điểm</div>
         <div class="score-desc" id="detailScore">Đúng 0 / 20 câu.</div>
+        <div class="sync-status" id="syncStatusText">⏳ Đang đồng bộ kết quả lên Google Sheets...</div>
     </div>
 
     <div id="quizContainer"></div>
 
     <div class="action-bar">
-        <button class="btn" id="submitBtn" onclick="gradeQuiz()">Nộp bài &amp; Chấm điểm</button>
+        <button class="btn" id="submitBtn" onclick="gradeQuiz()">Nộp bài &amp; Lưu Google Sheets</button>
         <button class="btn" id="retryBtn" style="display:none; background:#475569; margin-left:12px;" onclick="resetQuiz()">Làm lại</button>
     </div>
+
+    <details class="webhook-config">
+        <summary><i class="fa-solid fa-table"></i> Cấu hình Google Sheet riêng của Giáo viên (nếu cần)</summary>
+        <p style="margin-top:6px;">Mặc định đã đồng bộ về Google Sheets của hệ thống Vatli102. Nếu Thầy/Cô muốn lưu về Google Sheet riêng, dán Web App URL (Apps Script) vào ô dưới đây:</p>
+        <div class="webhook-row">
+            <input type="text" id="customWebhookInput" class="form-control" placeholder="https://script.google.com/macros/s/.../exec">
+            <button type="button" class="btn-sm" onclick="saveCustomWebhook()">Lưu URL</button>
+        </div>
+    </details>
 
     <div class="footer-note">
         Tài liệu ôn luyện Toán 12 • Trường THPT Phan Bội Châu • GV Bùi Thị Hằng
@@ -437,8 +550,86 @@ var QUIZ_DATA = {
         }
     ]
 };
+var GOOGLE_SHEETS_URL = "https://script.google.com/macros/s/AKfycbycB2ttbYIyAElV-YSkBiEKCv1UI3uzoQ4db5qi9DdgLWiZc90vHiSaejPaO0mBhYro/exec";
+var LESSON_NAME = "Toán 12 - 20 Câu Trắc Nghiệm: Tìm tọa độ vectơ (Oxyz)";
+var STORAGE_KEY = "toan12_oxyz_20cau_submissions";
+
+function getActiveWebhookUrl() {
+    var custom = localStorage.getItem("custom_sheets_url");
+    return (custom && custom.trim().length > 10) ? custom.trim() : GOOGLE_SHEETS_URL;
+}
+
+function saveCustomWebhook() {
+    var inp = document.getElementById("customWebhookInput");
+    if (!inp) return;
+    var val = inp.value.trim();
+    if (val) {
+        localStorage.setItem("custom_sheets_url", val);
+        alert("Đã lưu liên kết Google Sheet riêng thành công!");
+    } else {
+        localStorage.removeItem("custom_sheets_url");
+        alert("Đã đặt lại về Google Sheets mặc định của Vatli102.");
+    }
+}
+
+function syncToGoogleSheets(sub) {
+    var targetUrl = getActiveWebhookUrl();
+    var syncText = document.getElementById("syncStatusText");
+    if (syncText) {
+        syncText.classList.remove("success");
+        syncText.innerHTML = "⏳ Đang lưu kết quả của <strong>" + sub.name + " (" + sub.className + ")</strong> lên Google Sheets...";
+    }
+
+    var payload = JSON.stringify({
+        name: sub.name,
+        className: sub.className,
+        lesson: sub.lesson,
+        correct: sub.correct,
+        score: sub.score,
+        rawScore: sub.score,
+        time: sub.timestamp
+    });
+
+    try {
+        fetch(targetUrl, {
+            method: "POST",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: payload,
+            redirect: "follow"
+        }).then(function() {
+            if (syncText) {
+                syncText.classList.add("success");
+                syncText.innerHTML = "✓ Kết quả của <strong>" + sub.name + " (" + sub.className + ")</strong> đã được đồng bộ tự động vào Google Sheets!";
+            }
+        }).catch(function() {
+            try {
+                fetch(targetUrl, {
+                    method: "POST",
+                    mode: "no-cors",
+                    headers: { "Content-Type": "text/plain;charset=utf-8" },
+                    body: payload
+                });
+                if (syncText) {
+                    syncText.classList.add("success");
+                    syncText.innerHTML = "✓ Đã gửi kết quả của <strong>" + sub.name + " (" + sub.className + ")</strong> lên Google Sheets!";
+                }
+            } catch(e) {
+                if (syncText) {
+                    syncText.innerHTML = "⚠ Không thể kết nối mạng để gửi lên Google Sheets, kết quả đã lưu tạm trên máy.";
+                }
+            }
+        });
+    } catch(e) {}
+}
 
 function renderQuiz() {
+    var sn = localStorage.getItem("saved_student_name");
+    var sc = localStorage.getItem("saved_student_class");
+    var cw = localStorage.getItem("custom_sheets_url");
+    if (sn && document.getElementById("studentName")) document.getElementById("studentName").value = sn;
+    if (sc && document.getElementById("studentClass")) document.getElementById("studentClass").value = sc;
+    if (cw && document.getElementById("customWebhookInput")) document.getElementById("customWebhookInput").value = cw;
+
     var container = document.getElementById("quizContainer");
     var html = "";
     for (var i = 0; i < QUIZ_DATA.part1.length; i++) {
@@ -466,6 +657,21 @@ function renderQuiz() {
 }
 
 function gradeQuiz() {
+    var nameInp = document.getElementById("studentName");
+    var classInp = document.getElementById("studentClass");
+    var studentName = nameInp ? nameInp.value.trim() : "";
+    var studentClass = classInp ? classInp.value.trim() : "";
+
+    if (!studentName || !studentClass) {
+        alert("Vui lòng nhập đầy đủ Họ và tên và Lớp trước khi nộp bài để đồng bộ kết quả lên Google Sheets!");
+        if (!studentName && nameInp) nameInp.focus();
+        else if (classInp) classInp.focus();
+        return;
+    }
+
+    localStorage.setItem("saved_student_name", studentName);
+    localStorage.setItem("saved_student_class", studentClass);
+
     var total = 0;
     var max = QUIZ_DATA.part1.length;
     for (var i = 0; i < max; i++) {
@@ -482,10 +688,28 @@ function gradeQuiz() {
     }
     var score10 = (total / max * 10).toFixed(2);
     document.getElementById('scoreText').innerText = score10 + ' / 10 điểm';
-    document.getElementById('detailScore').innerText = 'Đúng ' + total + ' / ' + max + ' câu. Xem lời giải chi tiết bên dưới mỗi câu.';
+    document.getElementById('detailScore').innerText = 'Học sinh: ' + studentName + ' (' + studentClass + ') — Đúng ' + total + ' / ' + max + ' câu.';
     document.getElementById('resultBox').style.display = 'block';
     document.getElementById('submitBtn').style.display = 'none';
     document.getElementById('retryBtn').style.display = 'inline-block';
+
+    var sub = {
+        name: studentName,
+        className: studentClass,
+        lesson: LESSON_NAME,
+        correct: total + "/" + max,
+        score: score10,
+        timestamp: new Date().toLocaleString("vi-VN")
+    };
+
+    try {
+        var list = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+        list.unshift(sub);
+        if (list.length > 200) list.pop();
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+    } catch(e) {}
+
+    syncToGoogleSheets(sub);
     window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
