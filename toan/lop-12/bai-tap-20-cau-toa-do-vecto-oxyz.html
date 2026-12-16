@@ -137,26 +137,98 @@
         }
         .student-box {
             background: #F8FAFC;
-            border: 1px solid var(--border);
-            border-radius: 10px;
-            padding: 16px 20px;
-            margin-bottom: 20px;
+            border: 1.5px solid #CBD5E1;
+            border-radius: 14px;
+            padding: 26px 28px;
+            margin: 10px auto 20px auto;
+            max-width: 540px;
+            box-shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
         }
-        .student-box-title {
-            font-weight: 700;
-            font-size: 14.5px;
-            color: var(--primary);
-            margin-bottom: 10px;
+        .student-badge-icon {
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            background: #EFF6FF;
+            color: var(--accent);
             display: flex;
             align-items: center;
-            gap: 8px;
+            justify-content: center;
+            font-size: 22px;
+            margin: 0 auto 12px auto;
+        }
+        .student-box-title {
+            font-weight: 800;
+            font-size: 18px;
+            color: var(--primary);
+            text-align: center;
+            margin-bottom: 6px;
+        }
+        .student-box-desc {
+            font-size: 13.5px;
+            color: var(--text-muted);
+            text-align: center;
+            margin-bottom: 18px;
         }
         .student-grid {
             display: grid;
-            grid-template-columns: 2fr 1fr;
-            gap: 12px;
+            grid-template-columns: 1fr;
+            gap: 14px;
         }
-        @media (max-width: 650px) { .student-grid { grid-template-columns: 1fr; } }
+        .btn-start {
+            width: 100%;
+            margin-top: 16px;
+            background: linear-gradient(135deg, #0B2545, #2563EB);
+            color: #FFF;
+            border: none;
+            padding: 13px 24px;
+            font-size: 15.5px;
+            font-weight: 800;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: transform 0.15s, box-shadow 0.15s;
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+        }
+        .btn-start:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 6px 16px rgba(37, 99, 235, 0.32);
+        }
+        .active-student-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+            background: #F1F5F9;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 10px 16px;
+            margin-bottom: 16px;
+            font-size: 14px;
+        }
+        .progress-wrap {
+            margin-bottom: 20px;
+        }
+        .progress-bar-bg {
+            width: 100%;
+            height: 8px;
+            background: #E2E8F0;
+            border-radius: 999px;
+            overflow: hidden;
+        }
+        .progress-bar-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #2563EB, #10B981);
+            transition: width 0.25s ease;
+        }
+        .progress-label {
+            display: flex;
+            justify-content: space-between;
+            font-size: 12.5px;
+            color: var(--text-muted);
+            font-weight: 600;
+            margin-top: 5px;
+        }
         .form-field label {
             display: block;
             font-size: 13px;
@@ -261,44 +333,68 @@
     </div>
 
     <div class="student-box" id="studentBox">
-        <div class="student-box-title">
-            <i class="fa-solid fa-user-graduate" style="color: var(--accent);"></i>
-            Thông tin học sinh (Tự động lưu kết quả về Google Sheets)
+        <div class="student-badge-icon">
+            <i class="fa-solid fa-user-pen"></i>
         </div>
+        <div class="student-box-title">THÔNG TIN HỌC SINH LÀM BÀI</div>
+        <div class="student-box-desc">Vui lòng nhập đầy đủ Họ và tên và Lớp trước khi bắt đầu làm đề &amp; tự động lưu kết quả vào Google Sheets.</div>
         <div class="student-grid">
             <div class="form-field">
                 <label for="studentName">Họ và tên học sinh <span style="color:#EF4444;">*</span></label>
-                <input type="text" id="studentName" class="form-control" placeholder="Ví dụ: Nguyễn Văn An">
+                <input type="text" id="studentName" class="form-control" placeholder="Ví dụ: Nguyễn Văn An" onkeydown="if(event.key==='Enter') startQuizExam();">
             </div>
             <div class="form-field">
                 <label for="studentClass">Lớp <span style="color:#EF4444;">*</span></label>
-                <input type="text" id="studentClass" class="form-control" placeholder="Ví dụ: 12A1">
+                <input type="text" id="studentClass" class="form-control" placeholder="Ví dụ: 12A1" onkeydown="if(event.key==='Enter') startQuizExam();">
             </div>
         </div>
+        <button type="button" class="btn-start" id="btnStartQuiz" onclick="startQuizExam()">🚀 BẮT ĐẦU LÀM ĐỀ</button>
     </div>
 
-    <div class="result-box" id="resultBox">
-        <div style="font-size: 16px; font-weight: 600;">KẾT QUẢ BÀI LÀM</div>
-        <div class="score-val" id="scoreText">0 / 10 điểm</div>
-        <div class="score-desc" id="detailScore">Đúng 0 / 20 câu.</div>
-        <div class="sync-status" id="syncStatusText">⏳ Đang đồng bộ kết quả lên Google Sheets...</div>
-    </div>
-
-    <div id="quizContainer"></div>
-
-    <div class="action-bar">
-        <button class="btn" id="submitBtn" onclick="gradeQuiz()">Nộp bài &amp; Lưu Google Sheets</button>
-        <button class="btn" id="retryBtn" style="display:none; background:#475569; margin-left:12px;" onclick="resetQuiz()">Làm lại</button>
-    </div>
-
-    <details class="webhook-config">
-        <summary><i class="fa-solid fa-table"></i> Cấu hình Google Sheet riêng của Giáo viên (nếu cần)</summary>
-        <p style="margin-top:6px;">Mặc định đã đồng bộ về Google Sheets của hệ thống Vatli102. Nếu Thầy/Cô muốn lưu về Google Sheet riêng, dán Web App URL (Apps Script) vào ô dưới đây:</p>
-        <div class="webhook-row">
-            <input type="text" id="customWebhookInput" class="form-control" placeholder="https://script.google.com/macros/s/.../exec">
-            <button type="button" class="btn-sm" onclick="saveCustomWebhook()">Lưu URL</button>
+    <div id="quizSection" style="display: none;">
+        <div class="active-student-bar">
+            <div>
+                <i class="fa-solid fa-user-graduate" style="color: var(--accent); margin-right: 6px;"></i>
+                Thí sinh: <strong id="displayStudentName"></strong> &nbsp;|&nbsp; Lớp: <strong id="displayStudentClass"></strong>
+            </div>
+            <button type="button" onclick="editStudentInfo()" style="background:#FFF; border:1px solid #CBD5E1; padding:4px 10px; border-radius:6px; font-size:12.5px; font-weight:600; cursor:pointer; color:#334155;">
+                <i class="fa-solid fa-pen"></i> Đổi thông tin
+            </button>
         </div>
-    </details>
+
+        <div class="progress-wrap">
+            <div class="progress-bar-bg">
+                <div class="progress-bar-fill" id="progressBar"></div>
+            </div>
+            <div class="progress-label">
+                <span>Tiến độ làm bài</span>
+                <span id="progressText">0 / 20 câu đã chọn (0%)</span>
+            </div>
+        </div>
+
+        <div class="result-box" id="resultBox">
+            <div style="font-size: 16px; font-weight: 600;">KẾT QUẢ BÀI LÀM</div>
+            <div class="score-val" id="scoreText">0 / 10 điểm</div>
+            <div class="score-desc" id="detailScore">Đúng 0 / 20 câu.</div>
+            <div class="sync-status" id="syncStatusText">⏳ Đang đồng bộ kết quả lên Google Sheets...</div>
+        </div>
+
+        <div id="quizContainer"></div>
+
+        <div class="action-bar">
+            <button class="btn" id="submitBtn" onclick="gradeQuiz()">Nộp bài &amp; Lưu Google Sheets</button>
+            <button class="btn" id="retryBtn" style="display:none; background:#475569; margin-left:12px;" onclick="resetQuiz()">Làm lại</button>
+        </div>
+
+        <details class="webhook-config">
+            <summary><i class="fa-solid fa-table"></i> Cấu hình Google Sheet riêng của Giáo viên (nếu cần)</summary>
+            <p style="margin-top:6px;">Mặc định đã đồng bộ về Google Sheets của hệ thống Vatli102. Nếu Thầy/Cô muốn lưu về Google Sheet riêng, dán Web App URL (Apps Script) vào ô dưới đây:</p>
+            <div class="webhook-row">
+                <input type="text" id="customWebhookInput" class="form-control" placeholder="https://script.google.com/macros/s/.../exec">
+                <button type="button" class="btn-sm" onclick="saveCustomWebhook()">Lưu URL</button>
+            </div>
+        </details>
+    </div>
 
     <div class="footer-note">
         Tài liệu ôn luyện Toán 12 • Trường THPT Phan Bội Châu • GV Bùi Thị Hằng
@@ -622,6 +718,63 @@ function syncToGoogleSheets(sub) {
     } catch(e) {}
 }
 
+function startQuizExam() {
+    var nameInp = document.getElementById("studentName");
+    var classInp = document.getElementById("studentClass");
+    var studentName = nameInp ? nameInp.value.trim() : "";
+    var studentClass = classInp ? classInp.value.trim() : "";
+
+    if (!studentName || !studentClass) {
+        alert("Vui lòng nhập đầy đủ Họ và tên và Lớp để bắt đầu làm đề!");
+        if (!studentName && nameInp) nameInp.focus();
+        else if (classInp) classInp.focus();
+        return;
+    }
+
+    localStorage.setItem("saved_student_name", studentName);
+    localStorage.setItem("saved_student_class", studentClass);
+
+    document.getElementById("displayStudentName").innerText = studentName;
+    document.getElementById("displayStudentClass").innerText = studentClass;
+    document.getElementById("studentBox").style.display = "none";
+    document.getElementById("quizSection").style.display = "block";
+
+    if (window.renderMathInElement) {
+        renderMathInElement(document.getElementById("quizContainer"), {
+            delimiters: [
+                {left: "$$", right: "$$", display: true},
+                {left: "$", right: "$", display: false},
+                {left: "\\(", right: "\\)", display: false},
+                {left: "\\[", right: "\\]", display: true}
+            ]
+        });
+    }
+    window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function editStudentInfo() {
+    document.getElementById("quizSection").style.display = "none";
+    document.getElementById("studentBox").style.display = "block";
+    var nameInp = document.getElementById("studentName");
+    if (nameInp) nameInp.focus();
+}
+
+function updateProgress() {
+    var max = QUIZ_DATA.part1.length;
+    var answered = 0;
+    for (var i = 0; i < max; i++) {
+        var it = QUIZ_DATA.part1[i];
+        if (document.querySelector('input[name="' + it.id + '"]:checked')) {
+            answered += 1;
+        }
+    }
+    var pct = Math.round(answered / max * 100);
+    var bar = document.getElementById("progressBar");
+    var txt = document.getElementById("progressText");
+    if (bar) bar.style.width = pct + "%";
+    if (txt) txt.innerText = answered + " / " + max + " câu đã chọn (" + pct + "%)";
+}
+
 function renderQuiz() {
     var sn = localStorage.getItem("saved_student_name");
     var sc = localStorage.getItem("saved_student_class");
@@ -638,11 +791,12 @@ function renderQuiz() {
         html += '<div class="question-text">' + it.q + '</div>';
         html += '<div class="options-grid">';
         for (var j = 0; j < it.options.length; j++) {
-            html += '<label class="option-label"><input type="radio" name="' + it.id + '" value="' + j + '"><span>' + it.options[j] + '</span></label>';
+            html += '<label class="option-label"><input type="radio" name="' + it.id + '" value="' + j + '" onchange="updateProgress()"><span>' + it.options[j] + '</span></label>';
         }
         html += '</div><div class="explanation" id="exp_' + it.id + '">' + it.exp + '</div></div>';
     }
     container.innerHTML = html;
+    updateProgress();
 
     if (window.renderMathInElement) {
         renderMathInElement(container, {
