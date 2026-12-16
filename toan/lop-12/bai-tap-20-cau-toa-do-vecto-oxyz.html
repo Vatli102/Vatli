@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>📝 20 Câu Trắc Nghiệm: Tìm Tọa Độ Vectơ Hai Điểm & Vectơ Đơn Vị (Oxyz) - Toán 12 | Vatli102.com</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js"
+        onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}, {left: '\\(', right: '\\)', display: false}, {left: '\\[', right: '\\]', display: true}]});"></script>
+    <style>
+        :root {
+            --primary: #0B2545;
+            --primary-light: #134074;
+            --accent: #2563EB;
+            --success: #10B981;
+            --danger: #EF4444;
+            --bg: #F8FAFC;
+            --card-bg: #FFFFFF;
+            --text-main: #1E293B;
+            --text-muted: #64748B;
+            --border: #E2E8F0;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg);
+            color: var(--text-main);
+            line-height: 1.6;
+            padding: 20px;
+        }
+        .container {
+            max-width: 900px;
+            margin: 20px auto;
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+            border: 1px solid var(--border);
+        }
+        .header {
+            text-align: center;
+            border-bottom: 2px solid var(--border);
+            padding-bottom: 20px;
+            margin-bottom: 24px;
+        }
+        .school-title { font-size: 14px; text-transform: uppercase; color: var(--text-muted); font-weight: 600; letter-spacing: 0.5px; }
+        .quiz-title { font-size: 22px; color: var(--primary); margin: 8px 0; font-weight: 800; }
+        .quiz-meta { font-size: 14px; color: var(--text-muted); display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin-top: 8px; }
+        .quiz-meta span { background: #EEF2F6; padding: 4px 12px; border-radius: 20px; font-weight: 500; }
+        .formula-box {
+            background: #EFF6FF;
+            border-left: 4px solid var(--accent);
+            border-radius: 8px;
+            padding: 14px 18px;
+            margin-bottom: 22px;
+            font-size: 14.5px;
+        }
+        .question-card {
+            background: #FAFAFA;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 18px 20px;
+            margin-bottom: 18px;
+            transition: all 0.2s ease;
+        }
+        .question-card:hover { border-color: #CBD5E1; box-shadow: 0 2px 8px rgba(0,0,0,0.03); }
+        .question-text { font-weight: 500; margin-bottom: 14px; font-size: 15.5px; color: #0F172A; }
+        .options-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+        @media (max-width: 650px) { .options-grid { grid-template-columns: 1fr; } }
+        .option-label {
+            display: flex;
+            align-items: center;
+            background: #FFF;
+            padding: 10px 14px;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.15s ease-in-out;
+        }
+        .option-label:hover { background: #F1F5F9; border-color: #94A3B8; }
+        .option-label input { margin-right: 10px; transform: scale(1.15); cursor: pointer; }
+        .option-label span { font-size: 15px; }
+        .explanation {
+            display: none;
+            margin-top: 12px;
+            padding: 12px 16px;
+            border-radius: 6px;
+            background: #F0FDF4;
+            border-left: 4px solid var(--success);
+            font-size: 14px;
+            color: #166534;
+        }
+        .explanation.wrong {
+            background: #FEF2F2;
+            border-left-color: var(--danger);
+            color: #991B1B;
+        }
+        .action-bar {
+            text-align: center;
+            margin-top: 28px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border);
+        }
+        .btn {
+            background: var(--primary);
+            color: #FFF;
+            border: none;
+            padding: 12px 36px;
+            font-size: 16px;
+            font-weight: 700;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .btn:hover { background: var(--primary-light); transform: translateY(-1px); }
+        .result-box {
+            display: none;
+            text-align: center;
+            padding: 22px;
+            background: #F8FAFC;
+            border: 2px dashed var(--accent);
+            border-radius: 10px;
+            margin-bottom: 22px;
+        }
+        .score-val { font-size: 34px; font-weight: 900; color: var(--accent); }
+        .score-desc { font-size: 15px; color: var(--text-muted); margin-top: 4px; }
+        .footer-note {
+            text-align: center;
+            margin-top: 28px;
+            font-size: 13px;
+            color: var(--text-muted);
+            border-top: 1px solid var(--border);
+            padding-top: 14px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Top Header Vatli102 -->
+    <header style="background: #0B2545; border-bottom: 2px solid #134074; padding: 12px 24px; position: sticky; top: 0; z-index: 1000; box-shadow: 0 4px 12px rgba(0,0,0,0.15);">
+        <div style="max-width: 1000px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;">
+            <a href="/" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: #FFF;">
+                <img src="/favicon.svg" alt="Vatli102" style="width: 32px; height: 32px; border-radius: 8px;">
+                <span style="font-weight: 800; font-size: 1.15rem; letter-spacing: -0.5px; background: linear-gradient(to right, #60A5FA, #93C5FD); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">Vatli102.com</span>
+            </a>
+            <div style="display: flex; align-items: center; gap: 12px;">
+                <a href="/toan/" style="display: inline-flex; align-items: center; gap: 6px; padding: 6px 14px; border-radius: 8px; background: #134074; color: #93C5FD; text-decoration: none; font-size: 13px; font-weight: 700;">
+                    <i class="fa-solid fa-square-root-variable"></i> Cổng Môn Toán
+                </a>
+                <a href="/toan/lop-12/" style="display: inline-flex; align-items: center; gap: 6px; padding: 6px 14px; border-radius: 8px; background: #1E3A8A; color: #FCD34D; text-decoration: none; font-size: 13px; font-weight: 700;">
+                    <i class="fa-solid fa-graduation-cap"></i> Toán Lớp 12
+                </a>
+                <a href="/" style="display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 8px; background: rgba(255,255,255,0.1); color: #E2E8F0; text-decoration: none; font-size: 13px; font-weight: 600;">
+                    <i class="fa-solid fa-house"></i> Trang chủ
+                </a>
+            </div>
+        </div>
+    </header>
+
+<div class="container">
+    <div class="header">
+        <div class="school-title">Trường THPT Phan Bội Châu • GV: Bùi Thị Hằng</div>
+        <div class="quiz-title">20 CÂU TRẮC NGHIỆM: TÌM TỌA ĐỘ VECTƠ HAI ĐIỂM &amp; VECTƠ ĐƠN VỊ</div>
+        <div class="quiz-meta">
+            <span>Toán 12 • Hệ tọa độ Oxyz</span>
+            <span>Số lượng: 20 câu (8 NB - 7 TH - 5 VD)</span>
+            <span>Chấm điểm &amp; Lời giải chi tiết</span>
+        </div>
+    </div>
+
+    <div class="formula-box">
+        <b>Ghi nhớ công thức:</b> Trong không gian $Oxyz$, với $A(x_A; y_A; z_A)$, $B(x_B; y_B; z_B)$ ta có $\overrightarrow{AB} = (x_B - x_A; y_B - y_A; z_B - z_A)$ và $\vec{u} = x\vec{i} + y\vec{j} + z\vec{k} \Leftrightarrow \vec{u} = (x; y; z)$.
+    </div>
+
+    <div class="result-box" id="resultBox">
+        <div style="font-size: 16px; font-weight: 600;">KẾT QUẢ BÀI LÀM</div>
+        <div class="score-val" id="scoreText">0 / 10 điểm</div>
+        <div class="score-desc" id="detailScore">Đúng 0 / 20 câu.</div>
+    </div>
+
+    <div id="quizContainer"></div>
+
+    <div class="action-bar">
+        <button class="btn" id="submitBtn" onclick="gradeQuiz()">Nộp bài &amp; Chấm điểm</button>
+        <button class="btn" id="retryBtn" style="display:none; background:#475569; margin-left:12px;" onclick="resetQuiz()">Làm lại</button>
+    </div>
+
+    <div class="footer-note">
+        Tài liệu ôn luyện Toán 12 • Trường THPT Phan Bội Châu • GV Bùi Thị Hằng
+    </div>
+</div>
+
+<script>
+var QUIZ_DATA = {
+    "part1": [
+        {
+            "id": "q_1",
+            "q": "<b>Câu 1 (Nhận biết):</b> Trong không gian $Oxyz$, cho hai điểm $A(2; -1; 4)$ và $B(5; 3; -2)$. Tọa độ của vectơ $\\overrightarrow{AB}$ là:",
+            "options": [
+                "A. $(-3; -4; 6)$.",
+                "B. $(3; 4; -6)$.",
+                "C. $(7; 2; 2)$.",
+                "D. $(3; 2; -6)$."
+            ],
+            "correct": 1,
+            "exp": "<b>Chọn B.</b><br>- Áp dụng công thức tọa độ vectơ khi biết điểm đầu và điểm cuối: $\\overrightarrow{AB} = (x_B - x_A; y_B - y_A; z_B - z_A)$.<br>- Thay $A(2; -1; 4)$ và $B(5; 3; -2)$ ta có: $\\overrightarrow{AB} = (5 - 2; 3 - (-1); -2 - 4) = (3; 4; -6)$.<br>- Chọn đáp án B."
+        },
+        {
+            "id": "q_2",
+            "q": "<b>Câu 2 (Nhận biết):</b> Trong không gian $Oxyz$, cho vectơ $\\vec{u} = 4\\vec{i} - 3\\vec{j} + 7\\vec{k}$. Tọa độ của vectơ $\\vec{u}$ là:",
+            "options": [
+                "A. $(4; -3; 7)$.",
+                "B. $(4; 3; 7)$.",
+                "C. $(-4; 3; -7)$.",
+                "D. $(4; -3; -7)$."
+            ],
+            "correct": 0,
+            "exp": "<b>Chọn A.</b><br>- Theo định nghĩa tọa độ vectơ: $\\vec{u} = x\\vec{i} + y\\vec{j} + z\\vec{k} \\Leftrightarrow \\vec{u} = (x; y; z)$.<br>- Từ $\\vec{u} = 4\\vec{i} - 3\\vec{j} + 7\\vec{k}$ suy ra $\\vec{u} = (4; -3; 7)$.<br>- Chọn đáp án A."
+        },
+        {
+            "id": "q_3",
+            "q": "<b>Câu 3 (Nhận biết):</b> Trong không gian $Oxyz$, cho hai điểm $A(-3; 2; 1)$ và $B(1; -5; 4)$. Tọa độ của vectơ $\\overrightarrow{BA}$ là:",
+            "options": [
+                "A. $(4; -7; 3)$.",
+                "B. $(-2; -3; 5)$.",
+                "C. $(-4; -3; -3)$.",
+                "D. $(-4; 7; -3)$."
+            ],
+            "correct": 3,
+            "exp": "<b>Chọn D.</b><br>- Vectơ $\\overrightarrow{BA}$ có điểm đầu là $B(1; -5; 4)$ và điểm cuối là $A(-3; 2; 1)$.<br>- Ta có $\\overrightarrow{BA} = (x_A - x_B; y_A - y_B; z_A - z_B) = (-3 - 1; 2 - (-5); 1 - 4) = (-4; 7; -3)$.<br>- Chọn đáp án D."
+        },
+        {
+            "id": "q_4",
+            "q": "<b>Câu 4 (Nhận biết):</b> Trong không gian $Oxyz$, cho vectơ $\\vec{a} = 5\\vec{k} - 2\\vec{i}$. Tọa độ của vectơ $\\vec{a}$ là:",
+            "options": [
+                "A. $(5; -2; 0)$.",
+                "B. $(5; 0; -2)$.",
+                "C. $(-2; 0; 5)$.",
+                "D. $(-2; 5; 0)$."
+            ],
+            "correct": 2,
+            "exp": "<b>Chọn C.</b><br>- Viết lại theo đúng thứ tự $\\vec{i}, \\vec{j}, \\vec{k}$: $\\vec{a} = -2\\vec{i} + 0\\vec{j} + 5\\vec{k}$.<br>- Suy ra tọa độ của vectơ là $\\vec{a} = (-2; 0; 5)$.<br>- Chọn đáp án C."
+        },
+        {
+            "id": "q_5",
+            "q": "<b>Câu 5 (Nhận biết):</b> Trong không gian $Oxyz$, cho gốc tọa độ $O(0; 0; 0)$ và điểm $M(3; -4; 0)$. Tọa độ của vectơ $\\overrightarrow{MO}$ là:",
+            "options": [
+                "A. $(-3; 4; 0)$.",
+                "B. $(3; -4; 0)$.",
+                "C. $(3; 4; 0)$.",
+                "D. $(-3; -4; 0)$."
+            ],
+            "correct": 0,
+            "exp": "<b>Chọn A.</b><br>- Ta có $\\overrightarrow{MO} = (x_O - x_M; y_O - y_M; z_O - z_M) = (0 - 3; 0 - (-4); 0 - 0) = (-3; 4; 0)$.<br>- Lưu ý tránh nhầm với $\\overrightarrow{OM} = (3; -4; 0)$.<br>- Chọn đáp án A."
+        },
+        {
+            "id": "q_6",
+            "q": "<b>Câu 6 (Nhận biết):</b> Trong không gian $Oxyz$, cho vectơ $\\vec{b} = \\vec{j} - 3\\vec{i} - \\vec{k}$. Tọa độ của vectơ $\\vec{b}$ là:",
+            "options": [
+                "A. $(1; -3; -1)$.",
+                "B. $(-3; -1; 1)$.",
+                "C. $(3; -1; 1)$.",
+                "D. $(-3; 1; -1)$."
+            ],
+            "correct": 3,
+            "exp": "<b>Chọn D.</b><br>- Sắp xếp lại theo thứ tự các vectơ đơn vị: $\\vec{b} = -3\\vec{i} + 1\\vec{j} - 1\\vec{k}$.<br>- Do đó tọa độ của vectơ $\\vec{b}$ là $(-3; 1; -1)$.<br>- Chọn đáp án D."
+        },
+        {
+            "id": "q_7",
+            "q": "<b>Câu 7 (Nhận biết):</b> Trong không gian $Oxyz$, cho hai điểm $C(1; -2; 5)$ và $D(-2; 3; 1)$. Biểu diễn vectơ $\\overrightarrow{CD}$ theo các vectơ đơn vị $\\vec{i}, \\vec{j}, \\vec{k}$ là:",
+            "options": [
+                "A. $3\\vec{i} - 5\\vec{j} + 4\\vec{k}$.",
+                "B. $-3\\vec{i} + 5\\vec{j} - 4\\vec{k}$.",
+                "C. $-\\vec{i} + \\vec{j} + 6\\vec{k}$.",
+                "D. $-3\\vec{i} + \\vec{j} - 4\\vec{k}$."
+            ],
+            "correct": 1,
+            "exp": "<b>Chọn B.</b><br>- Ta có $\\overrightarrow{CD} = (-2 - 1; 3 - (-2); 1 - 5) = (-3; 5; -4)$.<br>- Biểu diễn theo các vectơ đơn vị: $\\overrightarrow{CD} = -3\\vec{i} + 5\\vec{j} - 4\\vec{k}$.<br>- Chọn đáp án B."
+        },
+        {
+            "id": "q_8",
+            "q": "<b>Câu 8 (Nhận biết):</b> Trong không gian $Oxyz$, cho hai điểm $E\\left(\\frac{1}{2}; -2; \\frac{5}{2}\\right)$ và $F\\left(\\frac{7}{2}; 1; -\\frac{1}{2}\\right)$. Tọa độ của vectơ $\\overrightarrow{EF}$ là:",
+            "options": [
+                "A. $(3; -1; 2)$.",
+                "B. $(-3; -3; 3)$.",
+                "C. $(3; 3; -3)$.",
+                "D. $(4; -1; 2)$."
+            ],
+            "correct": 2,
+            "exp": "<b>Chọn C.</b><br>- Ta có $\\overrightarrow{EF} = \\left(\\frac{7}{2} - \\frac{1}{2}; 1 - (-2); -\\frac{1}{2} - \\frac{5}{2}\\right) = (3; 3; -3)$.<br>- Chọn đáp án C."
+        },
+        {
+            "id": "q_9",
+            "q": "<b>Câu 9 (Thông hiểu):</b> Trong không gian $Oxyz$, cho điểm $A$ thỏa mãn $\\overrightarrow{OA} = 2\\vec{i} - 3\\vec{j} + \\vec{k}$ và điểm $B(-1; 2; 4)$. Tọa độ của vectơ $\\overrightarrow{AB}$ là:",
+            "options": [
+                "A. $(-3; 5; 3)$.",
+                "B. $(3; -5; -3)$.",
+                "C. $(1; -1; 5)$.",
+                "D. $(-3; -1; 3)$."
+            ],
+            "correct": 0,
+            "exp": "<b>Chọn A.</b><br>- Từ $\\overrightarrow{OA} = 2\\vec{i} - 3\\vec{j} + \\vec{k}$ suy ra điểm $A$ có tọa độ $A(2; -3; 1)$.<br>- Với $B(-1; 2; 4)$, ta có $\\overrightarrow{AB} = (-1 - 2; 2 - (-3); 4 - 1) = (-3; 5; 3)$.<br>- Chọn đáp án A."
+        },
+        {
+            "id": "q_10",
+            "q": "<b>Câu 10 (Thông hiểu):</b> Trong không gian $Oxyz$, cho hai điểm $M, N$ thỏa mãn $\\overrightarrow{OM} = -\\vec{i} + 4\\vec{j} - 2\\vec{k}$ và $\\overrightarrow{ON} = 3\\vec{i} - 2\\vec{j} + 5\\vec{k}$. Tọa độ của vectơ $\\overrightarrow{MN}$ là:",
+            "options": [
+                "A. $(-4; 6; -7)$.",
+                "B. $(2; 2; 3)$.",
+                "C. $(4; 2; 7)$.",
+                "D. $(4; -6; 7)$."
+            ],
+            "correct": 3,
+            "exp": "<b>Chọn D.</b><br>- Từ giả thiết suy ra $M(-1; 4; -2)$ và $N(3; -2; 5)$.<br>- Do đó $\\overrightarrow{MN} = (3 - (-1); -2 - 4; 5 - (-2)) = (4; -6; 7)$.<br>- Cách khác: $\\overrightarrow{MN} = \\overrightarrow{ON} - \\overrightarrow{OM} = 4\\vec{i} - 6\\vec{j} + 7\\vec{k} \\Rightarrow \\overrightarrow{MN} = (4; -6; 7)$.<br>- Chọn đáp án D."
+        },
+        {
+            "id": "q_11",
+            "q": "<b>Câu 11 (Thông hiểu):</b> Trong không gian $Oxyz$, cho hai vectơ $\\vec{u} = 2\\vec{i} - \\vec{j} + 3\\vec{k}$ và $\\vec{v} = -\\vec{i} + 3\\vec{j} - 2\\vec{k}$. Tọa độ của vectơ $\\vec{w} = 2\\vec{u} - \\vec{v}$ là:",
+            "options": [
+                "A. $(3; 2; 1)$.",
+                "B. $(5; 1; 4)$.",
+                "C. $(5; -5; 8)$.",
+                "D. $(3; -5; 8)$."
+            ],
+            "correct": 2,
+            "exp": "<b>Chọn C.</b><br>- Từ biểu diễn vectơ đơn vị ta có $\\vec{u} = (2; -1; 3)$ và $\\vec{v} = (-1; 3; -2)$.<br>- Khi đó $\\vec{w} = 2\\vec{u} - \\vec{v} = (2 \\cdot 2 - (-1); 2 \\cdot (-1) - 3; 2 \\cdot 3 - (-2)) = (5; -5; 8)$.<br>- Chọn đáp án C."
+        },
+        {
+            "id": "q_12",
+            "q": "<b>Câu 12 (Thông hiểu):</b> Trong không gian $Oxyz$, cho điểm $M(4; -3; 2)$. Gọi $M_1$ là hình chiếu vuông góc của $M$ lên mặt phẳng $(Oyz)$ và $M_2$ là hình chiếu vuông góc của $M$ lên trục $Ox$. Tọa độ của vectơ $\\overrightarrow{M_1M_2}$ là:",
+            "options": [
+                "A. $(-4; -3; 2)$.",
+                "B. $(4; 3; -2)$.",
+                "C. $(4; -3; 2)$.",
+                "D. $(4; 3; 2)$."
+            ],
+            "correct": 1,
+            "exp": "<b>Chọn B.</b><br>- Hình chiếu vuông góc của $M(4; -3; 2)$ lên mặt phẳng $(Oyz)$ là $M_1(0; -3; 2)$.<br>- Hình chiếu vuông góc của $M(4; -3; 2)$ lên trục $Ox$ là $M_2(4; 0; 0)$.<br>- Suy ra $\\overrightarrow{M_1M_2} = (4 - 0; 0 - (-3); 0 - 2) = (4; 3; -2)$.<br>- Chọn đáp án B."
+        },
+        {
+            "id": "q_13",
+            "q": "<b>Câu 13 (Thông hiểu):</b> Trong không gian $Oxyz$, cho điểm $A(-2; 5; -3)$. Gọi $B$ là điểm đối xứng với $A$ qua mặt phẳng $(Oxy)$. Tọa độ của vectơ $\\overrightarrow{AB}$ là:",
+            "options": [
+                "A. $(0; 0; -6)$.",
+                "B. $(-4; 10; 0)$.",
+                "C. $(0; 0; 3)$.",
+                "D. $(0; 0; 6)$."
+            ],
+            "correct": 3,
+            "exp": "<b>Chọn D.</b><br>- Điểm $B$ đối xứng với $A(-2; 5; -3)$ qua mặt phẳng $(Oxy)$ nên giữ nguyên hoành độ, tung độ và đổi dấu cao độ: $B(-2; 5; 3)$.<br>- Suy ra $\\overrightarrow{AB} = (-2 - (-2); 5 - 5; 3 - (-3)) = (0; 0; 6)$.<br>- Chọn đáp án D."
+        },
+        {
+            "id": "q_14",
+            "q": "<b>Câu 14 (Thông hiểu):</b> Trong không gian $Oxyz$, cho hai điểm $A(1; -2; 0)$ và $B(3; 0; -1)$. Biểu diễn vectơ $\\vec{u} = -3\\overrightarrow{AB}$ theo các vectơ đơn vị $\\vec{i}, \\vec{j}, \\vec{k}$ là:",
+            "options": [
+                "A. $-6\\vec{i} - 6\\vec{j} + 3\\vec{k}$.",
+                "B. $6\\vec{i} + 6\\vec{j} - 3\\vec{k}$.",
+                "C. $-6\\vec{i} + 6\\vec{j} + 3\\vec{k}$.",
+                "D. $-6\\vec{i} - 6\\vec{j} - 3\\vec{k}$."
+            ],
+            "correct": 0,
+            "exp": "<b>Chọn A.</b><br>- Ta có $\\overrightarrow{AB} = (3 - 1; 0 - (-2); -1 - 0) = (2; 2; -1)$.<br>- Suy ra $\\vec{u} = -3\\overrightarrow{AB} = (-6; -6; 3) = -6\\vec{i} - 6\\vec{j} + 3\\vec{k}$.<br>- Chọn đáp án A."
+        },
+        {
+            "id": "q_15",
+            "q": "<b>Câu 15 (Thông hiểu):</b> Trong không gian $Oxyz$, cho hai điểm $A(5; -1; 3)$ và $B(-1; 7; -5)$. Gọi $I$ là trung điểm của đoạn thẳng $AB$. Tọa độ của vectơ $\\overrightarrow{OI}$ là:",
+            "options": [
+                "A. $(-3; 4; -4)$.",
+                "B. $(3; -4; 4)$.",
+                "C. $(2; 3; -1)$.",
+                "D. $(4; 6; -2)$."
+            ],
+            "correct": 2,
+            "exp": "<b>Chọn C.</b><br>- Vì $I$ là trung điểm của $AB$ nên $I\\left(\\frac{5 + (-1)}{2}; \\frac{-1 + 7}{2}; \\frac{3 + (-5)}{2}\\right) = (2; 3; -1)$.<br>- Do đó $\\overrightarrow{OI} = (2; 3; -1)$.<br>- Chọn đáp án C."
+        },
+        {
+            "id": "q_16",
+            "q": "<b>Câu 16 (Vận dụng):</b> Trong không gian $Oxyz$, cho hình hộp chữ nhật $OABC.O'A'B'C'$ có $A \\in Ox$, $C \\in Oy$, $O' \\in Oz$ (các điểm $A, C, O'$ có tọa độ dương) và $OA = 4$, $OC = 2$, $OO' = 5$. Biểu diễn vectơ $\\overrightarrow{AC'}$ theo các vectơ đơn vị $\\vec{i}, \\vec{j}, \\vec{k}$ là:",
+            "options": [
+                "A. $4\\vec{i} + 2\\vec{j} + 5\\vec{k}$.",
+                "B. $-4\\vec{i} + 2\\vec{j} + 5\\vec{k}$.",
+                "C. $-4\\vec{i} - 2\\vec{j} + 5\\vec{k}$.",
+                "D. $4\\vec{i} - 2\\vec{j} - 5\\vec{k}$."
+            ],
+            "correct": 1,
+            "exp": "<b>Chọn B.</b><br>- Theo giả thiết ta xác định được tọa độ các đỉnh: $A(4; 0; 0)$, $C(0; 2; 0)$, $O'(0; 0; 5)$.<br>- Trong hình hộp chữ nhật $OABC.O'A'B'C'$, đỉnh $C'$ nằm trên mặt phẳng $(Oyz)$ có tung độ bằng $OC = 2$ và cao độ bằng $OO' = 5$, nên $C'(0; 2; 5)$.<br>- Suy ra $\\overrightarrow{AC'} = (0 - 4; 2 - 0; 5 - 0) = (-4; 2; 5) = -4\\vec{i} + 2\\vec{j} + 5\\vec{k}$.<br>- Chọn đáp án B."
+        },
+        {
+            "id": "q_17",
+            "q": "<b>Câu 17 (Vận dụng):</b> Trong không gian $Oxyz$, cho điểm $A(1; -2; 3)$, $C(2; 1; -4)$ và điểm $B$ thỏa mãn $\\overrightarrow{AB} = 4\\vec{i} - \\vec{j} + 2\\vec{k}$. Tọa độ của vectơ $\\overrightarrow{BC}$ là:",
+            "options": [
+                "A. $(-3; 4; -9)$.",
+                "B. $(3; -4; 9)$.",
+                "C. $(-3; 2; -9)$.",
+                "D. $(5; -3; 5)$."
+            ],
+            "correct": 0,
+            "exp": "<b>Chọn A.</b><br>- Từ $\\overrightarrow{AB} = 4\\vec{i} - \\vec{j} + 2\\vec{k}$ suy ra $\\overrightarrow{AB} = (4; -1; 2)$.<br>- Ta có $B(x_A + 4; y_A - 1; z_A + 2) = (1 + 4; -2 - 1; 3 + 2) = (5; -3; 5)$.<br>- Do đó $\\overrightarrow{BC} = (2 - 5; 1 - (-3); -4 - 5) = (-3; 4; -9)$.<br>- (Hoặc dùng quy tắc hiệu: $\\overrightarrow{BC} = \\overrightarrow{AC} - \\overrightarrow{AB} = (1; 3; -7) - (4; -1; 2) = (-3; 4; -9)$).<br>- Chọn đáp án A."
+        },
+        {
+            "id": "q_18",
+            "q": "<b>Câu 18 (Vận dụng):</b> Trong không gian $Oxyz$, cho hai điểm $A(2; -4; 1)$ và $B(-4; 8; 7)$. Điểm $M$ nằm trên đoạn thẳng $AB$ sao cho $AM = 2MB$. Biểu diễn vectơ $\\overrightarrow{OM}$ theo các vectơ đơn vị $\\vec{i}, \\vec{j}, \\vec{k}$ là:",
+            "options": [
+                "A. $-4\\vec{i} + 8\\vec{j} + 4\\vec{k}$.",
+                "B. $2\\vec{i} - 4\\vec{j} - 5\\vec{k}$.",
+                "C. $-4\\vec{i} + 4\\vec{j} + 5\\vec{k}$.",
+                "D. $-2\\vec{i} + 4\\vec{j} + 5\\vec{k}$."
+            ],
+            "correct": 3,
+            "exp": "<b>Chọn D.</b><br>- Ta có $\\overrightarrow{AB} = (-4 - 2; 8 - (-4); 7 - 1) = (-6; 12; 6)$.<br>- Vì $M$ nằm trên đoạn thẳng $AB$ và $AM = 2MB$ nên $\\overrightarrow{AM} = \\frac{2}{3}\\overrightarrow{AB} = (-4; 8; 4)$.<br>- Suy ra $M(2 - 4; -4 + 8; 1 + 4) = (-2; 4; 5)$, do đó $\\overrightarrow{OM} = -2\\vec{i} + 4\\vec{j} + 5\\vec{k}$.<br>- Chọn đáp án D."
+        },
+        {
+            "id": "q_19",
+            "q": "<b>Câu 19 (Vận dụng):</b> Trong không gian $Oxyz$, cho hai điểm $A(1; m; 3)$ và $B(2; 2; m + 1)$ với $m > 0$. Biết độ dài đoạn thẳng $AB = 3$, tọa độ của vectơ $\\overrightarrow{AB}$ là:",
+            "options": [
+                "A. $(1; 2; -2)$.",
+                "B. $(-1; 2; -2)$.",
+                "C. $(1; -2; 2)$.",
+                "D. $(1; 4; 2)$."
+            ],
+            "correct": 2,
+            "exp": "<b>Chọn C.</b><br>- Ta có $\\overrightarrow{AB} = (2 - 1; 2 - m; m + 1 - 3) = (1; 2 - m; m - 2)$.<br>- Theo giả thiết $AB = |\\overrightarrow{AB}| = 3 \\Rightarrow 1^2 + (2 - m)^2 + (m - 2)^2 = 9$.<br>- Suy ra $2(m - 2)^2 = 8 \\Leftrightarrow (m - 2)^2 = 4 \\Leftrightarrow m = 4$ hoặc $m = 0$.<br>- Vì $m > 0$ nên nhận $m = 4$. Thay $m = 4$ vào ta được $\\overrightarrow{AB} = (1; -2; 2)$.<br>- Chọn đáp án C."
+        },
+        {
+            "id": "q_20",
+            "q": "<b>Câu 20 (Vận dụng):</b> Trong không gian với hệ trục tọa độ $Oxyz$ (đơn vị trên mỗi trục là mét), một thiết bị bay không người lái (drone) bay thẳng đều từ vị trí $A(15; -10; 25)$ đến vị trí $B(35; 20; 5)$ hết $5$ giây. Vectơ vận tốc $\\vec{v} = \\frac{1}{5}\\overrightarrow{AB}$ (đơn vị: m/s) của drone biểu diễn theo các vectơ đơn vị $\\vec{i}, \\vec{j}, \\vec{k}$ là:",
+            "options": [
+                "A. $20\\vec{i} + 30\\vec{j} - 20\\vec{k}$.",
+                "B. $4\\vec{i} + 6\\vec{j} - 4\\vec{k}$.",
+                "C. $-4\\vec{i} - 6\\vec{j} + 4\\vec{k}$.",
+                "D. $4\\vec{i} + 2\\vec{j} - 4\\vec{k}$."
+            ],
+            "correct": 1,
+            "exp": "<b>Chọn B.</b><br>- Vectơ độ dời từ $A$ đến $B$ là $\\overrightarrow{AB} = (35 - 15; 20 - (-10); 5 - 25) = (20; 30; -20)$.<br>- Vectơ vận tốc của drone là $\\vec{v} = \\frac{1}{5}\\overrightarrow{AB} = (4; 6; -4)$.<br>- Biểu diễn theo các vectơ đơn vị: $\\vec{v} = 4\\vec{i} + 6\\vec{j} - 4\\vec{k}$.<br>- Chọn đáp án B."
+        }
+    ]
+};
+
+function renderQuiz() {
+    var container = document.getElementById("quizContainer");
+    var html = "";
+    for (var i = 0; i < QUIZ_DATA.part1.length; i++) {
+        var it = QUIZ_DATA.part1[i];
+        html += '<div class="question-card" id="card_' + it.id + '">';
+        html += '<div class="question-text">' + it.q + '</div>';
+        html += '<div class="options-grid">';
+        for (var j = 0; j < it.options.length; j++) {
+            html += '<label class="option-label"><input type="radio" name="' + it.id + '" value="' + j + '"><span>' + it.options[j] + '</span></label>';
+        }
+        html += '</div><div class="explanation" id="exp_' + it.id + '">' + it.exp + '</div></div>';
+    }
+    container.innerHTML = html;
+
+    if (window.renderMathInElement) {
+        renderMathInElement(container, {
+            delimiters: [
+                {left: "$$", right: "$$", display: true},
+                {left: "$", right: "$", display: false},
+                {left: "\\(", right: "\\)", display: false},
+                {left: "\\[", right: "\\]", display: true}
+            ]
+        });
+    }
+}
+
+function gradeQuiz() {
+    var total = 0;
+    var max = QUIZ_DATA.part1.length;
+    for (var i = 0; i < max; i++) {
+        var it = QUIZ_DATA.part1[i];
+        var selected = document.querySelector('input[name="' + it.id + '"]:checked');
+        var exp = document.getElementById('exp_' + it.id);
+        exp.style.display = 'block';
+        if (selected && parseInt(selected.value, 10) === it.correct) {
+            total += 1;
+            exp.classList.remove('wrong');
+        } else {
+            exp.classList.add('wrong');
+        }
+    }
+    var score10 = (total / max * 10).toFixed(2);
+    document.getElementById('scoreText').innerText = score10 + ' / 10 điểm';
+    document.getElementById('detailScore').innerText = 'Đúng ' + total + ' / ' + max + ' câu. Xem lời giải chi tiết bên dưới mỗi câu.';
+    document.getElementById('resultBox').style.display = 'block';
+    document.getElementById('submitBtn').style.display = 'none';
+    document.getElementById('retryBtn').style.display = 'inline-block';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function resetQuiz() {
+    location.reload();
+}
+
+window.onload = renderQuiz;
+</script>
+    <footer style="text-align: center; padding: 30px 15px; margin-top: 40px; color: #64748B; font-size: 13px; border-top: 1px solid #E2E8F0;">
+        <p>© 2026 Vatli102.com — Cổng Học Liệu Số & Khảo Thí Trực Tuyến Chuẩn GDPT 2018.</p>
+        <p style="margin-top: 4px; font-size: 12px; color: #94A3B8;">Biên soạn theo chương trình Kết nối tri thức với cuộc sống & Công văn 5512.</p>
+    </footer>
+</body>
+</html>
