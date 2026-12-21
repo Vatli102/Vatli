@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bài CĐ8: Thực hành vẽ cấu trúc phân tử | Hóa học 10 KNTT</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <script>
+    window.MathJax = {
+      tex: { inlineMath: [['$', '$'], ['\\(', '\\)']] },
+      svg: { fontCache: 'global' }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <style>
+    body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f8fafc; }
+    .opt-btn:hover { border-color: #0d9488; background-color: #f0fdfa; }
+    .selected { border-color: #0d9488 !important; background-color: #ccfbf1 !important; font-weight: 600; color: #115e59; }
+    .correct { border-color: #16a34a !important; background-color: #dcfce7 !important; color: #15803d !important; font-weight: 600; }
+    .wrong { border-color: #dc2626 !important; background-color: #fee2e2 !important; color: #b91c1c !important; }
+  </style>
+</head>
+<body class="text-slate-800 antialiased pb-24">
+
+  <!-- Top Sticky Header -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
+    <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between">
+      <div class="flex items-center space-x-3">
+        <a href="/hoa/lop-10/" class="text-teal-700 hover:text-teal-900 transition" title="Quay lại Hóa học 10">
+          <i class="fa-solid fa-arrow-left text-lg"></i>
+        </a>
+        <div>
+          <h1 class="text-base md:text-lg font-bold text-slate-900 leading-tight">Bài CĐ8: Thực hành vẽ cấu trúc phân tử</h1>
+          <p class="text-xs text-slate-500">Hóa học 10 • Chuyên đề 3: Thực hành hóa học và CNTT</p>
+        </div>
+      </div>
+      <div class="flex items-center space-x-4">
+        <div class="flex items-center space-x-2 bg-teal-50 border border-teal-200 px-3 py-1.5 rounded-lg text-teal-800 font-mono font-bold text-sm">
+          <i class="fa-regular fa-clock"></i>
+          <span id="timer">45:00</span>
+        </div>
+        <div class="hidden sm:flex items-center space-x-1.5 bg-slate-100 text-slate-700 px-3 py-1.5 rounded-lg text-xs font-semibold">
+          <span>Tiến độ:</span>
+          <span id="answered-count" class="text-teal-700 font-bold">0</span>
+          <span>/ 22 câu</span>
+        </div>
+      </div>
+    </div>
+    <div class="w-full bg-slate-100 h-1">
+      <div id="progress-bar" class="bg-teal-600 h-1 transition-all duration-300" style="width: 0%"></div>
+    </div>
+  </header>
+
+  <main class="max-w-4xl mx-auto px-4 pt-6">
+
+    <!-- Student Info Form -->
+    <div id="student-card" class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 mb-6">
+      <h2 class="text-lg font-bold text-slate-900 mb-3 flex items-center">
+        <i class="fa-solid fa-user-graduate text-teal-600 mr-2"></i>
+        Thông tin học sinh làm bài
+      </h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div>
+          <label class="block text-xs font-bold text-slate-600 uppercase mb-1">Họ và tên học sinh *</label>
+          <input type="text" id="student-name" placeholder="Nguyễn Văn A" class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500 text-sm">
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-600 uppercase mb-1">Lớp học *</label>
+          <input type="text" id="student-class" placeholder="10A1" class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500 text-sm">
+        </div>
+      </div>
+    </div>
+
+    <!-- Intro Banner -->
+    <div class="bg-gradient-to-r from-teal-700 to-emerald-600 rounded-2xl p-6 text-white shadow-md mb-8">
+      <div class="flex items-center justify-between">
+        <div>
+          <span class="inline-block px-2.5 py-1 bg-white/20 rounded-full text-xs font-medium tracking-wide uppercase mb-2">Chuyên đề 3 • Bài CĐ8</span>
+          <h2 class="text-xl md:text-2xl font-black">Phiếu bài tập trắc nghiệm trực tuyến</h2>
+          <p class="text-teal-50 text-sm mt-1">Gồm 16 câu nhiều lựa chọn (4,0đ) + 2 câu Đúng/Sai (2,0đ) + 4 câu Trả lời ngắn (1,0đ). Đối chiếu Bài 9 SGK KNTT tr. 51–59.</p>
+        </div>
+        <div class="hidden md:block text-5xl opacity-80">
+          <i class="fa-solid fa-cubes"></i>
+        </div>
+      </div>
+    </div>
+
+    <!-- PHẦN I -->
+    <div class="mb-10">
+      <div class="flex items-center space-x-2 border-b-2 border-teal-600 pb-2 mb-6">
+        <span class="px-2.5 py-1 bg-teal-600 text-white rounded font-bold text-xs">PHẦN I</span>
+        <h3 class="text-base md:text-lg font-bold text-slate-900">Câu trắc nghiệm nhiều phương án lựa chọn (16 câu - 4,0 điểm)</h3>
+      </div>
+      <div id="part1-container" class="space-y-6"></div>
+    </div>
+
+    <!-- PHẦN II -->
+    <div class="mb-10">
+      <div class="flex items-center space-x-2 border-b-2 border-emerald-600 pb-2 mb-6">
+        <span class="px-2.5 py-1 bg-emerald-600 text-white rounded font-bold text-xs">PHẦN II</span>
+        <h3 class="text-base md:text-lg font-bold text-slate-900">Câu trắc nghiệm Đúng / Sai (2 câu - 2,0 điểm)</h3>
+      </div>
+      <div id="part2-container" class="space-y-6"></div>
+    </div>
+
+    <!-- PHẦN III -->
+    <div class="mb-10">
+      <div class="flex items-center space-x-2 border-b-2 border-amber-500 pb-2 mb-6">
+        <span class="px-2.5 py-1 bg-amber-500 text-white rounded font-bold text-xs">PHẦN III</span>
+        <h3 class="text-base md:text-lg font-bold text-slate-900">Câu trắc nghiệm trả lời ngắn (4 câu - 1,0 điểm)</h3>
+      </div>
+      <div id="part3-container" class="space-y-6"></div>
+    </div>
+
+    <!-- Action Buttons -->
+    <div class="mt-8 text-center flex flex-col sm:flex-row items-center justify-center gap-4">
+      <button id="btn-submit" onclick="submitQuiz()" class="w-full sm:w-auto px-8 py-3.5 bg-teal-600 hover:bg-teal-700 text-white rounded-xl font-bold shadow-lg transition transform hover:-translate-y-0.5 text-base flex items-center justify-center space-x-2">
+        <i class="fa-solid fa-paper-plane"></i>
+        <span>Nộp bài & Chấm điểm</span>
+      </button>
+      <button id="btn-reset" onclick="resetQuiz()" class="w-full sm:w-auto px-6 py-3.5 bg-slate-200 hover:bg-slate-300 text-slate-700 rounded-xl font-bold transition text-base flex items-center justify-center space-x-2">
+        <i class="fa-solid fa-rotate-right"></i>
+        <span>Làm lại từ đầu</span>
+      </button>
+    </div>
+
+    <!-- Result Card -->
+    <div id="result-modal" class="hidden mt-10 bg-white rounded-2xl p-6 sm:p-8 shadow-xl border border-slate-200">
+      <div class="text-center pb-6 border-b border-slate-200">
+        <div class="w-16 h-16 mx-auto rounded-full flex items-center justify-center text-3xl mb-3 bg-emerald-100 text-emerald-600">
+          <i class="fa-solid fa-trophy"></i>
+        </div>
+        <h3 class="text-2xl font-black text-slate-900">KẾT QUẢ BÀI LÀM</h3>
+        <p id="result-student" class="text-sm text-slate-600 mt-1">Học sinh: ... | Lớp: ...</p>
+        <div class="text-4xl font-black text-teal-700 mt-3" id="final-score">0.00 / 7.00</div>
+        <p class="text-xs text-slate-400 mt-1">Dữ liệu đã tự động đồng bộ về Google Sheets của giáo viên</p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 my-6">
+        <div class="bg-teal-50 p-4 rounded-xl text-center">
+          <p class="text-xs text-teal-700 font-bold uppercase">Phần I: Nhiều lựa chọn</p>
+          <p class="text-xl font-bold text-teal-900 mt-1" id="score-p1">0 / 4,00 điểm</p>
+        </div>
+        <div class="bg-emerald-50 p-4 rounded-xl text-center">
+          <p class="text-xs text-emerald-700 font-bold uppercase">Phần II: Đúng / Sai</p>
+          <p class="text-xl font-bold text-emerald-900 mt-1" id="score-p2">0 / 2,00 điểm</p>
+        </div>
+        <div class="bg-amber-50 p-4 rounded-xl text-center">
+          <p class="text-xs text-amber-700 font-bold uppercase">Phần III: Trả lời ngắn</p>
+          <p class="text-xl font-bold text-amber-900 mt-1" id="score-p3">0 / 1,00 điểm</p>
+        </div>
+      </div>
+
+      <div class="text-center pt-2">
+        <p class="text-sm text-slate-600 mb-4">Đáp án đúng và hướng dẫn giải chi tiết đã hiển thị ngay dưới từng câu hỏi.</p>
+        <button onclick="window.scrollTo({ top: 0, behavior: 'smooth' })" class="px-6 py-2.5 bg-slate-800 hover:bg-slate-900 text-white rounded-lg text-sm font-semibold transition">
+          <i class="fa-solid fa-arrow-up mr-1.5"></i> Cuộn lên xem giải thích chi tiết
+        </button>
+      </div>
+    </div>
+
+  </main>
+
+  <script>
+    const quizData = {
+      p1: [{"id": 1, "question": "Phần mềm nào sau đây được SGK Chuyên đề học tập Hóa học 10 (KNTT) sử dụng làm ví dụ miễn phí để hướng dẫn học sinh vẽ công thức cấu tạo và công thức Lewis?", "options": ["A. ACD/ChemSketch Freeware.", "B. Adobe Photoshop.", "C. Microsoft Excel.", "D. AutoCAD Mechanical."], "answer": "A", "explanation": "SGK Chuyên đề học tập Hóa học 10 (KNTT, tr. 51) giới thiệu một số phần mềm hóa học (Chem3D/ChemOffice, HyperChem, GaussView, ChemSketch, Avogadro...) và chọn ACD/ChemSketch bản miễn phí (Freeware) làm ví dụ minh họa."}, {"id": 2, "question": "Trong phần mềm ACD/ChemSketch, nếu một nguyên tố hóa học không hiển thị sẵn trên thanh công cụ bên trái, người dùng cần mở cửa sổ nào để chọn?", "options": ["A. Template Organizer.", "B. Periodic Table of Elements (Bảng tuần hoàn).", "C. Document Properties.", "D. 3D Optimization."], "answer": "B", "explanation": "Để chọn các nguyên tố không có sẵn trên thanh lệnh bên trái, người dùng nháy vào biểu tượng Bảng tuần hoàn (Periodic Table of Elements, phím tắt F7)."}, {"id": 3, "question": "Khi vẽ công thức cấu tạo của C<sub>2</sub>H<sub>6</sub>, C<sub>2</sub>H<sub>4</sub> và C<sub>2</sub>H<sub>2</sub> trên ChemSketch, người dùng không cần thực hiện bước thay đổi hóa trị cho nguyên tử carbon (C) vì", "options": ["A. carbon không tạo được liên kết cộng hóa trị.", "B. hóa trị mặc định của nguyên tố carbon trong ChemSketch bằng 4.", "C. phần mềm tự động đổi tất cả nguyên tố thành hóa trị 4.", "D. carbon chỉ có thể tạo liên kết đơn với hydrogen."], "answer": "B", "explanation": "Theo hướng dẫn SGV (tr. 81), hóa trị mặc định của nguyên tố carbon trong ChemSketch được đặt bằng 4, nên khi vẽ C<sub>2</sub>H<sub>6</sub>, C<sub>2</sub>H<sub>4</sub>, C<sub>2</sub>H<sub>2</sub> không cần chọn lại hóa trị cho C."}, {"id": 4, "question": "Trong nhóm lệnh Structure của ChemSketch, thao tác nào dùng để chuyển một liên kết đơn C–C đã vẽ thành liên kết đôi C=C hoặc liên kết ba C≡C?", "options": ["A. Chọn Draw Normal rồi nháy tiếp chuột vào liên kết đơn đó.", "B. Chọn Erase rồi nháy chuột phải vào liên kết đơn đó.", "C. Chọn Set Bond Vertically để xoay đôi liên kết.", "D. Chọn Add Explicit Hydrogens hai lần liên tiếp."], "answer": "A", "explanation": "Ở chế độ Structure → Draw Normal, nháy tiếp chuột vào liên kết đơn (C–C) sẽ tăng bậc liên kết thành liên kết đôi (C=C), nháy thêm lần nữa thành liên kết ba (C≡C)."}, {"id": 5, "question": "Để hiển thị đầy đủ các liên kết C–H trong công thức cấu tạo của C<sub>2</sub>H<sub>6</sub> trên ChemSketch, ta thực hiện lệnh nào?", "options": ["A. File → Save As.", "B. Tools → Add Explicit Hydrogens.", "C. Templates → Template Window.", "D. Options → Colors."], "answer": "B", "explanation": "Trong ChemSketch, lệnh Tools → Add Explicit Hydrogens giúp hiển thị rõ tất cả các liên kết C–H (từ dạng thu gọn H3C–CH3 sang công thức cấu tạo đầy đủ các nét nối)."}, {"id": 6, "question": "Sau khi bật hiển thị các liên kết C–H, muốn hiển thị rõ kí hiệu nguyên tử carbon (\"C\") tại các đỉnh mạch trong ChemSketch thì dùng công cụ nào?", "options": ["A. Coordinating Bond.", "B. Draw Chains.", "C. Edit Atom Label (biểu tượng chữ A).", "D. 3D Viewer."], "answer": "C", "explanation": "Theo Bước 5 (SGK tr. 52), nháy vào biểu tượng chữ A (Edit Atom Label), nháy vào vị trí nguyên tử C, gõ \"C\" rồi nhấn Insert."}, {"id": 7, "question": "Để lưu công thức cấu tạo đã vẽ dưới dạng tệp có thể mở lại và chỉnh sửa tiếp trong phần mềm ChemSketch, cần chọn định dạng tệp nào?", "options": ["A. .jpg", "B. .gif", "C. .tif", "D. .sk2"], "answer": "D", "explanation": "Định dạng gốc của ChemSketch là .sk2 (cho phép mở lại và chỉnh sửa cấu trúc), còn .jpg, .gif, .tif là các định dạng hình ảnh tĩnh."}, {"id": 8, "question": "Trong ChemSketch, biểu tượng Coordinating Bond (hình mũi tên) được dùng để biểu diễn loại liên kết nào sau đây?", "options": ["A. Liên kết đơn cộng hóa trị.", "B. Liên kết cho – nhận (ví dụ N→O trong HNO<sub>3</sub>).", "C. Liên kết ba cộng hóa trị.", "D. Liên kết hydrogen giữa các phân tử."], "answer": "B", "explanation": "Theo SGK tr. 53, công cụ Coordinating Bond dùng để vẽ công thức cấu tạo có liên kết cho – nhận (như liên kết N→O trong phân tử HNO<sub>3</sub>)."}, {"id": 9, "question": "Khi chọn nguyên tố sulfur (S) trong ChemSketch và nháy chuột vào trang soạn thảo, phần mềm mặc định hiển thị công thức H<sub>2</sub>S. Để vẽ được sulfuric acid (H<sub>2</sub>SO<sub>4</sub>), bước tiếp theo cần thực hiện là gì?", "options": ["A. Chọn Atom Chemical Properties → Atomic Properties → Valence → chọn hóa trị 6 → OK.", "B. Vào Tools → Add Explicit Hydrogens để tự chuyển thành H<sub>2</sub>SO<sub>4</sub>.", "C. Chọn Select/Move → Group rồi đổi tên nhãn nguyên tử.", "D. Chuyển ngay sang cửa sổ 3D Viewer rồi nhấn Spacefill."], "answer": "A", "explanation": "Vì hóa trị mặc định của S trong ChemSketch là 2 (cho H<sub>2</sub>S), muốn vẽ H<sub>2</sub>SO<sub>4</sub> cần đổi hóa trị S thành 6 thông qua Atom Chemical Properties → Valence = 6 → OK (hiện H6S^(VI))."}, {"id": 10, "question": "Để lấy kí hiệu hai dấu chấm biểu diễn cặp electron chưa liên kết khi vẽ công thức Lewis của NH<sub>3</sub> trong ChemSketch, ta mở đường dẫn nào?", "options": ["A. Options → Colors → Elements.", "B. ACD/Labs → 3D Viewer.", "C. Templates → Template Window (F5) → Structure → Lewis Structures.", "D. File → Print Setup."], "answer": "C", "explanation": "Trong ChemSketch (SGK tr. 54–55), các dấu chấm cặp electron Lewis nằm tại Templates → Template Window (F5) → Structure → Lewis Structures."}, {"id": 11, "question": "Sau khi đặt các cặp dấu chấm electron vào công thức Lewis của NH<sub>3</sub> hoặc H<sub>2</sub>O, vì sao SGK khuyến nghị dùng công cụ Select rồi nhấn Group?", "options": ["A. Để phần mềm tự động tính nhiệt tạo thành của phân tử.", "B. Để ghép toàn bộ công thức và cặp dấu chấm thành một khối thống nhất khi di chuyển hoặc sao chép.", "C. Để chuyển tệp .sk2 sang tệp bảng tính Excel.", "D. Để đổi toàn bộ liên kết đơn thành liên kết đôi."], "answer": "B", "explanation": "Nếu không nhấn Group, khi kéo di chuyển hoặc sao chép công thức Lewis, các dấu chấm cặp electron dễ bị lệch vị trí hoặc bỏ sót khỏi nguyên tử."}, {"id": 12, "question": "Trong giao diện ACD/3D Viewer, để thu được hình ảnh phân tử có nền trắng (tiện lợi cho in ấn và chèn vào báo cáo Word/PowerPoint), ta thiết lập ở mục nào?", "options": ["A. Options → Colors → mục Background chọn White.", "B. Edit → Copy → chọn White.", "C. Tools → Add Explicit Hydrogens → chọn White.", "D. File → Save As → đổi tên tệp thành White."], "answer": "A", "explanation": "Mặc định nền của 3D Viewer có màu đen. Vào Options → Colors, ở ô Background chọn White để chuyển sang nền trắng; ở ô Elements chọn màu nguyên tố (H trắng, C đen, O đỏ, N xanh lam)."}, {"id": 13, "question": "Trong chế độ 3D Viewer của ChemSketch, để chuyển nhanh cấu trúc đã vẽ ở màn hình 2D (sau khi tối ưu hóa 3D) sang giao diện 3D Viewer, ta nhấn vào nút lệnh nào?", "options": ["A. 3D Optimization.", "B. 2-Copy to 3D.", "C. Draw Chains.", "D. Set Bond Horizontally."], "answer": "B", "explanation": "Sau khi nhấn biểu tượng 3D Optimization để tối ưu hình học 3D, nháy nút 2-Copy to 3D ở góc dưới bên trái màn hình để mở phân tử trong 3D Viewer (SGK tr. 56)."}, {"id": 14, "question": "Trong giao diện 3D Viewer, bộ ba công cụ Bond Length, Bond Angle và Torsion Angle lần lượt dùng để hiển thị những tham số cấu trúc nào?", "options": ["A. Độ dài liên kết, góc liên kết và góc nhị diện.", "B. Khối lượng mol, số hiệu nguyên tử và độ âm điện.", "C. Nhiệt độ nóng chảy, nhiệt độ sôi và khối lượng riêng.", "D. Năng lượng liên kết, tốc độ phản ứng và enthalpy tạo thành."], "answer": "A", "explanation": "Theo Hình 9.6 SGK tr. 57: Bond Length đo độ dài liên kết (chọn 2 nguyên tử), Bond Angle đo góc liên kết (chọn 3 nguyên tử), Torsion Angle đo góc nhị diện (chọn 4 nguyên tử)."}, {"id": 15, "question": "Khi sao chép một cấu trúc phân tử từ ChemSketch sang Word hoặc PowerPoint bằng thao tác Ctrl + A → Edit → Copy → Ctrl + V, ưu điểm nổi bật nhất là gì?", "options": ["A. Dung lượng tệp Word/PowerPoint luôn nhỏ hơn nhiều so với dạng Bitmap.", "B. Có thể nháy đúp chuột vào hình ảnh để mở lại trong ChemSketch/3D View và chỉnh sửa trực tiếp.", "C. Hình ảnh không bao giờ có thể bị thay đổi nội dung.", "D. Tự động chuyển đổi công thức hóa học thành video 3D."], "answer": "B", "explanation": "Dán trực tiếp (Ctrl + V) tạo đối tượng liên kết nhúng có thể chỉnh sửa được: nháy đúp chuột vào hình → chỉnh sửa trong ChemSketch/3D View → File → Exit để cập nhật lại (SGK tr. 58–59)."}, {"id": 16, "question": "Một học sinh muốn dán ảnh phân tử C<sub>2</sub>H<sub>6</sub> vào bài trình chiếu PowerPoint dưới dạng ảnh tĩnh để dung lượng tệp nhỏ gọn và gửi sang máy tính khác không cài ChemSketch vẫn hiển thị ổn định. Học sinh đó nên chọn thao tác nào?", "options": ["A. Edit → Copy, sau đó trong PowerPoint chọn Home → Paste → Paste Special → Bitmap hoặc Picture (Windows Metafile).", "B. Lưu tệp dưới dạng .sk2 rồi mở bằng phần mềm nghe nhạc.", "C. Nhấn phím Delete để xóa ảnh nền đen.", "D. Chỉ gõ văn bản thô không cần sao chép hình."], "answer": "A", "explanation": "Theo Hoạt động 6 SGK tr. 59, dùng Paste Special và chọn Bitmap hoặc Picture (Windows Metafile) tạo hình ảnh tĩnh không chỉnh sửa trực tiếp được nhưng dung lượng tệp nhỏ hơn."}],
+      p2: [{"id": 1, "context": "Trong giờ thực hành Bài CĐ8 tại phòng tin học, nhóm học sinh sử dụng phần mềm ACD/ChemSketch Freeware để vẽ cấu trúc 2D của các chất vô cơ và hữu cơ (C<sub>2</sub>H<sub>6</sub>, C<sub>2</sub>H<sub>4</sub>, C<sub>2</sub>H<sub>2</sub>, H<sub>2</sub>SO<sub>4</sub>, HNO<sub>3</sub>) và công thức Lewis của NH<sub>3</sub>, H<sub>2</sub>O, F<sub>2</sub>, sau đó lưu tệp và ghi log thao tác (năng lực số CS4.4.c). Hãy xác định tính Đúng/Sai của các nhận định sau:", "statements": [{"label": "a)", "text": "Để mở lại tệp công thức H<sub>2</sub>SO<sub>4</sub> nhằm tiếp tục chỉnh sửa vị trí các nguyên tử hoặc đổi bậc liên kết vào buổi học sau, nhóm cần lưu tệp ở định dạng .sk2.", "is_correct": true, "explanation": "Đúng. Định dạng .sk2 là định dạng gốc của ChemSketch cho phép mở lại và chỉnh sửa toàn bộ cấu trúc đã vẽ."}, {"label": "b)", "text": "Khi vẽ công thức cấu tạo của H<sub>2</sub>SO<sub>3</sub> (sulfur có hóa trị IV) và H<sub>3</sub>PO<sub>4</sub> (phosphorus có hóa trị V), học sinh không cần kiểm tra mục Valence trong Atom Chemical Properties vì mọi phi kim đều mặc định hóa trị cao nhất.", "is_correct": false, "explanation": "Sai. Trong ChemSketch, mỗi nguyên tố có hóa trị mặc định riêng (ví dụ S mặc định là 2, P mặc định là 3), nên khi vẽ H<sub>2</sub>SO<sub>3</sub> (S hóa trị 4) hoặc H<sub>3</sub>PO<sub>4</sub> (P hóa trị 5) phải chỉnh lại mục Valence."}, {"label": "c)", "text": "Khi biểu diễn công thức Lewis bằng Template Window → Lewis Structures, phân tử NH<sub>3</sub> có 1 cặp electron riêng trên N, phân tử H<sub>2</sub>O có 2 cặp electron riêng trên O và phân tử F<sub>2</sub> có 3 cặp electron riêng trên mỗi nguyên tử F.", "is_correct": true, "explanation": "Đúng. Số electron hóa trị còn dư sau khi tạo liên kết cộng hóa trị đơn là: N (5 - 3 = 2e = 1 cặp), O (6 - 2 = 4e = 2 cặp), mỗi F (7 - 1 = 6e = 3 cặp)."}, {"label": "d)", "text": "Sau khi vẽ xong công thức Lewis của NH<sub>3</sub>, việc nhấn lệnh Group chỉ có tác dụng đổi màu nền chứ không giúp cố định cặp dấu chấm electron với nguyên tử N khi kéo di chuyển.", "is_correct": false, "explanation": "Sai. Lệnh Select → Group dùng để nhóm toàn bộ kí hiệu nguyên tử, liên kết và các dấu chấm electron thành một khối thống nhất, tránh bị rời rạc khi di chuyển."}]}, {"id": 2, "context": "Sau khi hoàn thành cấu trúc 2D, nhóm học sinh tối ưu hóa cấu trúc bằng nút 3D Optimization và chuyển sang ACD/3D Viewer để đo tham số cấu trúc của C<sub>2</sub>H<sub>6</sub> (Hình 9.6 SGK tr. 57) cùng CH<sub>4</sub>, NH<sub>3</sub>, H<sub>2</sub>O (SGV tr. 82–83), rồi chèn hình vào file báo cáo Word và slide PowerPoint. Hãy xác định tính Đúng/Sai của các nhận định sau:", "statements": [{"label": "a)", "text": "Trước khi đo góc liên kết trong 3D Viewer, học sinh nên chạy lệnh 3D Optimization để phần mềm sắp xếp lại cấu trúc không gian hợp lí hơn.", "is_correct": true, "explanation": "Đúng. Theo Hoạt động 4 SGK tr. 56, cần nhấn 3D Optimization trước khi chuyển sang 3D Viewer để thu được cấu trúc không gian tối ưu."}, {"label": "b)", "text": "Theo số liệu minh họa từ ACD/ChemSketch trong SGV (tr. 82–83), độ dài liên kết giảm dần theo thứ tự C–H (trong CH<sub>4</sub>: 1,111 Å) > N–H (trong NH<sub>3</sub>: 1,054 Å) > O–H (trong H<sub>2</sub>O: 1,012 Å).", "is_correct": true, "explanation": "Đúng. C–H (1,111 Å) > N–H (1,054 Å) > O–H (1,012 Å), phù hợp với xu hướng giảm dần bán kính nguyên tử từ C sang N và O trong chu kì 2."}, {"label": "c)", "text": "Khi dán hình ảnh phân tử vào Word bằng lệnh Paste Special → Bitmap, người dùng chỉ cần nháy đúp chuột vào hình là có thể mở lại phần mềm ChemSketch để chỉnh sửa cấu trúc nguyên tử.", "is_correct": false, "explanation": "Sai. Dán bằng Paste Special → Bitmap tạo hình ảnh tĩnh nên không chỉnh sửa trực tiếp cấu trúc trong ChemSketch được; chỉ khi dán trực tiếp Ctrl + V mới có thể nháy đúp để sửa."}, {"label": "d)", "text": "Góc liên kết H–C–H trong CH<sub>4</sub> đo trên 3D Viewer của ChemSketch xấp xỉ 109,474°, khớp với mô hình tứ diện đều đã học trong lí thuyết VSEPR.", "is_correct": true, "explanation": "Đúng. Theo SGV tr. 82, góc H–C–H của CH<sub>4</sub> trong ChemSketch là 109,474° (xấp xỉ góc tứ diện đều 109,5°)."}]}],
+      p3: [{"id": 1, "question": "Trong phần mềm ACD/ChemSketch, để vẽ công thức cấu tạo của sulfuric acid (H<sub>2</sub>SO<sub>4</sub>), học sinh phải chỉnh giá trị hóa trị (Valence) của nguyên tử sulfur (S) thành bao nhiêu?", "answer": "6", "alt_answers": ["6", "VI"], "explanation": "Theo Bước 3 Hoạt động 2 SGK tr. 53, chọn Atom Chemical Properties → Valence → chọn 6 để thu được H6S^(VI) trước khi gắn 4 nguyên tử O và chuyển 2 liên kết thành nối đôi S=O."}, {"id": 2, "question": "Khi vẽ công thức Lewis của phân tử ammonia (NH<sub>3</sub>), nước (H<sub>2</sub>O) và fluorine (F<sub>2</sub>) bằng Template Window → Lewis Structures, tổng số cặp electron chưa liên kết (cặp electron riêng) cần gắn cho cả 3 phân tử này là bao nhiêu?", "answer": "9", "alt_answers": ["9"], "explanation": "NH<sub>3</sub> có 1 cặp electron riêng (trên N); H<sub>2</sub>O có 2 cặp electron riêng (trên O); F<sub>2</sub> có 6 cặp electron riêng (3 cặp trên mỗi nguyên tử F). Tổng số cặp = 1 + 2 + 6 = 9 cặp."}, {"id": 3, "question": "Trong công cụ đo của giao diện ACD/3D Viewer, khi muốn đo góc nhị diện (Torsion Angle) trong phân tử ethane (C<sub>2</sub>H<sub>6</sub>), người dùng cần nháy chọn liên tiếp bao nhiêu nguyên tử?", "answer": "4", "alt_answers": ["4"], "explanation": "Độ dài liên kết (Bond Length) cần chọn 2 nguyên tử; góc liên kết (Bond Angle) cần chọn 3 nguyên tử; góc nhị diện (Torsion Angle, ví dụ H(5)–C(1)–C(2)–H(8)) cần chọn 4 nguyên tử."}, {"id": 4, "question": "Cho các phát biểu sau về thực hành vẽ cấu trúc phân tử bằng ChemSketch:\n(1) Hóa trị mặc định của carbon trong ChemSketch bằng 4.\n(2) Định dạng .sk2 cho phép mở lại và chỉnh sửa công thức trong ChemSketch.\n(3) Để hiển thị liên kết C–H trong C<sub>2</sub>H<sub>6</sub>, dùng lệnh Tools → Add Explicit Hydrogens.\n(4) Dán bằng Paste Special → Picture (Windows Metafile) tạo hình ảnh có dung lượng tệp nhỏ hơn dạng nhúng chỉnh sửa được.\n(5) Mọi mô hình phân tử trên 3D Viewer đều chỉ nằm trên một mặt phẳng.\nCó bao nhiêu phát biểu ĐÚNG?", "answer": "4", "alt_answers": ["4"], "explanation": "Các phát biểu đúng là (1), (2), (3) và (4) → có 4 phát biểu đúng. Phát biểu (5) sai vì 3D Viewer hiển thị cấu trúc không gian ba chiều (ví dụ C<sub>2</sub>H<sub>6</sub>, CH<sub>4</sub> có dạng tứ diện quanh C)."}]
+    };
+
+    let userAnswers = { p1: {}, p2: {}, p3: {} };
+    let isSubmitted = false;
+    let timerSeconds = 45 * 60;
+    let timerInterval = null;
+
+    function renderQuiz() {
+      const c1 = document.getElementById('part1-container');
+      c1.innerHTML = quizData.p1.map(q => `
+        <div class="bg-white rounded-xl p-5 shadow-sm border border-slate-200" id="card-p1-${q.id}">
+          <div class="flex items-start space-x-2">
+            <span class="px-2 py-0.5 bg-teal-100 text-teal-800 rounded font-bold text-xs mt-0.5 shrink-0">Câu ${q.id}</span>
+            <div class="text-sm font-medium text-slate-800 flex-1">${q.question}</div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 mt-3 pl-0 sm:pl-8">
+            ${q.options.map(opt => {
+              const letter = opt.substring(0, 1);
+              return `<button type="button" onclick="selectP1(${q.id}, '${letter}')" id="opt-p1-${q.id}-${letter}" class="opt-btn w-full text-left p-2.5 rounded-lg border border-slate-200 text-sm transition">${opt}</button>`;
+            }).join('')}
+          </div>
+          <div id="exp-p1-${q.id}" class="hidden mt-3 p-3 bg-teal-50 border border-teal-100 rounded-lg text-xs text-teal-950">
+            <strong>Lời giải:</strong> ${q.explanation}
+          </div>
+        </div>
+      `).join('');
+
+      const c2 = document.getElementById('part2-container');
+      c2.innerHTML = quizData.p2.map(q => `
+        <div class="bg-white rounded-xl p-5 shadow-sm border border-slate-200" id="card-p2-${q.id}">
+          <div class="flex items-start space-x-2 mb-3">
+            <span class="px-2 py-0.5 bg-emerald-100 text-emerald-800 rounded font-bold text-xs mt-0.5 shrink-0">Câu ${q.id}</span>
+            <div class="text-sm font-medium text-slate-800 flex-1">${q.context}</div>
+          </div>
+          <div class="space-y-3 pl-0 sm:pl-8">
+            ${q.statements.map(st => `
+              <div class="p-3 bg-slate-50 rounded-lg border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <div class="text-xs sm:text-sm text-slate-700 flex-1">
+                  <span class="font-bold text-slate-900">${st.label}</span> ${st.text}
+                </div>
+                <div class="flex items-center space-x-2 shrink-0">
+                  <button type="button" onclick="selectP2(${q.id}, '${st.label}', true)" id="btn-p2-${q.id}-${st.label}-t" class="px-3 py-1 rounded text-xs font-semibold border border-slate-300 hover:bg-emerald-50">Đúng</button>
+                  <button type="button" onclick="selectP2(${q.id}, '${st.label}', false)" id="btn-p2-${q.id}-${st.label}-f" class="px-3 py-1 rounded text-xs font-semibold border border-slate-300 hover:bg-rose-50">Sai</button>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+          <div id="exp-p2-${q.id}" class="hidden mt-3 p-3 bg-emerald-50 border border-emerald-100 rounded-lg text-xs text-emerald-950 space-y-1">
+            <strong>Lời giải chi tiết:</strong>
+            ${q.statements.map(st => `<div><strong>${st.label}</strong> (${st.is_correct ? 'ĐÚNG' : 'SAI'}): ${st.explanation}</div>`).join('')}
+          </div>
+        </div>
+      `).join('');
+
+      const c3 = document.getElementById('part3-container');
+      c3.innerHTML = quizData.p3.map(q => `
+        <div class="bg-white rounded-xl p-5 shadow-sm border border-slate-200" id="card-p3-${q.id}">
+          <div class="flex items-start space-x-2">
+            <span class="px-2 py-0.5 bg-amber-100 text-amber-800 rounded font-bold text-xs mt-0.5 shrink-0">Câu ${q.id}</span>
+            <div class="text-sm font-medium text-slate-800 flex-1 whitespace-pre-line">${q.question}</div>
+          </div>
+          <div class="mt-3 pl-0 sm:pl-8 flex items-center space-x-3">
+            <label class="text-xs font-semibold text-slate-600">Đáp số của bạn:</label>
+            <input type="text" id="input-p3-${q.id}" oninput="inputP3(${q.id}, this.value)" placeholder="Nhập đáp số" class="px-3 py-1.5 border border-slate-300 rounded-lg text-sm w-44 focus:outline-none focus:ring-2 focus:ring-amber-500">
+          </div>
+          <div id="exp-p3-${q.id}" class="hidden mt-3 p-3 bg-amber-50 border border-amber-100 rounded-lg text-xs text-amber-950">
+            <strong>Đáp án chuẩn: ${q.answer}</strong> | ${q.explanation}
+          </div>
+        </div>
+      `).join('');
+
+      if (window.MathJax) window.MathJax.typesetPromise();
+    }
+
+    function selectP1(qid, letter) {
+      if (isSubmitted) return;
+      userAnswers.p1[qid] = letter;
+      ['A', 'B', 'C', 'D'].forEach(l => {
+        const btn = document.getElementById(`opt-p1-${qid}-${l}`);
+        if (btn) btn.classList.toggle('selected', l === letter);
+      });
+      updateProgress();
+    }
+
+    function selectP2(qid, label, val) {
+      if (isSubmitted) return;
+      if (!userAnswers.p2[qid]) userAnswers.p2[qid] = {};
+      userAnswers.p2[qid][label] = val;
+      const btnT = document.getElementById(`btn-p2-${qid}-${label}-t`);
+      const btnF = document.getElementById(`btn-p2-${qid}-${label}-f`);
+      if (val) {
+        btnT.classList.add('bg-emerald-600', 'text-white', 'border-emerald-600');
+        btnF.classList.remove('bg-rose-600', 'text-white', 'border-rose-600');
+      } else {
+        btnF.classList.add('bg-rose-600', 'text-white', 'border-rose-600');
+        btnT.classList.remove('bg-emerald-600', 'text-white', 'border-emerald-600');
+      }
+      updateProgress();
+    }
+
+    function inputP3(qid, val) {
+      if (isSubmitted) return;
+      userAnswers.p3[qid] = val.trim();
+      updateProgress();
+    }
+
+    function updateProgress() {
+      let count = Object.keys(userAnswers.p1).length;
+      Object.values(userAnswers.p2).forEach(obj => { if (Object.keys(obj).length === 4) count++; });
+      count += Object.keys(userAnswers.p3).filter(k => userAnswers.p3[k] !== '').length;
+      document.getElementById('answered-count').innerText = count;
+      document.getElementById('progress-bar').style.width = Math.round((count / 22) * 100) + '%';
+    }
+
+    function startTimer() {
+      timerInterval = setInterval(() => {
+        timerSeconds--;
+        if (timerSeconds <= 0) {
+          clearInterval(timerInterval);
+          submitQuiz();
+          return;
+        }
+        const mins = Math.floor(timerSeconds / 60);
+        const secs = timerSeconds % 60;
+        document.getElementById('timer').innerText = `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+      }, 1000);
+    }
+
+    function submitQuiz() {
+      if (isSubmitted) return;
+      const name = document.getElementById('student-name').value.trim() || 'Học sinh ẩn danh';
+      const className = document.getElementById('student-class').value.trim() || '10';
+      isSubmitted = true;
+      clearInterval(timerInterval);
+
+      let scoreP1 = 0, rightP1 = 0;
+      quizData.p1.forEach(q => {
+        const userA = userAnswers.p1[q.id];
+        if (userA === q.answer) { scoreP1 += 0.25; rightP1++; }
+        ['A', 'B', 'C', 'D'].forEach(l => {
+          const b = document.getElementById(`opt-p1-${q.id}-${l}`);
+          if (l === q.answer) b.classList.add('correct');
+          else if (l === userA) b.classList.add('wrong');
+        });
+        document.getElementById(`exp-p1-${q.id}`).classList.remove('hidden');
+      });
+
+      let scoreP2 = 0, rightP2Statements = 0;
+      quizData.p2.forEach(q => {
+        let rightStatements = 0;
+        const uObj = userAnswers.p2[q.id] || {};
+        q.statements.forEach(st => {
+          const uVal = uObj[st.label];
+          const btnT = document.getElementById(`btn-p2-${q.id}-${st.label}-t`);
+          const btnF = document.getElementById(`btn-p2-${q.id}-${st.label}-f`);
+          if (uVal === st.is_correct) { rightStatements++; rightP2Statements++; }
+          if (st.is_correct) btnT.classList.add('ring-2', 'ring-emerald-600');
+          else btnF.classList.add('ring-2', 'ring-emerald-600');
+        });
+        if (rightStatements === 1) scoreP2 += 0.1;
+        else if (rightStatements === 2) scoreP2 += 0.25;
+        else if (rightStatements === 3) scoreP2 += 0.5;
+        else if (rightStatements === 4) scoreP2 += 1.0;
+        document.getElementById(`exp-p2-${q.id}`).classList.remove('hidden');
+      });
+
+      let scoreP3 = 0, rightP3 = 0;
+      quizData.p3.forEach(q => {
+        const userVal = (userAnswers.p3[q.id] || '').replace(',', '.').toUpperCase();
+        const standardAns = q.answer.replace(',', '.').toUpperCase();
+        const altAnswers = (q.alt_answers || []).map(a => a.replace(',', '.').toUpperCase());
+        const isRight = userVal === standardAns || altAnswers.includes(userVal);
+        if (isRight) { scoreP3 += 0.25; rightP3++; }
+        const inp = document.getElementById(`input-p3-${q.id}`);
+        inp.disabled = true;
+        inp.classList.add(isRight ? 'border-emerald-500' : 'border-rose-500', isRight ? 'bg-emerald-50' : 'bg-rose-50');
+        document.getElementById(`exp-p3-${q.id}`).classList.remove('hidden');
+      });
+
+      const totalScore = Math.round((scoreP1 + scoreP2 + scoreP3) * 100) / 100;
+      document.getElementById('result-student').innerText = `Học sinh: ${name} • Lớp: ${className}`;
+      document.getElementById('final-score').innerText = `${totalScore.toFixed(2)} / 7.00`;
+      document.getElementById('score-p1').innerText = `${scoreP1.toFixed(2)} / 4,00 điểm`;
+      document.getElementById('score-p2').innerText = `${scoreP2.toFixed(2)} / 2,00 điểm`;
+      document.getElementById('score-p3').innerText = `${scoreP3.toFixed(2)} / 1,00 điểm`;
+      document.getElementById('result-modal').classList.remove('hidden');
+      document.getElementById('result-modal').scrollIntoView({ behavior: 'smooth' });
+
+      syncToGoogleSheet(name, className, totalScore, scoreP1, scoreP2, scoreP3, rightP1, rightP2Statements, rightP3);
+    }
+
+    function syncToGoogleSheet(name, className, total, s1, s2, s3, r1, r2, r3) {
+      const scriptURL = 'https://script.google.com/macros/s/AKfycbwRRiM81mghvA7cInvJgb4rPLzWOAE3s44wer0BJcURQ4hWwoykS19pkNQ9LyzH6Q8lTQ/exec';
+      const payload = {
+        timestamp: new Date().toISOString(),
+        bai: 'Bài CĐ8: Thực hành vẽ cấu trúc phân tử',
+        mon: 'Hóa học 10 (Chuyên đề 3)',
+        hoTen: name,
+        lop: className,
+        diemTong: total,
+        diemP1: s1,
+        diemP2: s2,
+        diemP3: s3,
+        dungP1: r1 + '/16',
+        dungP2: r2 + '/8 ý',
+        dungP3: r3 + '/4',
+        thoiGianLam: (45 * 60 - timerSeconds) + ' giây'
+      };
+
+      fetch(scriptURL, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      }).catch(err => console.error('Lỗi sync Google Sheets:', err));
+    }
+
+    function resetQuiz() {
+      if (confirm('Bạn có chắc muốn làm lại toàn bộ bài kiểm tra?')) window.location.reload();
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      renderQuiz();
+      startTimer();
+    });
+  </script>
+</body>
+</html>
