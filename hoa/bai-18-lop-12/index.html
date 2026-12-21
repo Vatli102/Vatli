@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bài 18: Cấu tạo và liên kết trong tinh thể kim loại | Hóa học 12 KNTT</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <script>
+    window.MathJax = { tex: { inlineMath: [['$', '$'], ['\\(', '\\)']] }, svg: { fontCache: 'global' } };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <style>
+    body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f8fafc; }
+    .opt-btn:hover { border-color: #2563eb; background-color: #eff6ff; }
+    .selected { border-color: #2563eb !important; background-color: #dbeafe !important; font-weight: 600; color: #1e40af; }
+    .correct { border-color: #16a34a !important; background-color: #dcfce7 !important; color: #15803d !important; font-weight: 600; }
+    .wrong { border-color: #dc2626 !important; background-color: #fee2e2 !important; color: #b91c1c !important; }
+  </style>
+</head>
+<body class="text-slate-800 antialiased pb-24">
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
+    <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between">
+      <div class="flex items-center space-x-3">
+        <a href="/hoa/lop-12/" class="text-blue-700 hover:text-blue-900 transition"><i class="fa-solid fa-arrow-left text-lg"></i></a>
+        <div>
+          <h1 class="text-base md:text-lg font-bold text-slate-900 leading-tight">Bài 18: Cấu tạo và liên kết trong tinh thể kim loại</h1>
+          <p class="text-xs text-slate-500">Hóa học 12 • Chương 6: Đại cương về kim loại</p>
+        </div>
+      </div>
+      <div class="flex items-center space-x-4">
+        <div class="flex items-center space-x-2 bg-blue-50 border border-blue-200 px-3 py-1.5 rounded-lg text-blue-800 font-mono font-bold text-sm">
+          <i class="fa-regular fa-clock"></i><span id="timer">45:00</span>
+        </div>
+        <div class="hidden sm:flex items-center space-x-1.5 bg-slate-100 text-slate-700 px-3 py-1.5 rounded-lg text-xs font-semibold">
+          <span>Tiến độ:</span><span id="answered-count" class="text-blue-700 font-bold">0</span><span>/ 28 câu</span>
+        </div>
+      </div>
+    </div>
+    <div class="w-full bg-slate-100 h-1"><div id="progress-bar" class="bg-blue-600 h-1 transition-all duration-300" style="width: 0%"></div></div>
+  </header>
+
+  <main class="max-w-4xl mx-auto px-4 pt-6">
+    <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 mb-6">
+      <h2 class="text-lg font-bold text-slate-900 mb-3 flex items-center"><i class="fa-solid fa-user-graduate text-blue-600 mr-2"></i>Thông tin học sinh làm bài</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div>
+          <label class="block text-xs font-bold text-slate-600 uppercase mb-1">Họ và tên học sinh *</label>
+          <input type="text" id="student-name" placeholder="Nguyễn Văn A" class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm">
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-600 uppercase mb-1">Lớp học *</label>
+          <input type="text" id="student-class" placeholder="12A1" class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm">
+        </div>
+      </div>
+    </div>
+
+    <div class="bg-gradient-to-r from-blue-700 to-indigo-700 rounded-2xl p-6 text-white shadow-md mb-8">
+      <div class="flex items-center justify-between">
+        <div>
+          <span class="inline-block px-2.5 py-1 bg-white/20 rounded-full text-xs font-medium tracking-wide uppercase mb-2">Chuẩn Tốt nghiệp THPT 2026</span>
+          <h2 class="text-xl md:text-2xl font-black">Đề luyện tập trực tuyến — Thang điểm 10</h2>
+          <p class="text-blue-100 text-sm mt-1">18 câu nhiều lựa chọn (4,5đ) + 4 câu Đúng/Sai (4,0đ) + 6 câu Trả lời ngắn (1,5đ).</p>
+        </div>
+        <div class="hidden md:block text-5xl opacity-80"><i class="fa-solid fa-cubes"></i></div>
+      </div>
+    </div>
+
+    <div class="mb-10">
+      <div class="flex items-center space-x-2 border-b-2 border-blue-600 pb-2 mb-6">
+        <span class="px-2.5 py-1 bg-blue-600 text-white rounded font-bold text-xs">PHẦN I</span>
+        <h3 class="text-base md:text-lg font-bold text-slate-900">Câu trắc nghiệm nhiều phương án lựa chọn (18 câu - 4,5 điểm)</h3>
+      </div>
+      <div id="part1-container" class="space-y-5"></div>
+    </div>
+
+    <div class="mb-10">
+      <div class="flex items-center space-x-2 border-b-2 border-emerald-600 pb-2 mb-6">
+        <span class="px-2.5 py-1 bg-emerald-600 text-white rounded font-bold text-xs">PHẦN II</span>
+        <h3 class="text-base md:text-lg font-bold text-slate-900">Câu trắc nghiệm Đúng / Sai (4 câu - 4,0 điểm)</h3>
+      </div>
+      <div id="part2-container" class="space-y-5"></div>
+    </div>
+
+    <div class="mb-10">
+      <div class="flex items-center space-x-2 border-b-2 border-amber-500 pb-2 mb-6">
+        <span class="px-2.5 py-1 bg-amber-500 text-white rounded font-bold text-xs">PHẦN III</span>
+        <h3 class="text-base md:text-lg font-bold text-slate-900">Câu trắc nghiệm trả lời ngắn (6 câu - 1,5 điểm)</h3>
+      </div>
+      <div id="part3-container" class="space-y-5"></div>
+    </div>
+
+    <div class="mt-8 text-center flex flex-col sm:flex-row items-center justify-center gap-4">
+      <button onclick="submitQuiz()" class="w-full sm:w-auto px-8 py-3.5 bg-blue-700 hover:bg-blue-800 text-white rounded-xl font-bold shadow-lg transition text-base flex items-center justify-center space-x-2">
+        <i class="fa-solid fa-paper-plane"></i><span>Nộp bài & Chấm điểm</span>
+      </button>
+      <button onclick="if(confirm('Làm lại toàn bộ bài?')) location.reload();" class="w-full sm:w-auto px-6 py-3.5 bg-slate-200 hover:bg-slate-300 text-slate-700 rounded-xl font-bold transition text-base flex items-center justify-center space-x-2">
+        <i class="fa-solid fa-rotate-right"></i><span>Làm lại</span>
+      </button>
+    </div>
+
+    <div id="result-modal" class="hidden mt-10 bg-white rounded-2xl p-6 sm:p-8 shadow-xl border border-slate-200">
+      <div class="text-center pb-6 border-b border-slate-200">
+        <div class="w-16 h-16 mx-auto rounded-full flex items-center justify-center text-3xl mb-3 bg-emerald-100 text-emerald-600"><i class="fa-solid fa-trophy"></i></div>
+        <h3 class="text-2xl font-black text-slate-900">KẾT QUẢ BÀI LÀM</h3>
+        <p id="result-student" class="text-sm text-slate-600 mt-1"></p>
+        <div class="text-4xl font-black text-blue-700 mt-3" id="final-score">0.00 / 10.00</div>
+        <p class="text-xs text-slate-400 mt-1">Kết quả đã tự động đồng bộ về Google Sheets của giáo viên</p>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 my-6">
+        <div class="bg-blue-50 p-4 rounded-xl text-center"><p class="text-xs text-blue-700 font-bold uppercase">Phần I (18 câu)</p><p class="text-xl font-bold text-blue-900 mt-1" id="score-p1"></p></div>
+        <div class="bg-emerald-50 p-4 rounded-xl text-center"><p class="text-xs text-emerald-700 font-bold uppercase">Phần II (4 câu)</p><p class="text-xl font-bold text-emerald-900 mt-1" id="score-p2"></p></div>
+        <div class="bg-amber-50 p-4 rounded-xl text-center"><p class="text-xs text-amber-700 font-bold uppercase">Phần III (6 câu)</p><p class="text-xl font-bold text-amber-900 mt-1" id="score-p3"></p></div>
+      </div>
+      <div class="text-center"><button onclick="window.scrollTo({top:0,behavior:'smooth'})" class="px-6 py-2.5 bg-slate-800 hover:bg-slate-900 text-white rounded-lg text-sm font-semibold">Xem lời giải chi tiết phía trên</button></div>
+    </div>
+  </main>
+
+  <script>
+    const quizData = { p1: [{"id": 1, "question": "Trong bảng tuần hoàn các nguyên tố hoá học, các nguyên tố thuộc những khối nào sau đây thường là kim loại?", "options": ["A. Khối s, d và f.", "B. Chỉ khối p.", "C. Chỉ khối p và khí hiếm.", "D. Chỉ nhóm VIIA và VIA."], "answer": "A", "explanation": "Theo SGK Hóa 12 KNTT (tr. 87), các nguyên tố khối s (trừ H, He), d và f thường là kim loại."}, {"id": 2, "question": "Nguyên tử của hầu hết các nguyên tố kim loại thường có bao nhiêu electron ở lớp ngoài cùng?", "options": ["A. 1, 2 hoặc 3 electron.", "B. 5, 6 hoặc 7 electron.", "C. Đúng 8 electron.", "D. 4, 5 hoặc 6 electron."], "answer": "A", "explanation": "Hầu hết nguyên tử kim loại có 1, 2 hoặc 3 electron ở lớp ngoài cùng (trừ một số ít kim loại khối p có 4, 5 hoặc 6 e)."}, {"id": 3, "question": "Nguyên tố nào sau đây thuộc nhóm IA là nguyên tố phóng xạ?", "options": ["A. Na.", "B. K.", "C. Rb.", "D. Fr."], "answer": "D", "explanation": "Theo SGV Hóa 12 KNTT (tr. 84), các kim loại nhóm IA gồm Li, Na, K, Rb, Cs và Fr (Fr là nguyên tố phóng xạ)."}, {"id": 4, "question": "Trong cùng một chu kì, so với các nguyên tử phi kim, nguyên tử kim loại có đặc điểm nào sau đây?", "options": ["A. Bán kính nhỏ hơn và độ âm điện lớn hơn.", "B. Điện tích hạt nhân lớn hơn và khó nhường electron hơn.", "C. Điện tích hạt nhân nhỏ hơn, bán kính lớn hơn, dễ nhường electron hơn và độ âm điện nhỏ hơn.", "D. Bán kính bằng nhau và độ âm điện bằng nhau."], "answer": "C", "explanation": "Trong cùng chu kì đi từ trái sang phải, Z tăng, r giảm, độ âm điện tăng. Do đó kim loại ở đầu chu kì có Z nhỏ hơn, r lớn hơn, độ âm điện nhỏ hơn và dễ nhường e hơn phi kim."}, {"id": 5, "question": "Ở nhiệt độ phòng, đơn chất kim loại nào sau đây tồn tại ở thể lỏng?", "options": ["A. Sắt (Fe).", "B. Đồng (Cu).", "C. Thủy ngân (Hg).", "D. Nhôm (Al)."], "answer": "C", "explanation": "Ở nhiệt độ phòng, hầu hết đơn chất kim loại ở thể rắn và có cấu tạo tinh thể, trừ thủy ngân (Hg) ở thể lỏng."}, {"id": 6, "question": "Cấu hình electron nguyên tử của scandium (Sc, Z = 21) ở trạng thái cơ bản là", "options": ["A. 1s<sup>2</sup> 2s<sup>2</sup> 2p<sup>6</sup> 3s<sup>2</sup> 3p<sup>6</sup> 3d<sup>1</sup> 4s<sup>2</sup>.", "B. 1s<sup>2</sup> 2s<sup>2</sup> 2p<sup>6</sup> 3s<sup>2</sup> 3p<sup>6</sup> 3d<sup>3</sup>.", "C. 1s<sup>2</sup> 2s<sup>2</sup> 2p<sup>6</sup> 3s<sup>2</sup> 3p<sup>6</sup> 4s<sup>2</sup> 3d<sup>3</sup>.", "D. 1s<sup>2</sup> 2s<sup>2</sup> 2p<sup>6</sup> 3s<sup>2</sup> 3p<sup>6</sup> 4s<sup>1</sup> 3d<sup>2</sup>."], "answer": "A", "explanation": "Z = 21: phân bố electron theo mức năng lượng kết thúc là 4s<sup>2</sup> 3d<sup>1</sup>; viết theo lớp được 1s<sup>2</sup> 2s<sup>2</sup> 2p<sup>6</sup> 3s<sup>2</sup> 3p<sup>6</sup> 3d<sup>1</sup> 4s<sup>2</sup>."}, {"id": 7, "question": "Nguyên tử titanium (Ti, Z = 22) có cấu hình electron 1s<sup>2</sup> 2s<sup>2</sup> 2p<sup>6</sup> 3s<sup>2</sup> 3p<sup>6</sup> 3d<sup>2</sup> 4s<sup>2</sup>. Tổng số electron ở lớp ngoài cùng và phân lớp d sát lớp ngoài cùng của Ti là", "options": ["A. 2.", "B. 3.", "C. 4.", "D. 6."], "answer": "C", "explanation": "Lớp ngoài cùng (4s<sup>2</sup>) có 2 electron; phân lớp d sát ngoài cùng (3d<sup>2</sup>) có 2 electron. Tổng cộng = 2 + 2 = 4 electron (SGV tr. 84)."}, {"id": 8, "question": "Trong tinh thể kim loại, những hạt nào nằm ở các nút mạng tinh thể?", "options": ["A. Các ion âm và electron tự do.", "B. Các phân tử trung hòa.", "C. Các ion dương kim loại.", "D. Các cặp electron dùng chung."], "answer": "C", "explanation": "Trong tinh thể kim loại, các ion dương kim loại nằm ở các nút mạng tinh thể, còn electron hóa trị chuyển động tự do xung quanh."}, {"id": 9, "question": "Liên kết kim loại được hình thành do lực hút tĩnh điện giữa", "options": ["A. các ion dương và ion âm trong tinh thể.", "B. các electron hoá trị tự do với các ion dương kim loại ở các nút mạng.", "C. hai nguyên tử phi kim bằng cặp electron dùng chung.", "D. các phân tử phân cực với nhau."], "answer": "B", "explanation": "Định nghĩa SGK tr. 88: Liên kết kim loại được hình thành do lực hút tĩnh điện giữa các electron hoá trị tự do với các ion dương kim loại ở các nút mạng."}, {"id": 10, "question": "Ba kiểu mạng tinh thể phổ biến của kim loại gồm:", "options": ["A. lập phương tâm khối, lập phương tâm mặt và lục phương chặt khít.", "B. lập phương đơn, tứ diện đều và bát diện.", "C. tam giác phẳng, lục giác đều và đường thẳng.", "D. mạng phân tử, mạng ion và mạng cộng hóa trị."], "answer": "A", "explanation": "Theo mục Em có biết (SGK tr. 88), 3 kiểu mạng phổ biến là lập phương tâm khối (BCC), lập phương tâm mặt (FCC) và lục phương chặt khít (HCP)."}, {"id": 11, "question": "Theo bảng số liệu SGK (tr. 88), độ đặc khít và số phối trí của kiểu mạng tinh thể lập phương tâm khối (BCC) lần lượt là", "options": ["A. 68% và 8.", "B. 74% và 12.", "C. 68% và 12.", "D. 74% và 8."], "answer": "A", "explanation": "Mạng lập phương tâm khối (BCC) có độ đặc khít 68% và số phối trí bằng 8 (ví dụ: Li, Na, K, Ba,...)."}, {"id": 12, "question": "Dãy kim loại nào sau đây đều có kiểu mạng tinh thể lập phương tâm mặt (FCC) theo bảng minh họa SGK tr. 88?", "options": ["A. Li, Na, K.", "B. Be, Mg.", "C. Ca, Sr, Cu.", "D. Na, Mg, Ba."], "answer": "C", "explanation": "Theo bảng Em có biết (SGK tr. 88): BCC gồm Li, Na, K, Ba,...; FCC gồm Ca, Sr, Cu,...; HCP gồm Be, Mg,..."}, {"id": 13, "question": "Hai kiểu mạng tinh thể kim loại có cùng độ đặc khít 74% và số phối trí bằng 12 là", "options": ["A. lập phương tâm khối và lập phương tâm mặt.", "B. lập phương tâm mặt và lục phương chặt khít.", "C. lập phương tâm khối và lục phương chặt khít.", "D. mạng ion và lập phương tâm khối."], "answer": "B", "explanation": "Cả hai kiểu mạng lập phương tâm mặt (FCC) và lục phương chặt khít (HCP) đều có độ đặc khít 74% và số phối trí 12."}, {"id": 14, "question": "Điểm giống nhau giữa liên kết kim loại và liên kết ion là gì?", "options": ["A. Đều có sự góp chung electron giữa hai nguyên tử.", "B. Đều hình thành do lực hút tĩnh điện giữa các hạt mang điện tích trái dấu.", "C. Đều chỉ tồn tại ở thể khí.", "D. Đều có sự xuất hiện của các electron hoàn toàn tự do."], "answer": "B", "explanation": "Theo SGV tr. 84, liên kết kim loại và liên kết ion giống nhau ở chỗ đều do lực hút tĩnh điện giữa các hạt mang điện tích trái dấu."}, {"id": 15, "question": "Điểm khác biệt cơ bản giữa liên kết kim loại và liên kết ion là:", "options": ["A. liên kết kim loại do lực hút giữa \"biển electron\" tự do và các ion dương kim loại; còn liên kết ion do lực hút giữa ion dương và ion âm.", "B. liên kết kim loại chỉ xảy ra giữa các phi kim.", "C. liên kết ion có electron tự do chuyển động khắp tinh thể.", "D. liên kết kim loại không có lực hút tĩnh điện."], "answer": "A", "explanation": "Trong tinh thể kim loại không có ion âm, lực hút tĩnh điện tồn tại giữa ion dương và \"biển electron\" tự do chia sẻ cho toàn mạng."}, {"id": 16, "question": "Trong cấu hình electron lớp ngoài cùng dạng ns1, nguyên tử nào sau đây là kim loại kiềm thuộc chu kì 3?", "options": ["A. Li (Z = 3).", "B. Na (Z = 11).", "C. K (Z = 19).", "D. H (Z = 1)."], "answer": "B", "explanation": "Na (Z = 11): 1s<sup>2</sup> 2s<sup>2</sup> 2p<sup>6</sup> 3s<sup>1</sup> là kim loại kiềm thuộc chu kì 3, nhóm IA."}, {"id": 17, "question": "Nhận định nào sau đây ĐÚNG về các electron tự do trong \"biển electron\" của tinh thể kim loại?", "options": ["A. Mỗi electron thuộc cố định về một ion kim loại duy nhất.", "B. Từng electron không thuộc về riêng một ion kim loại nào mà bị hút bởi tất cả các ion dương trong mạng lưới.", "C. Các electron này chỉ chuyển động ở lớp bên trong sát hạt nhân.", "D. Khi hình thành tinh thể, toàn bộ electron lớp trong cùng cũng trở thành electron tự do."], "answer": "B", "explanation": "Theo thuyết \"biển electron\" (SGV tr. 83), từng electron hóa trị tự do không thuộc một ion riêng biệt nào mà bị hút bởi tất cả các ion dương trong mạng lưới."}, {"id": 18, "question": "Dãy nào sau đây gồm các kim loại thuộc nhóm IIA?", "options": ["A. Li, Na, K, Rb, Cs.", "B. Be, Mg, Ca, Sr, Ba.", "C. Sc, Ti, Cr, Mn, Fe.", "D. F, Cl, Br, I."], "answer": "B", "explanation": "Nhóm IIA (kim loại kiềm thổ) gồm các nguyên tố Be, Mg, Ca, Sr, Ba (SGV tr. 84)."}], p2: [{"id": 1, "context": "Khi học về đặc điểm cấu tạo của nguyên tử kim loại trong chu kì 3 (gồm các kim loại Na, Mg, Al và các phi kim P, S, Cl), học sinh sử dụng Bảng tuần hoàn để so sánh bán kính nguyên tử, điện tích hạt nhân và xu hướng nhường electron.", "statements": [{"label": "a)", "text": "Cả ba kim loại Na (Z = 11), Mg (Z = 12), Al (Z = 13) đều có từ 1 đến 3 electron ở lớp ngoài cùng.", "is_correct": true, "explanation": "Đúng. Số e lớp ngoài cùng lần lượt là Na: 1 (3s<sup>1</sup>), Mg: 2 (3s<sup>2</sup>), Al: 3 (3s<sup>2</sup> 3p<sup>1</sup>)."}, {"label": "b)", "text": "So với các phi kim cùng chu kì 3 như S (Z = 16), Cl (Z = 17), các kim loại Na, Mg có điện tích hạt nhân lớn hơn và bán kính nguyên tử nhỏ hơn.", "is_correct": false, "explanation": "Sai. Trong cùng chu kì 3, kim loại (Na, Mg) có điện tích hạt nhân nhỏ hơn và bán kính nguyên tử lớn hơn so với phi kim (S, Cl)."}, {"label": "c)", "text": "Trong chu kì 3, Na và Mg có độ âm điện nhỏ hơn P, S, Cl nên dễ nhường electron hóa trị hơn.", "is_correct": true, "explanation": "Đúng. Độ âm điện nhỏ hơn làm lực hút hạt nhân với e ngoài cùng yếu hơn, giúp kim loại dễ nhường electron."}, {"label": "d)", "text": "Tất cả các nguyên tố có 1 electron ở lớp ngoài cùng trong bảng tuần hoàn đều là kim loại.", "is_correct": false, "explanation": "Sai. Hydrogen (H, Z = 1) có cấu hình 1s<sup>1</sup> (1 electron lớp ngoài cùng) nhưng là phi kim."}]}, {"id": 2, "context": "Một kĩ sư cơ khí so sánh vật liệu kết cấu thép (chủ yếu là Fe), dây dẫn điện bằng đồng (Cu) và chi tiết siêu nhẹ làm từ hợp kim magnesium (Mg). Dựa vào kiến thức về tinh thể và liên kết kim loại:", "statements": [{"label": "a)", "text": "Ở nhiệt độ phòng, cả Fe, Cu và Mg đều ở thể rắn và có cấu tạo tinh thể.", "is_correct": true, "explanation": "Đúng. Ở nhiệt độ phòng, mọi kim loại đều rắn và có cấu tạo tinh thể, trừ Hg ở thể lỏng."}, {"label": "b)", "text": "Theo bảng SGK (tr. 88), cả Cu (mạng lập phương tâm mặt) và Mg (mạng lục phương chặt khít) đều có độ đặc khít 74% và số phối trí bằng 12.", "is_correct": true, "explanation": "Đúng. Cả FCC (Cu) và HCP (Mg) đều đạt mức sắp xếp chặt khít nhất (74%) với số phối trí 12."}, {"label": "c)", "text": "Trong tinh thể Cu, các ion dương Cu bị giữ lại bởi lực hút tĩnh điện với các ion âm Cu⁻ trong mạng lưới.", "is_correct": false, "explanation": "Sai. Trong tinh thể kim loại không có ion âm Cu⁻; lực hút tĩnh điện tồn tại giữa ion dương và các electron hóa trị tự do."}, {"label": "d)", "text": "Độ rỗng (phần không gian trống) trong tinh thể kim loại có kiểu mạng lập phương tâm mặt (FCC) là 26%.", "is_correct": true, "explanation": "Đúng. Vì độ đặc khít của mạng FCC là 74% nên phần không gian trống (độ rỗng) = 100% - 74% = 26%."}]}, {"id": 3, "context": "Khi so sánh liên kết hoá học trong tinh thể kim loại sodium (Na, mạng BCC) và tinh thể muối ăn sodium chloride (NaCl, mạng tinh thể ion):", "statements": [{"label": "a)", "text": "Cả liên kết kim loại trong Na và liên kết ion trong NaCl đều có bản chất là lực hút tĩnh điện giữa các hạt mang điện trái dấu.", "is_correct": true, "explanation": "Đúng. Đây chính là điểm giống nhau giữa liên kết kim loại và liên kết ion (SGV tr. 84)."}, {"label": "b)", "text": "Trong tinh thể Na, các electron hóa trị tự do chỉ quay quanh đúng một ion Na<sup>+</sup> cố định không thể di chuyển sang vùng khác.", "is_correct": false, "explanation": "Sai. Trong \"biển electron\", các electron hóa trị chuyển động tự do trong toàn bộ mạng tinh thể kim loại."}, {"label": "c)", "text": "Tinh thể Na có độ đặc khít 68% và mỗi ion Na<sup>+</sup> có số phối trí bằng 8.", "is_correct": true, "explanation": "Đúng. Na kết tinh theo mạng lập phương tâm khối (BCC) nên có độ đặc khít 68% và số phối trí 8."}, {"label": "d)", "text": "Trong tinh thể NaCl rắn, các electron tự do tạo thành \"biển electron\" giống hệt tinh thể Na.", "is_correct": false, "explanation": "Sai. NaCl là hợp chất ion (gồm Na<sup>+</sup> và Cl<sup>-</sup>), các electron gắn cố định trên ion nên không có \"biển electron\" tự do."}]}, {"id": 4, "context": "Trong nghiên cứu Khoa học vật liệu hiện đại, các viện nghiên cứu ứng dụng trí tuệ nhân tạo (AI) phân tích hàng trăm nghìn cấu trúc tinh thể đã biết để dự đoán các cấu trúc tinh thể ổn định và đề xuất siêu hợp kim mới phục vụ ngành hàng không vũ trụ.", "statements": [{"label": "a)", "text": "AI hoạt động bằng cách học các quy luật từ dữ liệu cấu trúc tinh thể đã biết để dự đoán những tổ hợp vật liệu tiềm năng mới.", "is_correct": true, "explanation": "Đúng. Mô hình AI (học máy) tìm mối liên hệ giữa thành phần nguyên tố, kiểu mạng tinh thể và tính chất từ kho dữ liệu sẵn có."}, {"label": "b)", "text": "Vì AI có thể xử lí dữ liệu nhanh nên mọi dự đoán của AI về siêu hợp kim mới đều tự động đúng tuyệt đối và không cần thí nghiệm kiểm chứng.", "is_correct": false, "explanation": "Sai. AI chỉ là công cụ dự đoán/sàng lọc; kết quả luôn phải kiểm chứng bằng tính toán chính xác và thí nghiệm thực tế."}, {"label": "c)", "text": "Việc kết hợp AI trong dự đoán cấu trúc tinh thể giúp rút ngắn thời gian sàng lọc so với việc chỉ thử nghiệm thủ công từng hợp kim.", "is_correct": true, "explanation": "Đúng. Đây là lợi ích lớn của AI trong Khoa học vật liệu hiện đại."}, {"label": "d)", "text": "Kiến thức nền tảng về cấu tạo nguyên tử, mạng tinh thể (BCC, FCC, HCP) và liên kết kim loại vẫn cần thiết để nhà khoa học đánh giá độ tin cậy của kết quả do AI đề xuất.", "is_correct": true, "explanation": "Đúng. Con người cần hiểu bản chất hóa học để kiểm định và giải thích các mô hình do AI tạo ra."}]}], p3: [{"id": 1, "question": "Trong bảng tuần hoàn, cho các nguyên tố kim loại: Li, Be, Na, Mg, Al, K, Ca, Sc (Z = 21). Có bao nhiêu nguyên tố có đúng 2 electron ở lớp ngoài cùng?", "answer": "4", "alt_answers": ["4"], "explanation": "Các nguyên tố có đúng 2e lớp ngoài cùng là Be (2s<sup>2</sup>), Mg (3s<sup>2</sup>), Ca (4s<sup>2</sup>) và Sc ([Ar] 3d<sup>1</sup> 4s<sup>2</sup>) → tổng cộng 4 nguyên tố."}, {"id": 2, "question": "Xét hai nguyên tố chuyển tiếp dãy thứ nhất là Sc (Z = 21) và Ti (Z = 22). Tổng số electron nằm trên phân lớp 3d của cả hai nguyên tử Sc và Ti là bao nhiêu?", "answer": "3", "alt_answers": ["3"], "explanation": "Sc có cấu hình [Ar] 3d<sup>1</sup> 4s<sup>2</sup> (1 electron trên 3d); Ti có cấu hình [Ar] 3d<sup>2</sup> 4s<sup>2</sup> (2 electron trên 3d). Tổng = 1 + 2 = 3."}, {"id": 3, "question": "Theo bảng số liệu SGK (tr. 88), mạng tinh thể lập phương tâm khối (BCC) có độ đặc khít là 68%. Phần trăm thể tích khoảng trống (độ rỗng) trong mạng tinh thể này là bao nhiêu phần trăm? (Chỉ ghi số).", "answer": "32", "alt_answers": ["32", "32%"], "explanation": "Độ rỗng = 100% - độ đặc khít = 100% - 68% = 32%."}, {"id": 4, "question": "Đồng (Cu, M = 63,5 g/mol) kết tinh theo mạng lập phương tâm mặt (độ đặc khít 74%) và có khối lượng riêng D = 8,96 g/cm<sup>3</sup>. Cho số Avogadro N_A = 6,02 × 10<sup>23</sup> mol⁻¹. Bán kính nguyên tử Cu tính theo đơn vị Å (1 Å = 10<sup>-8</sup> cm) bằng bao nhiêu? (Làm tròn kết quả đến hàng phần trăm).", "answer": "1,28", "alt_answers": ["1,28", "1.28"], "explanation": "V_1mol = M/D = 63,5/8,96 ≈ 7,087 cm³. Thể tích thực của 1 nguyên tử Cu: V_nt = (7,087 × 0,74) / (6,02 × 10<sup>23</sup>) ≈ 8,712 × 10⁻²⁴ cm³. Từ V = (4/3)πr³ suy ra r ≈ 1,276 × 10<sup>-8</sup> cm ≈ 1,28 Å."}, {"id": 5, "question": "Sodium (Na, M = 23 g/mol) kết tinh theo mạng lập phương tâm khối (độ đặc khít 68%) với bán kính nguyên tử r = 1,86 Å (1 Å = 10<sup>-8</sup> cm). Cho N_A = 6,02 × 10<sup>23</sup> mol⁻¹. Khối lượng riêng (g/cm<sup>3</sup>) của tinh thể Na bằng bao nhiêu? (Làm tròn kết quả đến hàng phần trăm).", "answer": "0,96", "alt_answers": ["0,96", "0.96"], "explanation": "Thể tích 1 nguyên tử Na: V_nt = (4/3)π(1,86×10<sup>-8</sup>)³ ≈ 2,695 × 10⁻²³ cm³. Thể tích 1 mol tinh thể: V_1mol = (V_nt × 6,02×10<sup>23</sup>) / 0,68 ≈ 23,86 cm³. Khối lượng riêng D = 23 / 23,86 ≈ 0,96 g/cm<sup>3</sup>."}, {"id": 6, "question": "Cho các phát biểu sau về cấu tạo và liên kết trong tinh thể kim loại:\n(1) Hầu hết nguyên tử kim loại có 1, 2 hoặc 3 electron ở lớp ngoài cùng.\n(2) Ở nhiệt độ phòng, tất cả các kim loại đều ở thể rắn.\n(3) Trong cùng chu kì, nguyên tử kim loại có bán kính lớn hơn và độ âm điện nhỏ hơn phi kim.\n(4) Mạng tinh thể lập phương tâm mặt và lục phương chặt khít đều có số phối trí bằng 12.\n(5) Liên kết kim loại được hình thành do lực hút tĩnh điện giữa các ion dương và ion âm.\nCó bao nhiêu phát biểu ĐÚNG?", "answer": "3", "alt_answers": ["3"], "explanation": "Các phát biểu đúng là (1), (3), (4) → 3 phát biểu đúng. Phát biểu (2) sai (trừ Hg lỏng); phát biểu (5) sai (giữa ion dương và electron hóa trị tự do)."}] };
+    let userAnswers = { p1: {}, p2: {}, p3: {} };
+    let isSubmitted = false, timerSeconds = 45 * 60, timerInterval = null;
+
+    function renderQuiz() {
+      document.getElementById('part1-container').innerHTML = quizData.p1.map(q => `
+        <div class="bg-white rounded-xl p-5 shadow-sm border border-slate-200">
+          <div class="flex items-start space-x-2"><span class="px-2 py-0.5 bg-blue-100 text-blue-800 rounded font-bold text-xs mt-0.5 shrink-0">Câu ${q.id}</span><div class="text-sm font-medium text-slate-800 flex-1">${q.question}</div></div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 mt-3 pl-0 sm:pl-8">
+            ${q.options.map(opt => { const l = opt.substring(0, 1); return `<button type="button" onclick="selectP1(${q.id}, '${l}')" id="opt-p1-${q.id}-${l}" class="opt-btn w-full text-left p-2.5 rounded-lg border border-slate-200 text-sm transition">${opt}</button>`; }).join('')}
+          </div>
+          <div id="exp-p1-${q.id}" class="hidden mt-3 p-3 bg-blue-50 border border-blue-100 rounded-lg text-xs text-blue-950"><strong>Lời giải:</strong> ${q.explanation}</div>
+        </div>`).join('');
+
+      document.getElementById('part2-container').innerHTML = quizData.p2.map(q => `
+        <div class="bg-white rounded-xl p-5 shadow-sm border border-slate-200">
+          <div class="flex items-start space-x-2 mb-3"><span class="px-2 py-0.5 bg-emerald-100 text-emerald-800 rounded font-bold text-xs mt-0.5 shrink-0">Câu ${q.id}</span><div class="text-sm font-medium text-slate-800 flex-1">${q.context}</div></div>
+          <div class="space-y-2.5 pl-0 sm:pl-8">
+            ${q.statements.map(st => `<div class="p-3 bg-slate-50 rounded-lg border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div class="text-xs sm:text-sm text-slate-700 flex-1"><span class="font-bold text-slate-900">${st.label}</span> ${st.text}</div>
+              <div class="flex items-center space-x-2 shrink-0">
+                <button type="button" onclick="selectP2(${q.id}, '${st.label}', true)" id="btn-p2-${q.id}-${st.label}-t" class="px-3 py-1 rounded text-xs font-semibold border border-slate-300 hover:bg-emerald-50">Đúng</button>
+                <button type="button" onclick="selectP2(${q.id}, '${st.label}', false)" id="btn-p2-${q.id}-${st.label}-f" class="px-3 py-1 rounded text-xs font-semibold border border-slate-300 hover:bg-rose-50">Sai</button>
+              </div></div>`).join('')}
+          </div>
+          <div id="exp-p2-${q.id}" class="hidden mt-3 p-3 bg-emerald-50 border border-emerald-100 rounded-lg text-xs text-emerald-950 space-y-1">
+            <strong>Lời giải chi tiết:</strong>${q.statements.map(st => `<div><strong>${st.label}</strong> (${st.is_correct ? 'ĐÚNG' : 'SAI'}): ${st.explanation}</div>`).join('')}
+          </div>
+        </div>`).join('');
+
+      document.getElementById('part3-container').innerHTML = quizData.p3.map(q => `
+        <div class="bg-white rounded-xl p-5 shadow-sm border border-slate-200">
+          <div class="flex items-start space-x-2"><span class="px-2 py-0.5 bg-amber-100 text-amber-800 rounded font-bold text-xs mt-0.5 shrink-0">Câu ${q.id}</span><div class="text-sm font-medium text-slate-800 flex-1 whitespace-pre-line">${q.question}</div></div>
+          <div class="mt-3 pl-0 sm:pl-8 flex items-center space-x-3">
+            <label class="text-xs font-semibold text-slate-600">Đáp số:</label>
+            <input type="text" id="input-p3-${q.id}" oninput="inputP3(${q.id}, this.value)" placeholder="Nhập đáp số" class="px-3 py-1.5 border border-slate-300 rounded-lg text-sm w-44 focus:outline-none focus:ring-2 focus:ring-amber-500">
+          </div>
+          <div id="exp-p3-${q.id}" class="hidden mt-3 p-3 bg-amber-50 border border-amber-100 rounded-lg text-xs text-amber-950"><strong>Đáp án chuẩn: ${q.answer}</strong> | ${q.explanation}</div>
+        </div>`).join('');
+
+      if (window.MathJax) window.MathJax.typesetPromise();
+    }
+
+    function selectP1(qid, l) { if (isSubmitted) return; userAnswers.p1[qid] = l; ['A','B','C','D'].forEach(k => document.getElementById(`opt-p1-${qid}-${k}`).classList.toggle('selected', k === l)); updateProgress(); }
+    function selectP2(qid, lb, v) {
+      if (isSubmitted) return;
+      if (!userAnswers.p2[qid]) userAnswers.p2[qid] = {};
+      userAnswers.p2[qid][lb] = v;
+      document.getElementById(`btn-p2-${qid}-${lb}-t`).classList.toggle('bg-emerald-600', v);
+      document.getElementById(`btn-p2-${qid}-${lb}-t`).classList.toggle('text-white', v);
+      document.getElementById(`btn-p2-${qid}-${lb}-f`).classList.toggle('bg-rose-600', !v);
+      document.getElementById(`btn-p2-${qid}-${lb}-f`).classList.toggle('text-white', !v);
+      updateProgress();
+    }
+    function inputP3(qid, val) { if (isSubmitted) return; userAnswers.p3[qid] = val.trim(); updateProgress(); }
+    function updateProgress() {
+      let c = Object.keys(userAnswers.p1).length;
+      Object.values(userAnswers.p2).forEach(o => { if (Object.keys(o).length === 4) c++; });
+      c += Object.keys(userAnswers.p3).filter(k => userAnswers.p3[k] !== '').length;
+      document.getElementById('answered-count').innerText = c;
+      document.getElementById('progress-bar').style.width = Math.round((c / 28) * 100) + '%';
+    }
+    function startTimer() {
+      timerInterval = setInterval(() => {
+        timerSeconds--;
+        if (timerSeconds <= 0) { clearInterval(timerInterval); submitQuiz(); return; }
+        document.getElementById('timer').innerText = `${String(Math.floor(timerSeconds/60)).padStart(2,'0')}:${String(timerSeconds%60).padStart(2,'0')}`;
+      }, 1000);
+    }
+    function submitQuiz() {
+      if (isSubmitted) return;
+      const name = document.getElementById('student-name').value.trim() || 'Học sinh ẩn danh';
+      const cls = document.getElementById('student-class').value.trim() || '12';
+      isSubmitted = true; clearInterval(timerInterval);
+
+      let s1 = 0, r1 = 0;
+      quizData.p1.forEach(q => {
+        const u = userAnswers.p1[q.id];
+        if (u === q.answer) { s1 += 0.25; r1++; }
+        ['A','B','C','D'].forEach(k => {
+          const b = document.getElementById(`opt-p1-${q.id}-${k}`);
+          if (k === q.answer) b.classList.add('correct'); else if (k === u) b.classList.add('wrong');
+        });
+        document.getElementById(`exp-p1-${q.id}`).classList.remove('hidden');
+      });
+      let s2 = 0, r2 = 0;
+      quizData.p2.forEach(q => {
+        let cnt = 0; const uo = userAnswers.p2[q.id] || {};
+        q.statements.forEach(st => {
+          if (uo[st.label] === st.is_correct) { cnt++; r2++; }
+          document.getElementById(`btn-p2-${q.id}-${st.label}-${st.is_correct ? 't' : 'f'}`).classList.add('ring-2', 'ring-emerald-600');
+        });
+        s2 += cnt === 1 ? 0.1 : cnt === 2 ? 0.25 : cnt === 3 ? 0.5 : cnt === 4 ? 1.0 : 0;
+        document.getElementById(`exp-p2-${q.id}`).classList.remove('hidden');
+      });
+      let s3 = 0, r3 = 0;
+      quizData.p3.forEach(q => {
+        const uv = (userAnswers.p3[q.id] || '').replace(',', '.').toUpperCase();
+        const alts = (q.alt_answers || [q.answer]).map(a => a.replace(',', '.').toUpperCase());
+        const ok = alts.includes(uv);
+        if (ok) { s3 += 0.25; r3++; }
+        const inp = document.getElementById(`input-p3-${q.id}`);
+        inp.disabled = true; inp.classList.add(ok ? 'border-emerald-500' : 'border-rose-500', ok ? 'bg-emerald-50' : 'bg-rose-50');
+        document.getElementById(`exp-p3-${q.id}`).classList.remove('hidden');
+      });
+
+      const total = Math.round((s1 + s2 + s3) * 100) / 100;
+      document.getElementById('result-student').innerText = `Học sinh: ${name} • Lớp: ${cls}`;
+      document.getElementById('final-score').innerText = `${total.toFixed(2)} / 10.00`;
+      document.getElementById('score-p1').innerText = `${s1.toFixed(2)} / 4,50 điểm`;
+      document.getElementById('score-p2').innerText = `${s2.toFixed(2)} / 4,00 điểm`;
+      document.getElementById('score-p3').innerText = `${s3.toFixed(2)} / 1,50 điểm`;
+      document.getElementById('result-modal').classList.remove('hidden');
+      document.getElementById('result-modal').scrollIntoView({ behavior: 'smooth' });
+
+      fetch('https://script.google.com/macros/s/AKfycbwRRiM81mghvA7cInvJgb4rPLzWOAE3s44wer0BJcURQ4hWwoykS19pkNQ9LyzH6Q8lTQ/exec', {
+        method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          timestamp: new Date().toISOString(), bai: 'Bài 18: Cấu tạo và liên kết trong tinh thể kim loại',
+          mon: 'Hóa học 12', hoTen: name, lop: cls, diemTong: total,
+          diemP1: s1, diemP2: s2, diemP3: s3, dungP1: r1 + '/18', dungP2: r2 + '/16 ý', dungP3: r3 + '/6',
+          thoiGianLam: (45 * 60 - timerSeconds) + ' giây'
+        })
+      }).catch(e => console.error(e));
+    }
+    window.addEventListener('DOMContentLoaded', () => { renderQuiz(); startTimer(); });
+  </script>
+</body>
+</html>
