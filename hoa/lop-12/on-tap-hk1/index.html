@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ôn tập cuối học kì I | Hóa học 12 KNTT</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <script>window.MathJax = { tex: { inlineMath: [['$', '$'], ['\\(', '\\)']] }, svg: { fontCache: 'global' } };</script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <style>
+    body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f8fafc; }
+    .opt-btn:hover { border-color: #7c3aed; background-color: #f5f3ff; }
+    .selected { border-color: #7c3aed !important; background-color: #ede9fe !important; font-weight: 600; color: #5b21b6; }
+    .correct { border-color: #16a34a !important; background-color: #dcfce7 !important; color: #15803d !important; font-weight: 600; }
+    .wrong { border-color: #dc2626 !important; background-color: #fee2e2 !important; color: #b91c1c !important; }
+  </style>
+</head>
+<body class="text-slate-800 antialiased pb-24">
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
+    <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between">
+      <div class="flex items-center space-x-3">
+        <a href="/hoa/lop-12/" class="text-violet-700 hover:text-violet-900 transition"><i class="fa-solid fa-arrow-left text-lg"></i></a>
+        <div>
+          <h1 class="text-base md:text-lg font-bold text-slate-900 leading-tight">Ôn tập cuối Học kì I — Hóa học 12</h1>
+          <p class="text-xs text-slate-500">Phạm vi: Chương 1–4 & Bài 15 (Pin điện) • Chuẩn Tốt nghiệp THPT</p>
+        </div>
+      </div>
+      <div class="flex items-center space-x-4">
+        <div class="flex items-center space-x-2 bg-violet-50 border border-violet-200 px-3 py-1.5 rounded-lg text-violet-800 font-mono font-bold text-sm">
+          <i class="fa-regular fa-clock"></i><span id="timer">45:00</span>
+        </div>
+        <div class="hidden sm:flex items-center space-x-1.5 bg-slate-100 text-slate-700 px-3 py-1.5 rounded-lg text-xs font-semibold">
+          <span>Tiến độ:</span><span id="answered-count" class="text-violet-700 font-bold">0</span><span>/ 28 câu</span>
+        </div>
+      </div>
+    </div>
+    <div class="w-full bg-slate-100 h-1"><div id="progress-bar" class="bg-violet-600 h-1 transition-all duration-300" style="width: 0%"></div></div>
+  </header>
+
+  <main class="max-w-4xl mx-auto px-4 pt-6">
+    <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 mb-6">
+      <h2 class="text-lg font-bold text-slate-900 mb-3 flex items-center"><i class="fa-solid fa-user-graduate text-violet-600 mr-2"></i>Thông tin học sinh làm bài</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div><label class="block text-xs font-bold text-slate-600 uppercase mb-1">Họ và tên *</label><input type="text" id="student-name" placeholder="Nguyễn Văn A" class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-violet-500 text-sm"></div>
+        <div><label class="block text-xs font-bold text-slate-600 uppercase mb-1">Lớp *</label><input type="text" id="student-class" placeholder="12A1" class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-violet-500 text-sm"></div>
+      </div>
+    </div>
+
+    <div class="bg-gradient-to-r from-violet-700 to-indigo-700 rounded-2xl p-6 text-white shadow-md mb-8">
+      <div class="flex items-center justify-between">
+        <div>
+          <span class="inline-block px-2.5 py-1 bg-white/20 rounded-full text-xs font-medium tracking-wide uppercase mb-2">Đề tổng ôn cuối HKI • 28 câu</span>
+          <h2 class="text-xl md:text-2xl font-black">Đề ôn tập trực tuyến — Thang điểm 10</h2>
+          <p class="text-violet-100 text-sm mt-1">18 câu nhiều lựa chọn (4,5đ) + 4 câu Đúng/Sai (4,0đ) + 6 câu Trả lời ngắn (1,5đ).</p>
+        </div>
+        <div class="hidden md:block text-5xl opacity-80"><i class="fa-solid fa-award"></i></div>
+      </div>
+    </div>
+
+    <div class="mb-10">
+      <div class="flex items-center space-x-2 border-b-2 border-violet-600 pb-2 mb-6">
+        <span class="px-2.5 py-1 bg-violet-600 text-white rounded font-bold text-xs">PHẦN I</span>
+        <h3 class="text-base md:text-lg font-bold text-slate-900">Câu trắc nghiệm nhiều phương án lựa chọn (18 câu - 4,5 điểm)</h3>
+      </div>
+      <div id="part1-container" class="space-y-5"></div>
+    </div>
+
+    <div class="mb-10">
+      <div class="flex items-center space-x-2 border-b-2 border-emerald-600 pb-2 mb-6">
+        <span class="px-2.5 py-1 bg-emerald-600 text-white rounded font-bold text-xs">PHẦN II</span>
+        <h3 class="text-base md:text-lg font-bold text-slate-900">Câu trắc nghiệm Đúng / Sai (4 câu - 4,0 điểm)</h3>
+      </div>
+      <div id="part2-container" class="space-y-5"></div>
+    </div>
+
+    <div class="mb-10">
+      <div class="flex items-center space-x-2 border-b-2 border-amber-500 pb-2 mb-6">
+        <span class="px-2.5 py-1 bg-amber-500 text-white rounded font-bold text-xs">PHẦN III</span>
+        <h3 class="text-base md:text-lg font-bold text-slate-900">Câu trắc nghiệm trả lời ngắn (6 câu - 1,5 điểm)</h3>
+      </div>
+      <div id="part3-container" class="space-y-5"></div>
+    </div>
+
+    <div class="mt-8 text-center flex flex-col sm:flex-row items-center justify-center gap-4">
+      <button onclick="submitQuiz()" class="w-full sm:w-auto px-8 py-3.5 bg-violet-700 hover:bg-violet-800 text-white rounded-xl font-bold shadow-lg transition text-base flex items-center justify-center space-x-2"><i class="fa-solid fa-paper-plane"></i><span>Nộp bài & Chấm điểm</span></button>
+      <button onclick="if(confirm('Làm lại toàn bộ bài?')) location.reload();" class="w-full sm:w-auto px-6 py-3.5 bg-slate-200 hover:bg-slate-300 text-slate-700 rounded-xl font-bold transition text-base flex items-center justify-center space-x-2"><i class="fa-solid fa-rotate-right"></i><span>Làm lại</span></button>
+    </div>
+
+    <div id="result-modal" class="hidden mt-10 bg-white rounded-2xl p-6 sm:p-8 shadow-xl border border-slate-200">
+      <div class="text-center pb-6 border-b border-slate-200">
+        <div class="w-16 h-16 mx-auto rounded-full flex items-center justify-center text-3xl mb-3 bg-emerald-100 text-emerald-600"><i class="fa-solid fa-trophy"></i></div>
+        <h3 class="text-2xl font-black text-slate-900">KẾT QUẢ BÀI LÀM</h3>
+        <p id="result-student" class="text-sm text-slate-600 mt-1"></p>
+        <div class="text-4xl font-black text-violet-700 mt-3" id="final-score">0.00 / 10.00</div>
+        <p class="text-xs text-slate-400 mt-1">Kết quả đã tự động đồng bộ về Google Sheets của giáo viên</p>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 my-6">
+        <div class="bg-violet-50 p-4 rounded-xl text-center"><p class="text-xs text-violet-700 font-bold uppercase">Phần I (18 câu)</p><p class="text-xl font-bold text-violet-900 mt-1" id="score-p1"></p></div>
+        <div class="bg-emerald-50 p-4 rounded-xl text-center"><p class="text-xs text-emerald-700 font-bold uppercase">Phần II (4 câu)</p><p class="text-xl font-bold text-emerald-900 mt-1" id="score-p2"></p></div>
+        <div class="bg-amber-50 p-4 rounded-xl text-center"><p class="text-xs text-amber-700 font-bold uppercase">Phần III (6 câu)</p><p class="text-xl font-bold text-amber-900 mt-1" id="score-p3"></p></div>
+      </div>
+      <div class="text-center"><button onclick="window.scrollTo({top:0,behavior:'smooth'})" class="px-6 py-2.5 bg-slate-800 hover:bg-slate-900 text-white rounded-lg text-sm font-semibold">Xem lời giải chi tiết phía trên</button></div>
+    </div>
+  </main>
+
+  <script>
+    const quizData = { p1: [{"id": 1, "question": "Tên gọi của ester có công thức cấu tạo CH<sub>3</sub>COOC<sub>2</sub>H<sub>5</sub> là", "options": ["A. methyl acetate.", "B. ethyl acetate.", "C. ethyl formate.", "D. methyl propionate."], "answer": "B", "explanation": "Gốc alcohol là ethyl (–C2H5) và gốc acid là acetate (CH3COO–) → ethyl acetate."}, {"id": 2, "question": "Phản ứng thủy phân ester trong môi trường kiềm (NaOH, đun nóng) được gọi là phản ứng", "options": ["A. trùng hợp.", "B. ester hóa.", "C. xà phòng hóa.", "D. trùng ngưng."], "answer": "C", "explanation": "Thủy phân ester hoặc chất béo trong dung dịch kiềm (NaOH/KOH, đun nóng) là phản ứng một chiều, gọi là phản ứng xà phòng hóa."}, {"id": 3, "question": "Ở nhiệt độ thường, chất béo nào sau đây tồn tại ở thể lỏng (chứa nhiều gốc acid béo không no)?", "options": ["A. Mỡ bò.", "B. Mỡ lợn.", "C. Dầu thực vật (như dầu lạc, dầu vừng).", "D. Bơ động vật."], "answer": "C", "explanation": "Dầu thực vật giàu triglyceride chứa gốc acid béo không no nên ở thể lỏng ở nhiệt độ thường."}, {"id": 4, "question": "Thành phần chính của xà phòng là", "options": ["A. muối sodium hoặc potassium của acid béo.", "B. glycerol và ethanol.", "C. ester của glucose.", "D. muối ammonium vô cơ."], "answer": "A", "explanation": "Xà phòng có thành phần chính là muối Na hoặc K của các acid béo (như sodium palmitate, sodium stearate)."}, {"id": 5, "question": "Carbohydrate nào sau đây KHÔNG tham gia phản ứng tráng bạc với thuốc thử Tollens?", "options": ["A. Glucose.", "B. Fructose.", "C. Maltose.", "D. Saccharose."], "answer": "D", "explanation": "Saccharose không còn nhóm –OH hemiacetal/nhóm –CHO tự do trong phân tử nên không có phản ứng tráng bạc."}, {"id": 6, "question": "Thuốc thử nào dùng để nhận biết trực tiếp hồ tinh bột nhờ tạo màu xanh tím đặc trưng?", "options": ["A. Dung dịch NaOH.", "B. Dung dịch I<sub>2</sub> (iodine).", "C. Quỳ tím.", "D. Dung dịch HCl."], "answer": "B", "explanation": "Amylose trong tinh bột có cấu trúc xoắn hấp phụ phân tử iodine (I<sub>2</sub>) tạo phức màu xanh tím đặc trưng."}, {"id": 7, "question": "Thủy phân hoàn toàn saccharose trong môi trường acid đun nóng thu được", "options": ["A. chỉ glucose.", "B. chỉ fructose.", "C. glucose và fructose.", "D. glucose và maltose."], "answer": "C", "explanation": "C<sub>12</sub>H<sub>22</sub>O<sub>11</sub> + H<sub>2</sub>O → C<sub>6</sub>H<sub>12</sub>O<sub>6</sub> (glucose) + C<sub>6</sub>H<sub>12</sub>O<sub>6</sub> (fructose)."}, {"id": 8, "question": "Công thức phân tử của cellulose là", "options": ["A. C<sub>6</sub>H<sub>12</sub>O<sub>6</sub>.", "B. C<sub>12</sub>H<sub>22</sub>O<sub>11</sub>.", "C. (C<sub>6</sub>H<sub>10</sub>O<sub>5</sub>)n.", "D. CH<sub>3</sub>COOH."], "answer": "C", "explanation": "Cellulose (và tinh bột) đều có công thức chung (C<sub>6</sub>H<sub>10</sub>O<sub>5</sub>)n nhưng khác nhau về kiểu liên kết glycosidic và phân tử khối."}, {"id": 9, "question": "Dung dịch nào sau đây KHÔNG làm đổi màu giấy quỳ tím sang xanh?", "options": ["A. Methylamine (CH<sub>3</sub>NH<sub>2</sub>).", "B. Aniline (C<sub>6</sub>H<sub>5</sub>NH<sub>2</sub>).", "C. Ethylamine.", "D. Dimethylamine."], "answer": "B", "explanation": "Aniline có vòng benzene hút electron làm giảm tính base (yếu hơn NH<sub>3</sub>) nên không làm đổi màu quỳ tím."}, {"id": 10, "question": "Thuốc thử nào nhận biết nhanh dung dịch aniline bằng hiện tượng tạo kết tủa trắng?", "options": ["A. Nước bromine (Br<sub>2</sub>).", "B. Dung dịch NaCl.", "C. Hồ tinh bột.", "D. Dung dịch HCl."], "answer": "A", "explanation": "Aniline phản ứng với nước Br<sub>2</sub> ở nhiệt độ thường tạo kết tủa trắng 2,4,6-tribromoaniline."}, {"id": 11, "question": "Peptide nào sau đây có phản ứng màu biuret tạo dung dịch màu tím với Cu(OH)<sub>2</sub> trong môi trường kiềm?", "options": ["A. Gly-Ala.", "B. Ala-Val.", "C. Gly-Ala-Val.", "D. Glycine."], "answer": "C", "explanation": "Chỉ các peptide có từ 2 liên kết peptide trở lên (từ tripeptide trở lên) như Gly-Ala-Val mới có phản ứng màu biuret."}, {"id": 12, "question": "Khi đun nóng lòng trắng trứng gà trong nước sôi, hiện tượng xảy ra là", "options": ["A. tan hoàn toàn thành khí.", "B. đông tụ protein thành chất rắn màu trắng.", "C. chuyển sang màu xanh tím.", "D. phát sáng mạnh."], "answer": "B", "explanation": "Nhiệt độ cao làm biến tính và đông tụ protein (albumin) trong lòng trắng trứng."}, {"id": 13, "question": "Polymer nào sau đây được điều chế bằng phản ứng TRÙNG NGƯNG?", "options": ["A. Polyethylene (PE).", "B. Poly(vinyl chloride) (PVC).", "C. Nylon-6,6.", "D. Polystyrene (PS)."], "answer": "C", "explanation": "Nylon-6,6 được tạo từ phản ứng trùng ngưng giữa adipic acid và hexamethylenediamine (tách H<sub>2</sub>O). Các chất còn lại điều chế bằng trùng hợp."}, {"id": 14, "question": "Monomer dùng để điều chế poly(vinyl chloride) (PVC) là", "options": ["A. ethylene (CH2=CH2).", "B. vinyl chloride (CH2=CHCl).", "C. styrene.", "D. acrylonitrile."], "answer": "B", "explanation": "Trùng hợp vinyl chloride (CH2=CHCl) thu được PVC."}, {"id": 15, "question": "Tơ nào sau đây có nguồn gốc thiên nhiên?", "options": ["A. Tơ nylon-6,6.", "B. Tơ nitron.", "C. Tơ lapsan (PET).", "D. Bông (cellulose) / tơ tằm."], "answer": "D", "explanation": "Bông (cellulose) và tơ tằm (protein) là tơ thiên nhiên; nylon-6,6, nitron và lapsan là tơ tổng hợp."}, {"id": 16, "question": "Cho các cặp oxi hóa – khử với thế điện cực chuẩn: E°(Zn<sup>2+</sup>/Zn) = −0,762 V; E°(Fe<sup>2+</sup>/Fe) = −0,44 V; E°(Cu<sup>2+</sup>/Cu) = +0,340 V; E°(Ag<sup>+</sup>/Ag) = +0,799 V. Kim loại có tính khử MẠNH nhất là", "options": ["A. Zn.", "B. Fe.", "C. Cu.", "D. Ag."], "answer": "A", "explanation": "E° càng nhỏ thì tính khử của kim loại càng mạnh. Zn có E° nhỏ nhất (−0,762 V) → tính khử mạnh nhất."}, {"id": 17, "question": "Trong pin Galvani chuẩn Zn–Cu hoạt động tự phát, tại điện cực anode (cực âm) xảy ra quá trình nào sau đây?", "options": ["A. Khử ion Cu<sup>2+</sup> thành Cu.", "B. Oxi hóa kim loại Zn thành ion Zn<sup>2+</sup>.", "C. Khử ion Zn<sup>2+</sup> thành Zn.", "D. Oxi hóa kim loại Cu thành ion Cu<sup>2+</sup>."], "answer": "B", "explanation": "E°(Zn<sup>2+</sup>/Zn) < E°(Cu<sup>2+</sup>/Cu) nên Zn là anode (cực âm), xảy ra quá trình oxi hóa: Zn → Zn<sup>2+</sup> + 2e."}, {"id": 18, "question": "Cho pin Galvani chuẩn ghép từ hai cặp Cu<sup>2+</sup>/Cu (+0,340 V) và Ag<sup>+</sup>/Ag (+0,799 V). Sức điện động chuẩn của pin bằng", "options": ["A. 0,459 V.", "B. 1,139 V.", "C. −0,459 V.", "D. 0,799 V."], "answer": "A", "explanation": "E°pin = E°cathode − E°anode = 0,799 − 0,340 = 0,459 V."}], p2: [{"id": 1, "context": "Trong phòng thí nghiệm, học sinh tiến hành đun nóng hỗn hợp dầu thực vật với dung dịch NaOH đặc để điều chế xà phòng thủ công (thực hành Chương 1). Hãy đánh giá các nhận định sau:", "statements": [{"label": "a)", "text": "Phản ứng giữa dầu thực vật và dung dịch NaOH đun nóng là phản ứng xà phòng hóa xảy ra một chiều.", "is_correct": true, "explanation": "Đúng. Thủy phân chất béo trong môi trường kiềm là phản ứng một chiều tạo muối của acid béo và glycerol."}, {"label": "b)", "text": "Sau phản ứng, người ta thêm dung dịch NaCl bão hòa nhằm mục đích làm tăng độ tan của xà phòng để xà phòng tan hết vào nước.", "is_correct": false, "explanation": "Sai. Thêm NaCl bão hòa giúp tách xà phòng (muối acid béo) nổi lên trên do giảm độ tan của xà phòng trong nước muối."}, {"label": "c)", "text": "Sản phẩm phụ còn lại trong phần dung dịch bên dưới là glycerol, một alcohol đa chức hòa tan tốt Cu(OH)<sub>2</sub> tạo dung dịch xanh lam.", "is_correct": true, "explanation": "Đúng. Glycerol có 3 nhóm –OH liền kề nên tạo phức đồng(II) màu xanh lam."}, {"label": "d)", "text": "Xà phòng tự nhiên giặt sạch tốt hơn chất giặt rửa tổng hợp khi sử dụng trong nước cứng (chứa nhiều Ca<sup>2+</sup>, Mg<sup>2+</sup>).", "is_correct": false, "explanation": "Sai. Trong nước cứng, xà phòng tạo kết tủa với Ca<sup>2+</sup>, Mg<sup>2+</sup> làm mất tác dụng tẩy rửa và bám cặn lên vải; chất giặt rửa tổng hợp khắc phục được nhược điểm này."}]}, {"id": 2, "context": "Học sinh được phát 4 lọ hóa chất mất nhãn chứa các dung dịch: glucose, saccharose, hồ tinh bột và lòng trắng trứng (albumin). Học sinh lần lượt dùng dung dịch I<sub>2</sub>, thuốc thử Tollens và Cu(OH)<sub>2</sub>/OH⁻ để nhận biết.", "statements": [{"label": "a)", "text": "Lọ tạo màu xanh tím khi nhỏ dung dịch I<sub>2</sub> là hồ tinh bột.", "is_correct": true, "explanation": "Đúng. Đây là phản ứng đặc trưng nhất để nhận biết tinh bột."}, {"label": "b)", "text": "Lọ tạo phức màu tím đặc trưng khi tác dụng với Cu(OH)<sub>2</sub> trong môi trường kiềm ở nhiệt độ thường là lòng trắng trứng (phản ứng màu biuret).", "is_correct": true, "explanation": "Đúng. Protein có nhiều liên kết peptide nên cho phản ứng biuret màu tím."}, {"label": "c)", "text": "Hai lọ còn lại là glucose và saccharose đều tạo lớp bạc sáng bóng khi đun nóng với thuốc thử Tollens.", "is_correct": false, "explanation": "Sai. Chỉ có glucose tráng bạc; saccharose không có phản ứng tráng bạc."}, {"label": "d)", "text": "Thủy phân hoàn toàn cả hồ tinh bột và saccharose trong acid đều thu được duy nhất một loại monosaccharide là glucose.", "is_correct": false, "explanation": "Sai. Hồ tinh bột thủy phân chỉ ra glucose, nhưng saccharose thủy phân ra cả glucose và fructose."}]}, {"id": 3, "context": "Ngành công nghiệp vật liệu sản xuất túi nhựa PE, ống nước PVC, sợi vải nylon-6,6 và sợi tổng hợp PET (tơ lapsan) để phục vụ đời sống và xây dựng.", "statements": [{"label": "a)", "text": "PE và PVC đều được điều chế bằng phản ứng trùng hợp từ các monomer có liên kết đôi C=C.", "is_correct": true, "explanation": "Đúng. PE từ CH2=CH2; PVC từ CH2=CHCl."}, {"label": "b)", "text": "Nylon-6,6 và PET đều là sản phẩm của phản ứng trùng ngưng, có giải phóng phân tử nước.", "is_correct": true, "explanation": "Đúng. Cả hai đều có nhóm chức –NH–CO– hoặc –COO– hình thành qua trùng ngưng."}, {"label": "c)", "text": "Các loại rác thải nhựa PE, PVC rất dễ bị vi sinh vật tự nhiên phân hủy hoàn toàn trong vài tuần nên không gây ô nhiễm môi trường.", "is_correct": false, "explanation": "Sai. PE và PVC rất bền trong tự nhiên, khó phân hủy sinh học nên cần thu gom, tái chế và hạn chế dùng nhựa một lần."}, {"label": "d)", "text": "Không nên đốt cháy trực tiếp rác thải PVC ở điều kiện thường vì có thể sinh ra khí độc hại (như HCl).", "is_correct": true, "explanation": "Đúng. PVC chứa nguyên tố chlorine nên khi cháy sinh ra khí HCl độc và gây ăn mòn."}]}, {"id": 4, "context": "Một học sinh lắp đặt pin Galvani ở điều kiện chuẩn gồm thanh Fe nhúng trong dung dịch FeSO4 1 M và thanh Cu nhúng trong dung dịch CuSO4 1 M, nối nhau bằng cầu muối KCl và vôn kế. Biết E°(Fe<sup>2+</sup>/Fe) = −0,44 V và E°(Cu<sup>2+</sup>/Cu) = +0,340 V.", "statements": [{"label": "a)", "text": "Thanh Fe đóng vai trò là anode (cực âm), còn thanh Cu đóng vai trò là cathode (cực dương).", "is_correct": true, "explanation": "Đúng. Vì E°(Fe<sup>2+</sup>/Fe) < E°(Cu<sup>2+</sup>/Cu) nên Fe bị oxi hóa (anode) và Cu<sup>2+</sup> bị khử (cathode)."}, {"label": "b)", "text": "Ở mạch ngoài, dòng electron chuyển dịch từ thanh Cu sang thanh Fe.", "is_correct": false, "explanation": "Sai. Electron ở mạch ngoài luôn chuyển từ anode (Fe) sang cathode (Cu)."}, {"label": "c)", "text": "Khi pin hoạt động, khối lượng thanh Fe giảm dần còn khối lượng thanh Cu tăng dần.", "is_correct": true, "explanation": "Đúng. Fe tan ra thành Fe<sup>2+</sup>, còn Cu<sup>2+</sup> bị khử bám lên thanh Cu."}, {"label": "d)", "text": "Số chỉ vôn kế ở điều kiện chuẩn (sức điện động chuẩn của pin) bằng 0,78 V.", "is_correct": true, "explanation": "Đúng. E°pin = 0,340 − (−0,44) = 0,78 V."}]}], p3: [{"id": 1, "question": "Đun nóng 12,0 g acetic acid (CH<sub>3</sub>COOH) với 13,8 g ethanol (C<sub>2</sub>H<sub>5</sub>OH) có xúc tác H<sub>2</sub>SO<sub>4</sub> đặc, hiệu suất phản ứng ester hóa đạt 75%. Khối lượng ethyl acetate (CH<sub>3</sub>COOC<sub>2</sub>H<sub>5</sub>) thu được bằng bao nhiêu gam? (Làm tròn đến hàng phần mười).", "answer": "13,2", "alt_answers": ["13,2", "13.2"], "explanation": "n(CH<sub>3</sub>COOH) = 12/60 = 0,2 mol; n(C<sub>2</sub>H<sub>5</sub>OH) = 13,8/46 = 0,3 mol → tính theo acid (0,2 mol). m_ester = 0,2 × 0,75 × 88 = 13,2 g."}, {"id": 2, "question": "Thủy phân hoàn toàn 88,4 g triolein (C<sub>57</sub>H<sub>104</sub>O<sub>6</sub>, M = 884 g/mol) trong dung dịch chứa 0,3 mol NaOH (vừa đủ). Biết khối lượng mol glycerol là 92 g/mol. Áp dụng bảo toàn khối lượng, khối lượng muối thu được bằng bao nhiêu gam? (Làm tròn đến hàng phần mười).", "answer": "91,2", "alt_answers": ["91,2", "91.2"], "explanation": "n(triolein) = 88,4/884 = 0,1 mol → n(glycerol) = 0,1 mol. m_muối = 88,4 + 0,3 × 40 − 0,1 × 92 = 91,2 g."}, {"id": 3, "question": "Cho 9,0 g glucose (C<sub>6</sub>H<sub>12</sub>O<sub>6</sub>, M = 180 g/mol) phản ứng hoàn toàn với lượng dư thuốc thử Tollens, hiệu suất phản ứng đạt 80%. Khối lượng bạc (Ag, M = 108 g/mol) thu được bằng bao nhiêu gam? (Làm tròn đến hàng phần trăm).", "answer": "8,64", "alt_answers": ["8,64", "8.64"], "explanation": "n(glucose) = 9/180 = 0,05 mol. 1 mol glucose → 2 mol Ag. m_Ag = 0,05 × 2 × 0,80 × 108 = 8,64 g."}, {"id": 4, "question": "Thủy phân hoàn toàn 14,6 g dipeptide Gly-Ala (M = 146 g/mol) trong dung dịch NaOH dư. Biết M(Gly-Na) = 97 g/mol và M(Ala-Na) = 111 g/mol. Tổng khối lượng muối thu được bằng bao nhiêu gam? (Làm tròn đến hàng phần mười).", "answer": "20,8", "alt_answers": ["20,8", "20.8"], "explanation": "n(Gly-Ala) = 14,6/146 = 0,1 mol → thu được 0,1 mol Gly-Na và 0,1 mol Ala-Na. m_muối = 0,1 × (97 + 111) = 20,8 g."}, {"id": 5, "question": "Một mẫu nhựa PVC có phân tử khối trung bình là 150 000 g/mol. Biết phân tử khối một mắt xích (–CH2–CHCl–) là 62,5 g/mol. Hệ số trùng hợp (số mắt xích trung bình n) của mẫu PVC này bằng bao nhiêu?", "answer": "2400", "alt_answers": ["2400", "2.400"], "explanation": "n = M_polymer / M_mắt xích = 150 000 / 62,5 = 2400."}, {"id": 6, "question": "Cho E°(Fe<sup>2+</sup>/Fe) = −0,44 V và E°(Cu<sup>2+</sup>/Cu) = +0,340 V. Sức điện động chuẩn (đơn vị V) của pin Galvani ghép từ hai cặp oxi hóa – khử trên bằng bao nhiêu? (Làm tròn đến hàng phần trăm).", "answer": "0,78", "alt_answers": ["0,78", "0.78"], "explanation": "E°pin = E°cathode − E°anode = 0,340 − (−0,44) = 0,78 V."}] };
+    let userAnswers = { p1: {}, p2: {}, p3: {} };
+    let isSubmitted = false, timerSeconds = 45 * 60, timerInterval = null;
+    function renderQuiz() {
+      document.getElementById('part1-container').innerHTML = quizData.p1.map(q => `
+        <div class="bg-white rounded-xl p-5 shadow-sm border border-slate-200">
+          <div class="flex items-start space-x-2"><span class="px-2 py-0.5 bg-violet-100 text-violet-800 rounded font-bold text-xs mt-0.5 shrink-0">Câu ${q.id}</span><div class="text-sm font-medium text-slate-800 flex-1">${q.question}</div></div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 mt-3 pl-0 sm:pl-8">${q.options.map(opt => { const l = opt[0]; return `<button type="button" onclick="selectP1(${q.id},'${l}')" id="opt-p1-${q.id}-${l}" class="opt-btn w-full text-left p-2.5 rounded-lg border border-slate-200 text-sm transition">${opt}</button>`; }).join('')}</div>
+          <div id="exp-p1-${q.id}" class="hidden mt-3 p-3 bg-violet-50 border border-violet-100 rounded-lg text-xs text-violet-950"><strong>Lời giải:</strong> ${q.explanation}</div>
+        </div>`).join('');
+      document.getElementById('part2-container').innerHTML = quizData.p2.map(q => `
+        <div class="bg-white rounded-xl p-5 shadow-sm border border-slate-200">
+          <div class="flex items-start space-x-2 mb-3"><span class="px-2 py-0.5 bg-emerald-100 text-emerald-800 rounded font-bold text-xs mt-0.5 shrink-0">Câu ${q.id}</span><div class="text-sm font-medium text-slate-800 flex-1">${q.context}</div></div>
+          <div class="space-y-2.5 pl-0 sm:pl-8">${q.statements.map(st => `<div class="p-3 bg-slate-50 rounded-lg border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div class="text-xs sm:text-sm text-slate-700 flex-1"><span class="font-bold text-slate-900">${st.label}</span> ${st.text}</div>
+            <div class="flex items-center space-x-2 shrink-0">
+              <button type="button" onclick="selectP2(${q.id},'${st.label}',true)" id="btn-p2-${q.id}-${st.label}-t" class="px-3 py-1 rounded text-xs font-semibold border border-slate-300 hover:bg-emerald-50">Đúng</button>
+              <button type="button" onclick="selectP2(${q.id},'${st.label}',false)" id="btn-p2-${q.id}-${st.label}-f" class="px-3 py-1 rounded text-xs font-semibold border border-slate-300 hover:bg-rose-50">Sai</button>
+            </div></div>`).join('')}</div>
+          <div id="exp-p2-${q.id}" class="hidden mt-3 p-3 bg-emerald-50 border border-emerald-100 rounded-lg text-xs text-emerald-950 space-y-1"><strong>Lời giải chi tiết:</strong>${q.statements.map(st => `<div><strong>${st.label}</strong> (${st.is_correct ? 'ĐÚNG' : 'SAI'}): ${st.explanation}</div>`).join('')}</div>
+        </div>`).join('');
+      document.getElementById('part3-container').innerHTML = quizData.p3.map(q => `
+        <div class="bg-white rounded-xl p-5 shadow-sm border border-slate-200">
+          <div class="flex items-start space-x-2"><span class="px-2 py-0.5 bg-amber-100 text-amber-800 rounded font-bold text-xs mt-0.5 shrink-0">Câu ${q.id}</span><div class="text-sm font-medium text-slate-800 flex-1">${q.question}</div></div>
+          <div class="mt-3 pl-0 sm:pl-8 flex items-center space-x-3"><label class="text-xs font-semibold text-slate-600">Đáp số:</label><input type="text" id="input-p3-${q.id}" oninput="inputP3(${q.id},this.value)" placeholder="Nhập đáp số" class="px-3 py-1.5 border border-slate-300 rounded-lg text-sm w-44 focus:ring-2 focus:ring-amber-500"></div>
+          <div id="exp-p3-${q.id}" class="hidden mt-3 p-3 bg-amber-50 border border-amber-100 rounded-lg text-xs text-amber-950"><strong>Đáp án chuẩn: ${q.answer}</strong> | ${q.explanation}</div>
+        </div>`).join('');
+      if (window.MathJax) window.MathJax.typesetPromise();
+    }
+    function selectP1(qid, l) { if (isSubmitted) return; userAnswers.p1[qid] = l; ['A','B','C','D'].forEach(k => document.getElementById(`opt-p1-${qid}-${k}`).classList.toggle('selected', k === l)); updateProgress(); }
+    function selectP2(qid, lb, v) {
+      if (isSubmitted) return; if (!userAnswers.p2[qid]) userAnswers.p2[qid] = {}; userAnswers.p2[qid][lb] = v;
+      document.getElementById(`btn-p2-${qid}-${lb}-t`).classList.toggle('bg-emerald-600', v); document.getElementById(`btn-p2-${qid}-${lb}-t`).classList.toggle('text-white', v);
+      document.getElementById(`btn-p2-${qid}-${lb}-f`).classList.toggle('bg-rose-600', !v); document.getElementById(`btn-p2-${qid}-${lb}-f`).classList.toggle('text-white', !v);
+      updateProgress();
+    }
+    function inputP3(qid, val) { if (isSubmitted) return; userAnswers.p3[qid] = val.trim(); updateProgress(); }
+    function updateProgress() {
+      let c = Object.keys(userAnswers.p1).length; Object.values(userAnswers.p2).forEach(o => { if (Object.keys(o).length === 4) c++; });
+      c += Object.keys(userAnswers.p3).filter(k => userAnswers.p3[k] !== '').length;
+      document.getElementById('answered-count').innerText = c; document.getElementById('progress-bar').style.width = Math.round((c / 28) * 100) + '%';
+    }
+    function startTimer() {
+      timerInterval = setInterval(() => {
+        timerSeconds--; if (timerSeconds <= 0) { clearInterval(timerInterval); submitQuiz(); return; }
+        document.getElementById('timer').innerText = `${String(Math.floor(timerSeconds/60)).padStart(2,'0')}:${String(timerSeconds%60).padStart(2,'0')}`;
+      }, 1000);
+    }
+    function submitQuiz() {
+      if (isSubmitted) return;
+      const name = document.getElementById('student-name').value.trim() || 'Học sinh ẩn danh';
+      const cls = document.getElementById('student-class').value.trim() || '12';
+      isSubmitted = true; clearInterval(timerInterval);
+      let s1 = 0, r1 = 0;
+      quizData.p1.forEach(q => { const u = userAnswers.p1[q.id]; if (u === q.answer) { s1 += 0.25; r1++; }
+        ['A','B','C','D'].forEach(k => { const b = document.getElementById(`opt-p1-${q.id}-${k}`); if (k === q.answer) b.classList.add('correct'); else if (k === u) b.classList.add('wrong'); });
+        document.getElementById(`exp-p1-${q.id}`).classList.remove('hidden'); });
+      let s2 = 0, r2 = 0;
+      quizData.p2.forEach(q => { let cnt = 0; const uo = userAnswers.p2[q.id] || {};
+        q.statements.forEach(st => { if (uo[st.label] === st.is_correct) { cnt++; r2++; }
+          document.getElementById(`btn-p2-${q.id}-${st.label}-${st.is_correct ? 't' : 'f'}`).classList.add('ring-2', 'ring-emerald-600'); });
+        s2 += cnt === 1 ? 0.1 : cnt === 2 ? 0.25 : cnt === 3 ? 0.5 : cnt === 4 ? 1.0 : 0;
+        document.getElementById(`exp-p2-${q.id}`).classList.remove('hidden'); });
+      let s3 = 0, r3 = 0;
+      quizData.p3.forEach(q => { const uv = (userAnswers.p3[q.id] || '').replace(',', '.').trim();
+        const alts = (q.alt_answers || [q.answer]).map(a => a.replace(',', '.').trim());
+        const ok = alts.includes(uv); if (ok) { s3 += 0.25; r3++; }
+        const inp = document.getElementById(`input-p3-${q.id}`); inp.disabled = true;
+        inp.classList.add(ok ? 'border-emerald-500' : 'border-rose-500', ok ? 'bg-emerald-50' : 'bg-rose-50');
+        document.getElementById(`exp-p3-${q.id}`).classList.remove('hidden'); });
+      const total = Math.round((s1 + s2 + s3) * 100) / 100;
+      document.getElementById('result-student').innerText = `Học sinh: ${name} • Lớp: ${cls}`;
+      document.getElementById('final-score').innerText = `${total.toFixed(2)} / 10.00`;
+      document.getElementById('score-p1').innerText = `${s1.toFixed(2)} / 4,50 điểm`;
+      document.getElementById('score-p2').innerText = `${s2.toFixed(2)} / 4,00 điểm`;
+      document.getElementById('score-p3').innerText = `${s3.toFixed(2)} / 1,50 điểm`;
+      document.getElementById('result-modal').classList.remove('hidden');
+      document.getElementById('result-modal').scrollIntoView({ behavior: 'smooth' });
+      fetch('https://script.google.com/macros/s/AKfycbwRRiM81mghvA7cInvJgb4rPLzWOAE3s44wer0BJcURQ4hWwoykS19pkNQ9LyzH6Q8lTQ/exec', { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ timestamp: new Date().toISOString(), bai: 'Ôn tập cuối Học kì I (Hóa học 12)', mon: 'Hóa học 12',
+          hoTen: name, lop: cls, diemTong: total, diemP1: s1, diemP2: s2, diemP3: s3,
+          dungP1: r1 + '/18', dungP2: r2 + '/16 ý', dungP3: r3 + '/6', thoiGianLam: (45 * 60 - timerSeconds) + ' giây' })
+      }).catch(e => console.error(e));
+    }
+    window.addEventListener('DOMContentLoaded', () => { renderQuiz(); startTimer(); });
+  </script>
+</body>
+</html>
